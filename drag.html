@@ -1037,68 +1037,143 @@ function tree(z, t = {}, now) {
   treeLights(b[0] - .2 * s, top[1] + .12 * s, .1 * s, t, S && S.foul);
   treeLights(b[0] + .2 * s, top[1] + .12 * s, .1 * s, t, false);
 }
+// Each car seen from behind, in metres. w width, h roof, deck boot lid, hip widest point, low bottom of the bumper,
+// gTop/gBot width of the rear glass at top and bottom (share of w), track where the tyres sit, tw tyre width.
 const SHAPE = {
-  t4: {w: 1.80, h: 1.48, roof: 1.08, glassTop: 1.40, low: .30, wing: 0, ex: [-.55], light: 'bar'},
-  i6: {w: 1.84, h: 1.36, roof: 1.20, glassTop: 1.30, low: .26, wing: 0, ex: [-.6, .6], light: 'round'},
-  v8: {w: 1.92, h: 1.36, roof: 1.25, glassTop: 1.30, low: .27, wing: .25, ex: [-.62, -.5, .5, .62], light: 'bar', stripe: 1},
-  t6: {w: 1.83, h: 1.30, roof: 1.18, glassTop: 1.24, low: .24, wing: 1, ex: [-.58, .58], light: 'round'},
-  v10: {w: 1.98, h: 1.18, roof: 1.12, glassTop: 1.12, low: .20, wing: 1, ex: [-.12, .12], light: 'slim', diff: 1},
-  v12: {w: 1.96, h: 1.24, roof: 1.18, glassTop: 1.18, low: .22, wing: .5, ex: [-.66, -.54, .54, .66], light: 'slim'},
+  t4: {w: 1.80, h: 1.46, deck: .96, hip: .58, low: .26, gTop: .56, gBot: .80, track: .78, tw: .22, glassFrom: .99, lights: 'hatch', ex: [[-.52, .05]], roofWing: 1, plate: .58, badge: 'GTI'},
+  i6: {w: 1.84, h: 1.37, deck: .99, hip: .56, low: .24, gTop: .52, gBot: .76, track: .80, tw: .25, glassFrom: 1.03, lights: 'ell', ex: [[-.62, .05], [.62, .05]], lip: 1, plate: .55, badge: '340i'},
+  v8: {w: 1.93, h: 1.36, deck: 1.00, hip: .55, low: .26, gTop: .50, gBot: .72, track: .82, tw: .28, glassFrom: 1.05, lights: 'tri', ex: [[-.66, .06], [-.54, .06], [.54, .06], [.66, .06]], stripe: 1, lip: 1, plate: .50, badge: 'SS'},
+  t6: {w: 1.81, h: 1.27, deck: .93, hip: .54, low: .24, gTop: .52, gBot: .74, track: .79, tw: .26, glassFrom: .97, lights: 'round', ex: [[-.5, .07]], hoop: 1, plate: .58, badge: 'TURBO'},
+  v10: {w: 1.96, h: 1.17, deck: .92, hip: .52, low: .18, gTop: .40, gBot: .52, track: .84, tw: .31, glassFrom: .99, lights: 'slim', ex: [[-.12, .30], [.12, .30]], wing: 1, diff: 1, louvre: 1, plate: .62, badge: 'V10'},
+  v12: {w: 1.95, h: 1.25, deck: .95, hip: .54, low: .20, gTop: .46, gBot: .66, track: .83, tw: .30, glassFrom: 1.0, lights: 'blade', ex: [[-.66, .06], [-.55, .06], [.55, .06], [.66, .06]], lip: 1, diff: 1, plate: .50, badge: 'V12'},
 };
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))))); return `rgb(${c})`; }
+const motion = [{v: 0, a: 0, sq: 0, sv: 0}, {v: 0, a: 0, sq: 0, sv: 0}];
 function car(X, z, c, st, lane, now) {
   if (z < .8) return;
-  const sh = SHAPE[c.id], [cx, by, s] = P(X, 0, z), w = sh.w * s, half = w / 2, U = y => by - y * s;
-  const spinning = st && st.spin > .05, t = now;
-  // shadow
-  g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(cx, by, half * 1.12, .16 * s, 0, 0, 7); g.fill();
-  // tyres
-  for (const sx of [-1, 1]) { g.fillStyle = '#0A0A0C'; rr(cx + sx * (half - .02 * s) - (sx > 0 ? .32 * s : 0), U(.68), .32 * s, .68 * s, .06 * s); g.fill(); if (spinning) { g.fillStyle = `rgba(160,160,170,${.25 * st.spin})`; g.fillRect(cx + sx * half - (sx > 0 ? .32 * s : 0), U(.6), .32 * s, .5 * s); } }
-  // body
-  const bg = g.createLinearGradient(0, U(sh.roof), 0, U(sh.low));
-  bg.addColorStop(0, shade(c.color, .25)); bg.addColorStop(.5, c.color); bg.addColorStop(1, shade(c.color, -.45));
-  g.fillStyle = bg; rr(cx - half, U(sh.roof), w, (sh.roof - sh.low) * s, .16 * s); g.fill();
-  // cabin
-  const gw = w * .78, gt = w * .58;
-  g.fillStyle = shade(c.color, -.2); g.beginPath(); g.moveTo(cx - gw / 2, U(sh.roof - .02)); g.lineTo(cx - gt / 2, U(sh.h)); g.lineTo(cx + gt / 2, U(sh.h)); g.lineTo(cx + gw / 2, U(sh.roof - .02)); g.closePath(); g.fill();
-  const gl = g.createLinearGradient(0, U(sh.h), 0, U(sh.roof));
-  gl.addColorStop(0, '#2A3346'); gl.addColorStop(1, '#0B0E15'); g.fillStyle = gl;
-  const iw = gw * .9, it = gt * .9; g.beginPath(); g.moveTo(cx - iw / 2, U(sh.roof + .02)); g.lineTo(cx - it / 2, U(sh.h - .05)); g.lineTo(cx + it / 2, U(sh.h - .05)); g.lineTo(cx + iw / 2, U(sh.roof + .02)); g.closePath(); g.fill();
-  if (sh.stripe) { g.fillStyle = 'rgba(255,255,255,.85)'; for (const o of [-.17, .07]) g.fillRect(cx + o * s, U(sh.h), .1 * s, (sh.h - sh.low) * s); }
+  const sh = SHAPE[c.id], [cx, gy, s] = P(X, 0, z), hw = sh.w / 2;
+  // suspension: the body sinks at the back under power, shakes with the engine and rocks on wheelspin
+  const m = motion[lane], dtm = Math.max(.001, now - (m.t || now - .016)); m.t = now;
+  const v = st ? st.v : 0; m.a += ((v - m.v) / dtm - m.a) * Math.min(1, dtm * 6); m.v = v;
+  const tgt = Math.max(-.02, Math.min(.05, m.a * .006)); m.sv += ((tgt - m.sq) * 160 - m.sv * 14) * dtm; m.sq += m.sv * dtm;
+  const rpm = st ? st.rpm : 0, idle = st && st.power !== 'off' ? .0025 * Math.sin(now * rpm / 60 * Math.PI * 2 / (c.id === 't4' ? 2 : 3)) : 0;
+  const crank = st && st.power === 'crank' ? .006 * Math.sin(now * 40) : 0, rock = st && st.spin > .05 ? (Math.random() - .5) * .012 * st.spin : 0;
+  const lift = -m.sq + idle + crank, roll = rock + (st && st.launched && !st.done ? m.sq * .15 : 0);
+  const x = u => cx + u * s, y = u => gy - u * s;                                  // metres to screen
+  const B = u => y(u + lift);                                                       // body heights move with the suspension
+  g.save();
+  // shadow and tyres stay on the ground
+  let gr = g.createRadialGradient(cx, gy, 0, cx, gy, hw * 1.25 * s);
+  gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.save(); g.translate(cx, gy); g.scale(1, .12); g.beginPath(); g.arc(0, 0, hw * 1.25 * s, 0, 7); g.fill(); g.restore();
+  const tread = ((st ? st.x * 3 + (st.spin || 0) * now * 40 : 0) % 1 + 1) % 1;
+  for (const sd of [-1, 1]) {
+    const tx = sd * sh.track - sh.tw / 2, tH = .62;
+    const tg = g.createLinearGradient(x(tx), 0, x(tx + sh.tw), 0);
+    tg.addColorStop(0, '#040405'); tg.addColorStop(.3, '#111113'); tg.addColorStop(.7, '#0D0D0F'); tg.addColorStop(1, '#040405');
+    g.fillStyle = tg; rr(x(tx), y(tH), sh.tw * s, tH * s, .07 * s); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.05)'; for (let k = 0; k < 6; k++) { const yy = ((k / 6 + tread) % 1) * .32; g.fillRect(x(tx + .02), y(.02 + yy), (sh.tw - .04) * s, Math.max(1, .012 * s)); }
+    if (st && st.spin > .05) { g.fillStyle = `rgba(190,190,200,${.3 * st.spin})`; g.fillRect(x(tx), y(.35), sh.tw * s, .33 * s); }
+  }
+  g.translate(cx, B(0) - gy); g.translate(-cx, 0);
+  gr = g.createLinearGradient(0, y(sh.low + .05), 0, y(.06)); gr.addColorStop(0, '#08090B'); gr.addColorStop(1, 'rgba(8,9,11,.6)');
+  g.fillStyle = gr; g.fillRect(x(-sh.track + sh.tw / 2 - .02), y(sh.low + .05), (2 * sh.track - sh.tw + .04) * s, (sh.low - .01) * s);
+  if (roll) { g.translate(cx, gy); g.rotate(roll); g.translate(-cx, -gy); }
+  // wheel arches: dark space above the tyres
+  g.fillStyle = '#050506';
+  for (const sd of [-1, 1]) { const tx = sd * sh.track; g.beginPath(); g.ellipse(x(tx), y(.36), (sh.tw / 2 + .06) * s, .34 * s, 0, Math.PI, 0); g.fill(); }
+  // body outline, mirrored left and right
+  const body = () => {
+    g.beginPath(); g.moveTo(x(0), y(sh.low));
+    const half = d => {
+      g.lineTo(x(d * hw * .9), y(sh.low));
+      g.quadraticCurveTo(x(d * hw * 1.0), y(sh.low + .02), x(d * hw), y(sh.hip - .08));
+      g.quadraticCurveTo(x(d * hw * 1.01), y(sh.hip + .1), x(d * hw * .985), y(sh.deck - .14));
+      g.quadraticCurveTo(x(d * hw * .97), y(sh.deck), x(d * hw * .84), y(sh.deck + .02));
+    };
+    half(1); g.lineTo(x(-hw * .84), y(sh.deck + .02));
+    g.quadraticCurveTo(x(-hw * .97), y(sh.deck), x(-hw * .985), y(sh.deck - .14));
+    g.quadraticCurveTo(x(-hw * 1.01), y(sh.hip + .1), x(-hw), y(sh.hip - .08));
+    g.quadraticCurveTo(x(-hw * 1.0), y(sh.low + .02), x(-hw * .9), y(sh.low)); g.closePath();
+  };
+  body();
+  gr = g.createLinearGradient(x(-hw), 0, x(hw), 0);
+  gr.addColorStop(0, shade(c.color, -.62)); gr.addColorStop(.12, shade(c.color, -.25)); gr.addColorStop(.5, c.color); gr.addColorStop(.88, shade(c.color, -.25)); gr.addColorStop(1, shade(c.color, -.62));
+  g.fillStyle = gr; g.fill();
+  const vg = g.createLinearGradient(0, y(sh.deck + .02), 0, y(sh.low));
+  vg.addColorStop(0, 'rgba(255,255,255,.28)'); vg.addColorStop(.18, 'rgba(255,255,255,.04)'); vg.addColorStop(.55, 'rgba(0,0,0,.05)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = vg; g.fill();
+  // cabin: pillars in body colour, then the glass
+  const gt = sh.gTop * hw, gb = sh.gBot * hw, gf = sh.glassFrom;
+  g.beginPath(); g.moveTo(x(-hw * .86), y(sh.deck + .01)); g.bezierCurveTo(x(-hw * .82), y(sh.h - .1), x(-gt * 1.02), y(sh.h), x(-gt * .8), y(sh.h));
+  g.lineTo(x(gt * .8), y(sh.h)); g.bezierCurveTo(x(gt * 1.02), y(sh.h), x(hw * .82), y(sh.h - .1), x(hw * .86), y(sh.deck + .01)); g.closePath();
+  gr = g.createLinearGradient(x(-hw), 0, x(hw), 0); gr.addColorStop(0, shade(c.color, -.55)); gr.addColorStop(.5, shade(c.color, -.05)); gr.addColorStop(1, shade(c.color, -.55));
+  g.fillStyle = gr; g.fill();
+  g.beginPath(); g.moveTo(x(-gb), y(gf)); g.quadraticCurveTo(x(-gt * 1.06), y(sh.h - .04), x(-gt * .85), y(sh.h - .05)); g.lineTo(x(gt * .85), y(sh.h - .05)); g.quadraticCurveTo(x(gt * 1.06), y(sh.h - .04), x(gb), y(gf));
+  g.quadraticCurveTo(x(0), y(gf - .025), x(-gb), y(gf)); g.closePath();
+  gr = g.createLinearGradient(0, y(sh.h), 0, y(gf)); gr.addColorStop(0, '#30394C'); gr.addColorStop(.45, '#121722'); gr.addColorStop(1, '#07090D');
+  g.fillStyle = gr; g.fill();
+  g.save(); g.clip(); g.fillStyle = 'rgba(200,215,240,.10)'; g.beginPath(); g.moveTo(x(-gb * .2), y(sh.h)); g.lineTo(x(gb * .15), y(sh.h)); g.lineTo(x(-gb * .35), y(gf)); g.lineTo(x(-gb * .7), y(gf)); g.fill();
+  g.fillStyle = 'rgba(255,40,40,.9)'; g.fillRect(x(-.14), y(sh.h - .07), .28 * s, .025 * s); g.restore();       // third brake light
+  if (sh.louvre) { g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = Math.max(1, .012 * s); for (let k = 1; k < 7; k++) { const yy = gf + (sh.h - .05 - gf) * k / 7; g.beginPath(); g.moveTo(x(-gb * .95), y(yy)); g.lineTo(x(gb * .95), y(yy)); g.stroke(); } }
+  // boot lid shut line and shoulder highlight
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = Math.max(1, .01 * s);
+  g.beginPath(); g.moveTo(x(-hw * .7), y(sh.deck - .02)); g.lineTo(x(-hw * .7), y(sh.plate + .2)); g.lineTo(x(hw * .7), y(sh.plate + .2)); g.lineTo(x(hw * .7), y(sh.deck - .02)); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = Math.max(1, .012 * s); g.beginPath(); g.moveTo(x(-hw * .8), y(sh.deck - .01)); g.quadraticCurveTo(x(0), y(sh.deck + .015), x(hw * .8), y(sh.deck - .01)); g.stroke();
+  if (sh.stripe) { g.save(); body(); g.clip(); g.fillStyle = 'rgba(245,245,245,.9)'; for (const o of [-.2, .06]) g.fillRect(x(o), y(sh.h + .1), .14 * s, (sh.h + .1 - sh.low) * s); g.restore(); }
   // lights
-  const lit = st && (st.done || !st.launched) ? 1 : .55, ly = sh.roof - .2;
-  g.fillStyle = `rgba(255,${40 + 30 * lit},${50},${.75 + .25 * lit})`;
-  for (const sx of [-1, 1]) {
-    if (sh.light === 'round') for (const o of [.62, .80]) { g.beginPath(); g.arc(cx + sx * o * half, U(ly), .075 * s, 0, 7); g.fill(); }
-    else if (sh.light === 'slim') g.fillRect(cx + sx * half * .5 - (sx < 0 ? half * .42 : 0), U(ly + .03), half * .42, .06 * s);
-    else g.fillRect(cx + sx * half * .52 - (sx < 0 ? half * .4 : 0), U(ly + .06), half * .4, .12 * s);
+  const on = st && (st.done || !st.launched || st.v < .5) ? 1 : 0, ly = sh.deck - .13;
+  const lens = (path, x0, x1) => { path(); gr = g.createLinearGradient(0, y(ly + .08), 0, y(ly - .08)); gr.addColorStop(0, on ? '#FF6A5A' : '#B8262A'); gr.addColorStop(.5, on ? '#FF2A2A' : '#7A1015'); gr.addColorStop(1, on ? '#B80E14' : '#3E070B'); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = Math.max(1, .008 * s); g.stroke(); };
+  for (const d of [-1, 1]) {
+    const o = hw * .97, i = sh.lights === 'tri' ? .14 : hw * .5;
+    if (sh.lights === 'round') for (const k of [.66, .86]) { lens(() => { g.beginPath(); g.arc(x(d * k * hw), y(ly), .085 * s, 0, 7); }); g.fillStyle = on ? 'rgba(255,220,200,.7)' : 'rgba(255,120,120,.25)'; g.beginPath(); g.arc(x(d * k * hw), y(ly), .03 * s, 0, 7); g.fill(); }
+    else if (sh.lights === 'slim') lens(() => { g.beginPath(); g.moveTo(x(d * o), y(ly + .05)); g.lineTo(x(d * hw * .52), y(ly + .03)); g.lineTo(x(d * hw * .5), y(ly - .01)); g.lineTo(x(d * o * .98), y(ly)); g.closePath(); });
+    else if (sh.lights === 'blade') lens(() => { g.beginPath(); g.moveTo(x(d * o), y(ly + .06)); g.quadraticCurveTo(x(d * hw * .6), y(ly + .09), x(d * hw * .3), y(ly + .04)); g.lineTo(x(d * hw * .32), y(ly + .015)); g.quadraticCurveTo(x(d * hw * .6), y(ly + .05), x(d * o), y(ly - .01)); g.closePath(); });
+    else if (sh.lights === 'ell') lens(() => { g.beginPath(); g.moveTo(x(d * o), y(ly + .07)); g.lineTo(x(d * hw * .58), y(ly + .07)); g.lineTo(x(d * hw * .58), y(ly + .01)); g.lineTo(x(d * hw * .82), y(ly + .01)); g.lineTo(x(d * hw * .84), y(ly - .07)); g.lineTo(x(d * o * .99), y(ly - .07)); g.closePath(); });
+    else if (sh.lights === 'hatch') lens(() => { g.beginPath(); g.moveTo(x(d * o * .99), y(ly + .2)); g.lineTo(x(d * hw * .8), y(ly + .2)); g.lineTo(x(d * hw * .74), y(ly - .02)); g.lineTo(x(d * o), y(ly - .06)); g.closePath(); });
+    else for (let k = 0; k < 3; k++) { const a = i + (o - i) * k / 3 + .01, b = i + (o - i) * (k + 1) / 3 - .01; lens(() => { g.beginPath(); g.rect(Math.min(x(d * a), x(d * b)), y(ly + .06), Math.abs(b - a) * s, .12 * s); }); }
   }
-  if (lit > .9) { const gr = g.createRadialGradient(cx, U(ly), 0, cx, U(ly), w); gr.addColorStop(0, 'rgba(255,40,40,.16)'); gr.addColorStop(1, 'rgba(255,40,40,0)'); g.fillStyle = gr; g.fillRect(cx - w, U(ly) - w, 2 * w, 2 * w); }
-  // bumper, plate, diffuser
-  g.fillStyle = '#121318'; rr(cx - half * .98, U(sh.low + .17), w * .98, .2 * s, .05 * s); g.fill();
-  if (sh.diff) { g.fillStyle = '#08090B'; for (let k = -3; k <= 3; k++) g.fillRect(cx + k * .14 * s - .015 * s, U(sh.low + .17), .03 * s, .17 * s); }
-  g.fillStyle = '#E8E8E0'; g.fillRect(cx - .26 * s, U(sh.low + .42), .52 * s, .13 * s);
-  // wing
-  if (sh.wing) {
-    const wy = sh.h + (sh.wing === 1 ? -.03 : -.25), ww = w * (sh.wing === 1 ? .98 : .7);
-    g.fillStyle = '#0D0E12'; if (sh.wing === 1) for (const sx of [-1, 1]) g.fillRect(cx + sx * ww * .3 - .03 * s, U(wy), .06 * s, (wy - sh.roof + .05) * s);
-    g.fillStyle = sh.wing === 1 ? '#15161B' : shade(c.color, -.3); g.fillRect(cx - ww / 2, U(wy + .06), ww, .07 * s);
+  if (on) { gr = g.createRadialGradient(cx, y(ly), 0, cx, y(ly), sh.w * 1.1 * s); gr.addColorStop(0, 'rgba(255,30,30,.18)'); gr.addColorStop(1, 'rgba(255,30,30,0)'); g.fillStyle = gr; g.fillRect(cx - sh.w * 1.1 * s, y(ly) - sh.w * 1.1 * s, sh.w * 2.2 * s, sh.w * 2.2 * s); }
+  // badge and number plate
+  g.fillStyle = 'rgba(230,232,238,.85)'; g.font = `800 ${Math.max(4, .05 * s)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (s > 30) g.fillText(sh.badge, x(hw * .48), y(sh.plate + .13));
+  g.fillStyle = '#F2F2EC'; rr(x(-.26), y(sh.plate + .065), .52 * s, .12 * s, .01 * s); g.fill();
+  if (s > 40) { g.fillStyle = '#16171B'; g.font = `800 ${.075 * s}px T`; g.fillText(lane ? 'B 1290 RV' : 'AD 4402 QM', cx, y(sh.plate + .005)); }
+  // bumper, diffuser, exhausts
+  g.save(); body(); g.clip();
+  gr = g.createLinearGradient(0, y(sh.low + .2), 0, y(sh.low)); gr.addColorStop(0, sh.diff ? '#16171C' : 'rgba(0,0,0,.25)'); gr.addColorStop(1, '#0A0B0E');
+  g.fillStyle = gr; g.fillRect(x(-hw), y(sh.low + (sh.diff ? .2 : .1)), sh.w * s, (sh.diff ? .2 : .1) * s);
+  if (sh.diff) { g.fillStyle = '#050506'; for (let k = -4; k <= 4; k++) g.fillRect(x(k * .16 - .012), y(sh.low + .19), .024 * s, .19 * s); }
+  g.restore();
+  if (sh.lip) { g.fillStyle = shade(c.color, -.4); g.beginPath(); g.moveTo(x(-hw * .86), y(sh.deck + .02)); g.lineTo(x(hw * .86), y(sh.deck + .02)); g.lineTo(x(hw * .8), y(sh.deck + .055)); g.lineTo(x(-hw * .8), y(sh.deck + .055)); g.fill(); }
+  for (const [ex, eh] of sh.ex) {
+    const ey = sh.low + eh, er = (sh.ex.length === 1 ? .055 : .045);
+    gr = g.createRadialGradient(x(ex) - .01 * s, y(ey) - .01 * s, 0, x(ex), y(ey), er * s); gr.addColorStop(0, '#E8EAEE'); gr.addColorStop(.6, '#8A8F99'); gr.addColorStop(1, '#3A3D44');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x(ex), y(ey), er * s, er * .8 * s, 0, 0, 7); g.fill();
+    g.fillStyle = '#050505'; g.beginPath(); g.ellipse(x(ex), y(ey), er * .68 * s, er * .55 * s, 0, 0, 7); g.fill();
   }
-  // exhausts and flames
-  const ey = sh.low + .08;
-  for (const o of sh.ex) { g.fillStyle = '#8D929C'; g.beginPath(); g.arc(cx + o * s, U(ey), .05 * s, 0, 7); g.fill(); g.fillStyle = '#0A0A0C'; g.beginPath(); g.arc(cx + o * s, U(ey), .032 * s, 0, 7); g.fill(); }
+  // wings
+  if (sh.wing || sh.hoop) {
+    const wy = sh.wing ? sh.h - .02 : sh.deck + .2, ww = sh.wing ? sh.w * .98 : sh.w * .92;
+    g.fillStyle = '#111216'; for (const d of [-1, 1]) g.fillRect(x(d * ww * .32) - .025 * s, y(wy), .05 * s, (wy - sh.deck) * s);
+    if (sh.hoop) { g.fillStyle = shade(c.color, -.15); g.fillRect(x(-ww / 2), y(wy + .04), ww * s, .05 * s); for (const d of [-1, 1]) g.fillRect(x(d * ww / 2) - (d > 0 ? .05 * s : 0), y(wy + .04), .05 * s, (wy + .04 - sh.deck) * s); }
+    else { gr = g.createLinearGradient(0, y(wy + .07), 0, y(wy)); gr.addColorStop(0, '#2A2C33'); gr.addColorStop(1, '#0B0C0F'); g.fillStyle = gr; g.fillRect(x(-ww / 2), y(wy + .07), ww * s, .07 * s); for (const d of [-1, 1]) g.fillRect(x(d * ww / 2) - (d > 0 ? .02 * s : 0), y(wy + .12), .02 * s, .16 * s); }
+  }
+  if (sh.roofWing) { g.fillStyle = shade(c.color, -.3); g.beginPath(); g.moveTo(x(-gt * .95), y(sh.h - .01)); g.lineTo(x(gt * .95), y(sh.h - .01)); g.lineTo(x(gt * .85), y(sh.h + .035)); g.lineTo(x(-gt * .85), y(sh.h + .035)); g.fill(); }
+  // flames and smoke
   if (race) {
-    let fl = 0, blue = st && st.nos;
+    let fl = 0; const blue = st && st.nos;
     for (const f of race.flames) if (f.i === lane) { const a = now - f.t; if (a < .09) fl = Math.max(fl, f.kind === 'pop' ? 1 - a / .09 : .6 * (1 - a / .09)); }
     if (blue) fl = Math.max(fl, .8 + .2 * Math.sin(now * 60));
-    if (fl > 0) for (const o of sh.ex) {
-      const x0 = cx + o * s, y0 = U(ey), r = .22 * s * fl * (blue ? 1.4 : 1);
-      const gr = g.createRadialGradient(x0, y0, 0, x0, y0, r); gr.addColorStop(0, blue ? 'rgba(220,240,255,.95)' : 'rgba(255,250,210,.95)'); gr.addColorStop(.4, blue ? 'rgba(70,140,255,.75)' : 'rgba(255,140,30,.8)'); gr.addColorStop(1, 'rgba(255,80,0,0)');
+    if (fl > 0) for (const [ex, eh] of sh.ex) {
+      const x0 = x(ex), y0 = y(sh.low + eh), r = .2 * s * fl * (blue ? 1.4 : 1);
+      gr = g.createRadialGradient(x0, y0, 0, x0, y0, r); gr.addColorStop(0, blue ? 'rgba(220,240,255,.95)' : 'rgba(255,250,210,.95)'); gr.addColorStop(.4, blue ? 'rgba(70,140,255,.75)' : 'rgba(255,140,30,.8)'); gr.addColorStop(1, 'rgba(255,80,0,0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x0, y0, r, 0, 7); g.fill();
     }
-    if (st && st.spin > .05 && Math.random() < st.spin * .3) for (const sx of [-1, 1]) race.smoke.push({X: X + sx * (sh.w / 2 - .15), x: (lane ? S.q.x : S.p.x) - CAR_LEN - .3, r: .22, a: .3 * st.spin, vx: sx * (.4 + Math.random()), vy: .3 + Math.random() * .4, y: .3, age: 0});
+    if (st && st.spin > .05 && Math.random() < st.spin * .3) for (const sd of [-1, 1]) race.smoke.push({X: X + sd * sh.track, x: (lane ? S.q.x : S.p.x) - CAR_LEN - .3, r: .22, a: .3 * st.spin, vx: sd * (.4 + Math.random()), vy: .3 + Math.random() * .4, y: .3, age: 0});
   }
+  g.restore();
 }
 function smoke(camPos, dt) {
   if (!race) return;
