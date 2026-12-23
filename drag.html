@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarter Mile · Virtual Engine Sound</title>
+<style>
+@font-face{font-family:T;font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:T;font-weight:800;src:url(data:font/woff2;base64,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) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#07080B;color:#E9ECF2;font:600 15px/1.35 T,system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.layer[hidden]{display:none}
+.panel{background:rgba(13,15,20,.88);border:1px solid #232733;border-radius:14px;backdrop-filter:blur(8px)}
+h1{font-weight:800;font-size:64px;letter-spacing:-.02em;line-height:1}
+h2{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6;margin-bottom:10px}
+.muted{color:#8A93A6}.gold{color:#F2C14E}.red{color:#FF5A5F}.green{color:#3DDC84}
+button{font:800 14px T,system-ui,sans-serif;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:#232836;color:#E9ECF2;letter-spacing:.02em}
+button:hover:not(:disabled){background:#2E3446}
+button:disabled{opacity:.38;cursor:default}
+button.main{background:#F2C14E;color:#16120A}button.main:hover:not(:disabled){background:#FFD36B}
+kbd{font:800 11px T,monospace;background:#232836;border:1px solid #39404F;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#C8CEDA}
+/* title */
+#title .box{text-align:center;max-width:560px;padding:40px 44px}
+#title p{margin:14px 0 26px;color:#AEB5C4;font-size:16px}
+#title .sub{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#F2C14E;margin-bottom:12px}
+/* garage */
+#garage{align-items:stretch;justify-content:stretch;padding:18px;gap:14px;flex-direction:column}
+.top{display:flex;align-items:center;gap:18px;padding:10px 16px}
+.top .logo{font-weight:800;font-size:22px;letter-spacing:-.01em}.top .logo span{color:#F2C14E}
+.top .money{margin-left:auto;font-weight:800;font-size:22px;color:#F2C14E}
+.top label{display:flex;align-items:center;gap:8px;color:#8A93A6;font-size:13px}
+input[type=range]{accent-color:#F2C14E;width:90px}
+.cols{flex:1;display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.15fr) minmax(280px,1fr);gap:14px;min-height:0}
+.col{padding:16px;overflow:auto;min-height:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}
+.row:hover{background:#1A1E28}.row.on{background:#202636;box-shadow:inset 3px 0 0 #F2C14E}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.row .nm{font-weight:800}.row .sm{font-size:12px;color:#8A93A6}
+.row .rt{margin-left:auto;text-align:right;font-size:13px;white-space:nowrap}
+.big{font-weight:800;font-size:30px;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 16px}
+.stat{background:#171B24;border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:18px;font-weight:800}.stat span{font-size:11px;color:#8A93A6;text-transform:uppercase;letter-spacing:.08em}
+.up{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1E2230}
+.up .nm{font-weight:800;width:74px}.up .tx{font-size:12px;color:#8A93A6;flex:1}
+.pips{display:flex;gap:3px}.pips i{width:14px;height:8px;border-radius:2px;background:#2A3040}.pips i.f{background:#F2C14E}
+.up button{min-width:84px}
+.go{display:flex;gap:10px;margin-top:14px}.go button{flex:1;padding:13px}
+.keys{font-size:12px;color:#8A93A6;line-height:2;margin-top:14px}
+.lad .no{width:22px;color:#59627A;font-weight:800}
+.tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#232836;color:#8A93A6}
+.tag.win{background:#173A27;color:#3DDC84}.tag.next{background:#3A3016;color:#F2C14E}
+.row.lock{opacity:.4;cursor:default}
+/* results */
+#result .slip{width:min(560px,94vw);padding:26px 28px}
+.verdict{font-weight:800;font-size:44px;line-height:1;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums}
+td,th{padding:6px 8px;text-align:right;border-bottom:1px solid #1E2230}th{color:#8A93A6;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td:first-child,th:first-child{text-align:left;color:#8A93A6}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.chip{font-size:12px;font-weight:800;padding:3px 9px;border-radius:7px;background:#232836}
+.chip.PERFECT{background:#173A27;color:#3DDC84}.chip.GOOD{background:#1D2C42;color:#7FB2FF}.chip.EARLY,.chip.LATE{background:#3A2416;color:#FF9B5A}
+.cash{font-weight:800;font-size:22px;color:#F2C14E;margin-bottom:16px}
+#err{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#FF8A8A}
+</style></head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="layer" id="title"><div class="panel box">
+  <div class="sub">Virtual Engine Sound</div>
+  <h1>Quarter Mile</h1>
+  <p>A drag race you hear. Launch on the green, shift on the light, beat ten rivals and build your garage.</p>
+  <button class="main" id="enter" style="padding:14px 30px;font-size:17px">Enter the garage</button>
+  <div class="keys" style="margin-top:20px">Sound on. Keyboard: <kbd>W</kbd> gas · <kbd>Space</kbd> launch &amp; shift · <kbd>N</kbd> nitrous</div>
+</div></div>
+
+<div class="layer" id="garage" hidden>
+  <div class="panel top">
+    <div class="logo">Quarter <span>Mile</span></div>
+    <label>Volume <input type="range" id="vol" min="0" max="100" value="75"></label>
+    <label>Bass <input type="range" id="bass" min="0" max="100" value="70"></label>
+    <div class="money" id="money">$0</div>
+  </div>
+  <div class="cols">
+    <div class="panel col"><h2>Cars</h2><div id="cars"></div></div>
+    <div class="panel col">
+      <h2>Your car</h2>
+      <div class="big" id="cname"></div><div class="muted" id="ceng"></div>
+      <div class="stats" id="cstats"></div>
+      <h2>Upgrades</h2><div id="ups"></div>
+    </div>
+    <div class="panel col">
+      <h2>Rivals</h2><div class="lad" id="lad"></div>
+      <div class="go"><button class="main" id="race">Race</button><button id="test">Test run</button></div>
+      <div class="keys"><kbd>W</kbd>/<kbd>↑</kbd> gas, tap it to hold the revs in the green zone · <kbd>Space</kbd> launch on green, then shift up · <kbd>Q</kbd> shift down · <kbd>N</kbd> nitrous · <kbd>Esc</kbd> back to the garage</div>
+    </div>
+  </div>
+</div>
+
+<div class="layer" id="result" hidden><div class="panel slip">
+  <div class="verdict" id="verdict"></div><div class="muted" id="vsub"></div>
+  <table id="slip"></table>
+  <div class="chips" id="chips"></div>
+  <div class="cash" id="cash"></div>
+  <div class="go" style="margin-top:0"><button class="main" id="again">Race again <kbd>Enter</kbd></button><button id="next" hidden>Next rival</button><button id="back">Garage <kbd>Esc</kbd></button></div>
+</div></div>
+<div id="err"></div>
+
+<script id="wk" type="text/plain">// Engine, gearbox and exhaust sound. Runs inside the audio thread, so what you hear and
+// what the tach shows always come from the same numbers.
+const ENGINES = {
+  v8:  {cyl:8,  banks:[0,1,1,0,1,0,0,1], pipe:[.0062,.0081], fb:.62, res:[[88,1.2,1.1],[190,1.5,1.1],[560,1.1,1.0]], cut:[1500,6500,2500], noise:.20, whine:0,   turbo:0, uneven:.16, gain:1.0, pops:1.0, ord:[8,4,2,1]},
+  v10: {cyl:10, banks:[0,1,0,1,0,1,0,1,0,1], pipe:[.0031,.0034], fb:.55, res:[[190,1.2,.7],[640,1.5,1.2],[1500,1.3,.9]], cut:[2000,11000,4500], noise:.14, whine:.030, turbo:0, uneven:.05, gain:.9, pops:.7, ord:[10,5,2,1]},
+  v12: {cyl:12, banks:[0,1,0,1,0,1,0,1,0,1,0,1], pipe:[.0037,.0040], fb:.58, res:[[160,1.2,.8],[560,1.5,1.2],[1350,1.4,1.0]], cut:[1800,11500,4800], noise:.12, whine:.022, turbo:0, uneven:.035, gain:.95, pops:.6, ord:[12,6,3,1]},
+  i6:  {cyl:6,  banks:[0,0,0,0,0,0], pipe:[.0048,.0048], fb:.60, res:[[110,1.4,1.1],[310,1.8,1.2],[900,1.4,.7]], cut:[1500,9000,3500], noise:.16, whine:.008, turbo:0, uneven:.07, gain:1.0, pops:.9, ord:[6,3,2,1]},
+  t4:  {cyl:4,  banks:[0,0,0,0], pipe:[.0055,.0055], fb:.48, res:[[105,1.1,.8],[230,1.4,1.0],[850,1.1,.4]], cut:[1200,5000,1800], noise:.24, whine:.006, turbo:1, uneven:.10, gain:.82, pops:1.4, ord:[4,2,1], spool:.28, lag:1700, jet:.35, jetT:.16, surge:1.15, gap:.048, sf:1150},
+  t6:  {cyl:6,  banks:[0,0,0,0,0,0], pipe:[.0066,.0066], fb:.60, res:[[85,1.2,1.3],[210,1.5,1.2],[620,1.2,.6]], cut:[1300,6500,2400], noise:.20, whine:.006, turbo:1, uneven:.08, gain:1.05, pops:1.5, ord:[6,3,2,1], spool:.40, lag:2300, jet:1.25, jetT:.46, surge:1.7, gap:.058, sf:820},
+};
+const IDLE = 950, LIMIT = 8500, STOP = 'stop';
+const TOP = 10, ratio = g => g * 3 + 4;                       // speed = rpm * ratio / 1000, same as the display
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+
+// ---------------------------------------------------------------- the car
+class Car {
+  constructor() {
+    this.power = 'off';                             // off, sweep, crank, run
+    this.t = 0; this.rpm = 0; this.speed = 0; this.gear = 0; this.thr = 0; this.brk = 0; this.load = 0;
+    this.auto = true; this.clutch = false; this.cut = 0; this.shiftT = 0; this.cool = 0; this.lim = false;
+    this.inp = {thr: 0, brk: 0, clutch: false}; this.scene = -1; this.drv = null; this.cap = 1; this.capT = 0; this.label = 1;
+    this.launch = 0; this.events = []; this.lap = 0; this.lapT = 0; this.best = 0; this.warm = 0; this.cph = 0; this.catching = 0;
+  }
+  ignition(on) {
+    if (on && this.power === 'off') { this.power = 'sweep'; this.t = 0; this.events.push('key'); }
+    if (!on && this.power !== 'off') { this.power = 'off'; this.events.push('off'); }
+  }
+  shift(d) {
+    if (this.power !== 'run' || this.shiftT > 0) return;
+    const g = this.gear + d;
+    if (g < 0 || g > TOP) return;
+    if (g > 0 && this.speed * 1000 / ratio(g) > 8900) return;      // refuse a money shift
+    this.gear = g; this.cool = .22;
+    if (g > 0 && this.speed > 4) { this.shiftT = d > 0 ? .075 : .11; this.events.push(d > 0 ? 'up' : 'down'); } else this.events.push('clunk');
+    this.sdir = d;
+  }
+  neutral() { if (this.gear) { this.gear = 0; this.shiftT = 0; this.events.push('clunk'); } else if (this.speed < 5) this.shift(1); else {
+    let g = 1; while (g < TOP && this.speed * 1000 / ratio(g) > 5500) g++; this.gear = g; this.shiftT = .11; this.sdir = -1; } }
+  setScene(n) { this.scene = n; this.drv = n < 0 ? null : script(this, n); this.inp.thr = this.inp.brk = 0; this.inp.clutch = false; this.launch = 0; this.wait = 0; this.lap = 0; this.best = 0; this.lapT = 0; }
+  step(dt) {
+    if (this.drv) this.drv.next(dt);
+    const I = this.inp;
+    this.thr += (I.thr - this.thr) * Math.min(1, dt / .035); this.brk += (I.brk - this.brk) * Math.min(1, dt / .05);
+    this.t += dt; this.cool -= dt; this.cut -= dt;
+    let comb = 0;
+    if (this.power === 'sweep') { this.rpm = 0; if (this.t > 1.25) { this.power = 'crank'; this.t = 0; this.events.push('starter'); } }
+    else if (this.power === 'crank') {
+      if (!this.crankFor) { this.crankFor = 1.25 + .5 * Math.random(); this.cph = 0; this.catching = 0; }
+      const spin = 182 * (1 - Math.exp(-this.t / .20));                       // the starter has to get the engine moving first
+      this.cph += this.rpm / 60 * 3 * dt; const squeeze = .5 + .5 * Math.cos(6.28318 * this.cph);
+      this.rpm += (spin * (1.32 - .66 * squeeze) + this.catching * 330 - this.rpm) * Math.min(1, dt / .03);
+      this.catching = clamp((this.t - this.crankFor + .32) / .32, 0, 1);      // a few cylinders light before it really catches
+      if (this.t > this.crankFor) { this.power = 'run'; this.t = 0; this.crankFor = 0; this.catching = 0; this.flare = .30; this.warm = 1; this.events.push('fire'); }
+    } else if (this.power === 'off') { this.rpm -= (this.rpm * 1.5 + 900) * dt; if (this.rpm < 0) this.rpm = 0; }
+    const run = this.power === 'run';
+    if (run) {
+      let th = this.thr; if (this.flare > 0) { this.flare -= dt; th = Math.max(th, .62); }
+      this.warm = (this.warm || 0) * Math.exp(-dt / 2.6); const IDL = IDLE + 420 * this.warm;       // cold engine idles high, then settles
+      const lim = this.launch || LIMIT;
+      if (this.rpm > lim) { this.lim = true; this.cut = .045; if (this.gear) this.events.push('limit'); }
+      const on = this.cut <= 0 ? 1 : 0;
+      const free = this.gear === 0 || I.clutch || this.launch > 0;
+      const tq = .62 + .38 * Math.sin(Math.PI * clamp((this.rpm - 600) / 9000, 0, 1));
+      comb = th * on;
+      if (free) {
+        const idle = th < .06 ? clamp((IDL - this.rpm) * 9, -0, 5200) : 0;
+        this.rpm += (th * on * 15500 * tq - (th < .06 && this.rpm < IDL ? 0 : (this.rpm - IDLE * .6) * .95 + 500) + idle) * dt;
+      }
+      if (this.gear && !free) {
+        const r = ratio(this.gear), wheel = this.speed * 1000 / r;
+        if (this.shiftT > 0) {
+          this.shiftT -= dt; comb = this.sdir > 0 ? 0 : .6;
+          this.rpm += (Math.max(wheel, IDLE) - this.rpm) * Math.min(1, dt / .022);
+        } else {
+          const slip = Math.max(wheel, IDLE + th * 3300 * clamp(1.4 - wheel / 5200, 0, 1));
+          this.rpm += (slip - this.rpm) * Math.min(1, dt / .045);
+          this.speed += th * on * tq * 420 / r * dt;
+          if (th < .06) this.speed += ((wheel < IDLE ? 4 : 0) - (wheel > IDLE ? 1.5 + wheel / 8400 * 48 / r : 0)) * dt;
+        }
+      }
+    } else if (this.gear && this.speed < 1) this.gear = 0;
+    this.speed -= (this.brk * 62 + (this.speed > 0 ? .6 : 0) + this.speed * this.speed / 14500) * dt;
+    if (this.speed < 0) this.speed = 0;
+    this.load += (comb - this.load) * Math.min(1, dt / .012);
+    // automatic gearbox
+    if (run && this.auto && !this.drv && this.gear && this.cool <= 0 && !I.clutch) {
+      const w = this.speed * 1000 / ratio(this.gear);
+      if (this.gear < TOP && w > 2700 + 5600 * Math.min(1, this.thr * 1.05)) this.shift(1);
+      else if (this.gear > 1 && w < 1300 + 3300 * this.thr * this.thr) this.shift(-1);
+    }
+    // scene name under the numbers
+    let c = this.label;
+    if (this.drv) c = this.cap; else {
+      c = this.power !== 'run' ? 1 : this.gear === 0 ? 2 : I.clutch ? 3 : this.rpm >= 7900 ? 6 : this.thr > .6 ? 5 : this.speed < 1 && this.thr < .1 ? 4 : this.thr > .05 ? 4 : this.label === 5 ? 5 : 4;
+      if (c !== this.label) { this.capT += dt; if (this.capT < (c === 4 ? 1.2 : .25)) c = this.label; } else this.capT = 0;
+    }
+    if (c !== this.label) { this.label = c; this.capT = 0; }
+    this.shown = this.power === 'sweep' ? 9000 * clamp(this.t < .55 ? this.t / .5 : (1.1 - this.t) / .5, 0, 1) : this.rpm;
+  }
+}
+
+// ---------------------------------------------------------------- the demo driver
+// the circuit, in metres: [from, to, corner speed km/h]; straights are the gaps. 2.9 km
+const CORNERS = [[430, 500, 92], [640, 760, 148], [1010, 1060, 68], [1150, 1200, 84], [1440, 1620, 176], [1960, 2020, 74], [2100, 2170, 112], [2390, 2470, 96]];
+const TRACK = [[0, 2900]];
+function* script(c, only) {
+  const I = c.inp; let dt = 0;
+  const go = () => { I.brk = 0; I.clutch = false; c.launch = 0; };
+  const hold = function* (s, f) { let t = 0; while (t < s) { if (f) f(t); dt = yield; t += dt; } };
+  const until = function* (f, max = 30) { let t = 0; while (!f() && t < max) { dt = yield; t += dt; } };
+  const rev = function* (to, th = 1) { I.thr = th; yield* until(() => c.rpm >= to, 3); I.thr = 0; };
+  const pull = function* (top, at, end, th = 1) {
+    I.thr = th; I.brk = 0;
+    while (c.gear < top) { yield* until(() => c.rpm >= at, 20); c.shift(1); yield* until(() => c.shiftT <= 0); }
+    yield* until(() => c.rpm >= end, 20);
+  };
+  const brake = function* (g, at, b = .85) {
+    I.thr = 0; I.brk = b;
+    while (c.gear > g) { yield* until(() => c.rpm <= at, 8); c.shift(-1); yield* until(() => c.shiftT <= 0); }
+  };
+  const ready = function* (g, kmh) {                // put the car straight into the scene
+    if (c.power !== 'run') { c.cap = 1; c.ignition(true); yield* until(() => c.power === 'run'); yield* hold(.6); }
+    c.gear = g; c.speed = kmh; if (g) c.rpm = Math.max(IDLE, kmh * 1000 / ratio(g));
+  };
+  const S = {
+    *1() { go(); I.thr = 0; c.ignition(false); c.gear = 0; I.brk = 1; yield* until(() => c.rpm < 1 && c.speed < 1, 8); I.brk = 0; c.cap = 1; yield* hold(.8);
+      c.ignition(true); yield* until(() => c.power === 'run'); yield* hold(1.9); yield* rev(2300, .7); yield* hold(2); },
+    *2() { c.cap = 2; yield* hold(.5); yield* rev(3600, .8); yield* hold(1.1); yield* rev(5400); yield* hold(1.5); yield* rev(4200); yield* hold(.12); yield* rev(6300); yield* hold(2); },
+    *3() { c.cap = 3; if (c.speed > 1) { yield* brake(1, 3800); yield* until(() => c.speed < 1); }
+      go(); if (!c.gear) c.shift(1); yield* hold(.5); c.launch = 4900; I.thr = 1; yield* hold(1.7); c.launch = 0; yield* pull(5, 8300, 8200); },
+    *4() { c.cap = 4; yield* brake(3, 3200, .6); yield* until(() => c.rpm < 2600 || c.speed < 34); go(); yield* pull(6, 3500, 2900, .35); yield* hold(2.2, () => { I.thr = .17; }); I.thr = 0; yield* hold(.9); yield* pull(6, 9999, 3300, .4); },
+    *5() { c.cap = 5; I.thr = 0; for (let k = 0; k < 3; k++) { c.shift(-1); yield* until(() => c.shiftT <= 0); yield* hold(.16); }
+      yield* pull(8, 8350, 7900); yield* brake(4, 6100); yield* until(() => c.rpm < 5400); go(); yield* pull(6, 8350, 8000);
+      yield* brake(3, 5800); yield* until(() => c.rpm < 5000); go(); yield* hold(.5); yield* pull(9, 8350, 8000); },
+    *6() { c.cap = 6; yield* brake(7, 6600); go(); yield* hold(.2); yield* pull(8, 8400, 8450); yield* hold(2.8, () => { I.thr = 1; }); },
+    *8() {                                          // a full race: start up, 10 laps, cool down
+      c.lap = 0; c.best = 0; yield* S[1](); c.cap = 2; yield* rev(4200, .8); yield* hold(.9); yield* rev(6200); yield* hold(1.6);
+      c.cap = 3; if (!c.gear) c.shift(1); yield* hold(.8); c.launch = 5200; I.thr = 1; yield* hold(2.2); c.launch = 0;
+      let pos = 0; const len = TRACK[TRACK.length - 1][1];
+      for (c.lap = 1; c.lap <= 10; c.lap++) {
+        c.cap = 7 + c.lap; c.lapT = 0; const form = 1 + .022 * Math.sin(c.lap * 2.1) - (c.lap === 1 ? .03 : 0);   // no two laps the same
+        while (pos < len) {
+          let want = 400;                           // fastest speed from which every corner ahead can still be made
+          for (const turn of CORNERS) for (const wrap of [0, len]) {
+            const a = turn[0] + wrap - pos, b = turn[1] + wrap - pos; if (b < 0 || a > 420) continue;
+            const v = turn[2] * form; want = Math.min(want, a <= 0 ? v : Math.sqrt(v * v + 2 * 41 * 3.6 * a));
+          }
+          const e = want - c.speed;
+          I.brk = e < -1.5 ? clamp(-e / 14, .08, 1) : 0; I.thr = e < 0 ? 0 : clamp(.12 + e / 11, 0, 1);
+          if (c.shiftT <= 0 && c.cool <= 0) {
+            if (I.thr > .3 && c.rpm > 8300) c.shift(1);
+            else if (c.gear > 1 && c.speed * 1000 / ratio(c.gear - 1) < (I.brk ? 7500 : I.thr > .8 ? 6700 : 5600)) c.shift(-1);
+          }
+          dt = yield; pos += c.speed / 3.6 * dt; c.lapT += dt;
+        }
+        pos -= len; if (!c.best || c.lapT < c.best) c.best = c.lapT;
+      }
+      c.lap = 0; c.cap = 7; I.brk = 0; I.thr = 0; yield* hold(1.5); I.thr = .22; yield* hold(3); I.thr = 0; yield* S[7]();
+    },
+    *7() { c.cap = 7; yield* brake(1, 3900, .8); yield* until(() => c.speed < 1); I.brk = 0; c.gear = 0; yield* hold(1.3); yield* rev(3000, .7); yield* hold(1.6); c.ignition(false); yield* until(() => c.rpm < 1, 5); yield* hold(1.4); },
+  };
+  const start = {2: [0, 0], 3: [0, 0], 4: [4, 57], 5: [6, 120], 6: [7, 165], 7: [8, 180]};
+  dt = yield;
+  for (;;) {
+    if (only === 0) for (let k = 1; k < 8; k++) yield* S[k]();
+    else { if (start[only]) yield* ready(...start[only]); yield* S[only](); go(); }
+  }
+}
+
+// ---------------------------------------------------------------- the sound
+class Biquad {
+  constructor() { this.a = this.b = 0; }
+  band(f, q, sr) { const w = 2 * Math.PI * Math.min(f, sr * .45) / sr, s = Math.sin(w) / (2 * q), n = 1 + s; this.g = s / n; this.c1 = -2 * Math.cos(w) / n; this.c2 = (1 - s) / n; return this; }
+  run(x) { const y = this.g * x + this.a; this.a = this.b - this.c1 * y; this.b = -this.g * x - this.c2 * y; return y; }
+}
+class Pipe {                                        // one exhaust pipe: pulses bounce up and down it
+  constructor(sr) { this.buf = new Float32Array(4096); this.i = 0; this.lp = 0; this.sr = sr; }
+  run(x, d, fb) { const p = this.i - d * this.sr + 4096, k = p | 0, f = p - k, y = this.buf[k & 4095] * (1 - f) + this.buf[(k + 1) & 4095] * f;
+    this.lp += (y - this.lp) * .42; const o = x - this.lp * fb; this.buf[this.i] = o; this.i = (this.i + 1) & 4095; return o; }
+}
+class Sound {
+  constructor(sr) {
+    this.sr = sr; this.ph = 0; this.seed = 22222; this.p = [new Pipe(sr), new Pipe(sr)];
+    this.env = [0, 0]; this.slow = [0, 0]; this.sm = [0, 0]; this.px = [0, 0]; this.nz = [0, 0]; this.lo = [0, 0]; this.lo2 = [0, 0]; this.dc = [0, 0];
+    this.intake = new Biquad(); this.wt = 0; this.whp = 0; this.boost = 0; this.bov = 0;
+    this.bass = .7; this.bs = .7; this.bovt = 9; this.bovb = new Biquad().band(420, .8, sr); this.shaft = 0; this.j = [0, 1, 2, 3].map(() => new Biquad()); this.sg = [new Biquad(), new Biquad()]; this.hp = 0; this.tur = 0; this.pt = 0; this.pn = 0; this.pa = 0; this.pe = 0; this.pe2 = 0; this.dip = 0; this.sh = [0, 0]; this.sw = [0, 0, 0, 0]; this.srpm = 0; this.mtp = 0; this.gr = 0; this.thp = 0; this.pump = 0; this.pp = 0; this.sb = [[185, 1.1], [430, 1.2], [1150, 1.1], [130, .9]].map(([f, q]) => new Biquad().band(f, q, sr)); this.st = 0; this.stp = 0; this.clk = 0; this.clkf = new Biquad().band(900, 1.5, sr); this.lift = 0; this.amp = 0; this.pop = 0; this.vol = 1; this.room = new Float32Array(16384); this.ri = 0;
+    this.set('v8');
+  }
+  rnd() { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) | 0; return this.seed / 2147483648; }
+  set(k) {
+    const e = this.e = ENGINES[k]; this.next = 0; this.ph = 0;
+    this.cylAmp = Array.from({length: e.cyl}, (_, i) => 1 + e.uneven * Math.sin(i * 2.4 + 1));
+    this.f = [0, 1].map(b => e.res.map(([f, q]) => new Biquad().band(f * (b ? 1.09 : 1), q, this.sr)));
+  }
+  dump() { if (this.e.turbo && this.boost > .22 && this.bovt > .25) { this.bov = Math.min(1, this.boost * 1.2); this.bovt = 0; this.boost *= .3; this.pn = 0; this.pt = this.e.jet > 1 ? .085 : .012; this.pop *= .25; this.lift *= .5; } }
+  event(n) {
+    if (n === 'limit') { if (Math.abs(this.rnd()) < .5 * this.e.pops) this.pop = .8; }
+    if (n === 'up') { this.pop = .75 * this.e.pops; this.dump(); }
+    if (n === 'clunk') this.clk = .5;
+    if (n === 'key') { this.pump = 1; this.clk = .16; }
+    if (n === 'starter') { this.clk = 1.1; this.srpm = 0; this.pump = 0; }
+    if (n === 'fire') { this.pop = .5; this.lift = 0; }
+  }
+  render(L, R, n, car) {
+    const sr = this.sr, e = this.e, rpm = car.rpm, run = car.power === 'run', load = run ? car.load : 0, spin = rpm / 9000;
+    const inc = rpm / 120 / sr, step = 1 / e.cyl;
+    const strength = car.power === 'crank' ? .16 : run ? .34 + .66 * Math.pow(load, .7) : 0;
+    this.bs += (this.bass - this.bs) * .05; const bass = this.bs, air0 = 1 - .72 * bass;                   // bass 0..1 darkens the exhaust and fills in the bottom
+    const cutoff = (e.cut[0] + e.cut[1] * load * (.45 + .55 * spin) + e.cut[2] * spin) * Math.pow(.085, bass) * 1.1, k = 1 - Math.exp(-2 * Math.PI * cutoff / sr);
+    const period = rpm > 60 ? 120 / rpm / e.cyl : .3;                       // seconds between bangs
+    const dec = Math.exp(-1 / (sr * clamp(period * .30, .0006, .0032))), decS = Math.exp(-1 / (sr * clamp(period * .62, .0011, .0075)));
+    const att = 1 - Math.exp(-1 / (sr * .00012 * (1.9 - load)));
+    const crankOn = car.power === 'crank';
+    const drive = 1.0 + 1.5 * load, level = (run ? .62 + .18 * spin + .12 * load : crankOn ? .42 : .25) * e.gain;
+    // overrun crackle after lifting off at high revs
+    if (run && load > .5) this.lift = 1; else this.lift *= Math.exp(-n / sr / 1.1);
+    const crack = run && load < .08 && rpm > 3000 ? this.lift * 17 * e.pops * Math.min(1, (rpm - 3000) / 2500) / sr : 0;
+    // Turbo: shaft speed and boost pressure are separate. Lift off and the pressure is dumped while the shaft coasts down.
+    const A = this.bov; let jetP = 0;
+    if (e.turbo) {
+      const tb = load * clamp((rpm - e.lag) / 2800, 0, 1); if (load < .12 && car.shiftT <= 0) this.dump();
+      this.boost += (tb - this.boost) * Math.min(1, n / sr / (tb > this.boost ? e.spool : .18));
+      this.shaft += (Math.max(tb, .12 * spin) - this.shaft) * Math.min(1, n / sr / (tb > this.shaft ? e.spool * .9 : .75)); this.bovt += n / sr;
+      const T = e.jetT * (.55 + .45 * A), x = this.bovt / T; jetP = x < 1 ? A * Math.pow(1 - x, 1.25) : 0;                  // pipe pressure left
+      const f = 1250 + 1500 * Math.sqrt(jetP);
+      this.j[0].band(f, 8, sr); this.j[1].band(f * 1.83, 9, sr); this.j[2].band(f * 2.9, 3, sr); this.j[3].band(520, 1.1, sr);
+      this.sg[0].band(e.sf * (1 + .5 * this.pe), 1.5, sr); this.sg[1].band(e.sf * 2.6 * (1 + .25 * this.pe), 2.2, sr);
+    } else this.boost = this.bov = this.shaft = 0;
+    this.intake.band(260 + 900 * spin, .8, sr);
+    const ped = Math.exp(-1 / (sr * .017)), pea = 1 - Math.exp(-1 / (sr * .0016)), popd = Math.exp(-1 / (sr * .0045)), clkd = Math.exp(-1 / (sr * .012));
+    const cyc = rpm / 120, shk = 1 - Math.exp(-2 * Math.PI * 210 / sr), shg = 2.2 * bass, subA = run ? bass * (.14 + .24 * load) : 0;
+    for (let j = 0; j < 4; j++) { const o = e.ord[j] || 0, q = o ? Math.log2(Math.max(1, cyc * o) / 72) : 9; this.sw[j] = subA * Math.exp(-q * q * 1.6); }   // engine orders that sit near 72 Hz
+    const crank = car.power === 'crank', squeeze = crank ? .5 + .5 * Math.cos(6.28318 * car.cph) : 0, pumpd = Math.exp(-1 / (sr * .45)), half = crank ? car.catching : 0; const wf = rpm / 60 * 13.2, tf = 1500 + 6300 * this.shaft;
+    for (let s = 0; s < n; s++) {
+      this.ph += inc; if (this.ph >= 1) { this.ph -= 1; this.next = 0; }
+      while (this.next < e.cyl && this.ph >= this.next * step) {
+        const lit = half && Math.abs(this.rnd()) < half * .75 ? 5 + 3 * half : 1, b = e.banks[this.next], a = lit * this.cylAmp[this.next] * strength * (1 + .09 * this.rnd() * (1.6 - load)); this.env[b] += a; this.slow[b] += a; this.next++;
+      }
+      const w = this.rnd();
+      if (crack && Math.abs(this.rnd()) < crack) this.pop = .35 + .75 * Math.abs(this.rnd());
+      let l = 0, r = 0;
+      for (let b = 0; b < (e.banks.length > 7 ? 2 : 1); b++) {
+        this.env[b] *= dec; this.slow[b] *= decS;
+        const raw = this.env[b] * 1.5 - this.slow[b] * .62 + w * this.env[b] * e.noise * (1 + load) + (b === (this.ri >> 9 & 1) || e.banks.length < 8 ? this.pop * w * 1.6 : 0);
+        this.sm[b] += (raw - this.sm[b]) * att;
+        let x = this.p[b].run(this.sm[b], e.pipe[b], e.fb);
+        let y = x * .30 + (x - this.px[b] * .93) * (1.5 + 1.6 * load) * air0; this.px[b] = x; const f = this.f[b], q = e.res; for (let j = 0; j < 3; j++) y += f[j].run(x) * q[j][2] * .95;
+        y = Math.tanh(y * drive);
+        this.lo[b] += (y - this.lo[b]) * k; this.lo2[b] += (this.lo[b] - this.lo2[b]) * Math.min(1, k * 1.8); y = this.lo2[b];
+        const pan = e.banks.length > 7 ? .32 : 0; l += y * (b ? 1 - pan : 1); r += y * (b ? 1 : 1 - pan);
+      }
+      this.pop *= popd;
+      for (let j = 0; j < e.ord.length; j++) { const u = Math.sin(6.28318 * this.ph * e.ord[j]) * this.sw[j]; l += u; r += u; }
+      this.sh[0] += (l - this.sh[0]) * shk; this.sh[1] += (r - this.sh[1]) * shk; l += this.sh[0] * shg; r += this.sh[1] * shg;
+      const air = this.intake.run(w * (.3 + this.env[0] + this.env[1])) * (run ? .04 + .55 * load * (.3 + spin) * (1 - .55 * bass) : .04 * spin);
+      let m = air, v = 0;
+      if (e.whine && run) { this.wt += wf / sr; if (this.wt > 1) this.wt -= 1; m += Math.sin(6.28318 * this.wt) * e.whine * spin * (.5 + load); }
+      if (e.turbo) {
+        const sp = this.shaft * this.shaft; this.whp += tf * (1 - .10 * this.dip) / sr; if (this.whp > 1) this.whp -= 1;
+        const tone = Math.sin(6.28318 * this.whp);
+        m += (tone + .35 * tone * tone * tone) * .036 * sp * (1 - .55 * this.dip) + this.bovb.run(w) * this.boost * .10;
+        if (A > .01 && this.bovt < 1.6) {
+          const t = this.bovt + s / sr, w2 = this.rnd();
+          this.tur += (w2 - this.tur) * .012; const rough = 1 + 4.5 * this.tur;                       // the jet is never perfectly steady
+          if (jetP > 0) {
+            const crack = 1 + 1.6 * Math.exp(-t / .009), open = 1 - Math.exp(-t / .0022);
+            this.hp += (w2 - this.hp) * .24; const hiss = w2 - this.hp, g0 = Math.pow(jetP, .8) * open * crack * rough * e.jet;
+            v += (hiss * .13 + this.j[0].run(w2) * 2.1 + this.j[1].run(w2) * 1.1 + this.j[2].run(w2) * .35 + this.j[3].run(w2) * .5) * g0;
+          }
+          // compressor surge: separate puffs that slow down and weaken
+          this.pt -= 1 / sr;
+          if (this.pt <= 0 && this.pn < 4 + A * 7) {
+            this.pa = A * Math.pow(.80, this.pn) * (1 + .16 * this.rnd()); this.pe2 = 1; this.pt = e.gap * (1 + .075 * this.pn) * (1 + .05 * this.rnd()); this.pn++; }
+          this.pe2 *= ped; this.pe += (this.pe2 - this.pe) * pea; this.dip = this.pe * A;
+          v += (this.sg[0].run(w2) * 1.9 + this.sg[1].run(w2) * .9 + tone * .05) * this.pe * this.pa * e.surge;
+        } else this.dip *= .999;
+      }
+      // starter: pinion chewing the ring gear, electric motor behind it, everything sagging on each compression
+      this.st += ((crank ? 1 : 0) - this.st) * (crank ? .004 : .00022);
+      if (this.st > .002) {
+        this.srpm += ((crank ? Math.min(rpm, 225) : 0) - this.srpm) * (crank ? .003 : .0006);
+        const mesh = this.srpm / 60 * 62 / sr; this.stp = (this.stp + mesh) % 1; this.mtp = (this.mtp + mesh * .5) % 1;
+        const sq = crank ? squeeze : 0, push = sq * sq * sq, gate = .16 + .84 * sq;            // loud while it fights the compression, quiet between
+        this.gr += (w - this.gr) * .16;                                                        // rough metal-on-metal grind instead of a clean tone
+        const g1 = this.stp * 2 - 1, teeth = g1 * .42 * (1 + 2.2 * this.gr) + this.gr * 2.6 + (this.mtp * 2 - 1) * .35;
+        const raw = Math.tanh(teeth * 1.3) * gate;
+        m += (this.sb[0].run(raw) * 1.3 + this.sb[1].run(raw) * 1.15 + this.sb[2].run(raw) * .45) * this.st * .40;
+        m += this.sb[3].run(w * push) * this.st * 1.4;                                         // air huffing past the valves
+        this.thp = (this.thp + (46 + 26 * sq) / sr) % 1;                                       // the whole engine rocking on its mounts
+        const th = Math.sin(6.28318 * this.thp); m += Math.tanh(th * 2.2) * push * this.st * .42;
+      }
+      if (this.pump > .001) { this.pump *= pumpd; this.pp = (this.pp + (395 + 25 * this.pump) / sr) % 1; m += (Math.sin(6.28318 * this.pp) + .5 * Math.sin(6.28318 * 2 * this.pp) + .25 * Math.sin(6.28318 * 5 * this.pp) + w * .5) * .016 * Math.min(1, this.pump * 4); }
+      if (this.clk > .001) { this.clk *= clkd; m += this.clkf.run(w * this.clk) * 1.4; }
+      this.amp += (level - this.amp) * .002;
+      l = l * this.amp * (1 - .48 * bass) + m; r = r * this.amp * (1 - .48 * bass) + m;
+      // a little street around the car
+      l += v; r += v * .92;
+      const o = this.ri; this.room[o] = (l + r) * .5; const q1 = this.room[(o - 1390) & 16383], q2 = this.room[(o - 2310) & 16383]; this.ri = (o + 1) & 16383;
+      l += q1 * .11; r += q2 * .11;
+      this.dc[0] += (l - this.dc[0]) * .0026; this.dc[1] += (r - this.dc[1]) * .0026;
+      L[s] = Math.tanh((l - this.dc[0]) * 1.05) * this.vol; R[s] = Math.tanh((r - this.dc[1]) * 1.05) * this.vol;
+    }
+  }
+}
+// Drag race physics: engine, clutch, gearbox, tyres. One step = 0.5 ms.
+const GEARS = [2.40, 1.72, 1.32, 1.05, 0.87, 0.73], WHEEL_R = 0.32, ETA = 0.9, QUARTER = 402.34, G = 9.81;
+const CARS = [
+  {id: 't4', name: 'Hot hatch', engine: 'Turbo four', sound: 't4', price: 0, tq: 215, peak: 4200, red: 7000, mass: 1230, drive: 'F', vmax: 245, turbo: {gain: .85, lag: 2400, tau: .32}, color: '#E8E4DA', grip: .12},
+  {id: 'i6', name: 'Street coupe', engine: 'Straight six', sound: 'i6', price: 4000, tq: 410, peak: 4800, red: 7300, mass: 1420, drive: 'R', vmax: 260, color: '#2F6FEB'},
+  {id: 'v8', name: 'Muscle car', engine: 'Muscle V8', sound: 'v8', price: 9000, tq: 610, peak: 4400, red: 6800, mass: 1680, drive: 'R', vmax: 270, color: '#F5222D'},
+  {id: 't6', name: '2JZ coupe', engine: '2JZ turbo', sound: 't6', price: 16000, tq: 390, peak: 5000, red: 7400, mass: 1500, drive: 'R', vmax: 290, turbo: {gain: 1.05, lag: 3100, tau: .48}, color: '#F2A516'},
+  {id: 'v10', name: 'Race V10', engine: 'Race V10', sound: 'v10', price: 26000, tq: 590, peak: 6900, red: 8700, mass: 1430, drive: 'R', vmax: 315, color: '#35C46A', grip: .25},
+  {id: 'v12', name: 'GT V12', engine: 'V12', sound: 'v12', price: 38000, tq: 720, peak: 6200, red: 8300, mass: 1640, drive: 'R', vmax: 330, color: '#9B6BFF', grip: .2},
+];
+const UPG = [
+  {id: 'eng', name: 'Engine', max: 4, cost: 700, text: '+7% power each'},
+  {id: 'tyre', name: 'Tyres', max: 4, cost: 500, text: 'more grip off the line'},
+  {id: 'gb', name: 'Gearbox', max: 3, cost: 600, text: 'faster shifts'},
+  {id: 'wt', name: 'Weight', max: 3, cost: 550, text: '-50 kg each'},
+  {id: 'nos', name: 'Nitrous', max: 3, cost: 1400, text: 'press N for a boost'},
+];
+const cl = (x, a, b) => x < a ? a : x > b ? b : x;
+function shape(c, r) { return r < c.peak ? .55 + .45 * Math.sin(Math.PI / 2 * cl((r - 800) / (c.peak - 800), 0, 1)) : 1 - .3 * Math.pow(cl((r - c.peak) / (c.red - c.peak), 0, 1.3), 1.5); }
+function torque(c, r, boost) { return c.tq * shape(c, r) * (1 + (c.turbo ? c.turbo.gain * boost : 0)); }
+function finalDrive(c) { return (c.red * 2 * Math.PI / 60 * WHEEL_R) / (c.vmax / 3.6 * GEARS[5]); }
+function bestShift(c) {        // rpm at which the next gear pulls harder
+  return GEARS.slice(0, 5).map((g, i) => { const n = GEARS[i + 1]; for (let r = c.peak; r < c.red; r += 25) if (torque(c, r, 1) * g <= torque(c, r * n / g, 1) * n) return r; return c.red - 60; });
+}
+class Racer {
+  constructor(c, up = {}) {
+    this.c = c; this.up = up; this.fd = finalDrive(c); this.mass = c.mass - 50 * (up.wt || 0) + 80;
+    this.mu = 1.15 + (c.grip || 0) + .1 * (up.tyre || 0); this.pmul = 1 + .07 * (up.eng || 0); this.shiftTime = .24 - .04 * (up.gb || 0);
+    this.nosLeft = up.nos ? 1.6 + .9 * up.nos : 0; this.nosPow = .25 + .08 * (up.nos || 0);
+    this.Ie = .30; this.Iw = 3.2; this.idle = 900; this.opt = bestShift(c);
+    this.reset();
+  }
+  reset() { Object.assign(this, {we: this.idle * Math.PI / 30, ww: 0, v: 0, x: 0, gear: 1, thr: 0, launched: false, held: true, cap: 0, ramp: 0, rampT: 1, shiftT: 0, locked: false, boost: 0, nos: 0, cut: 0, slip: 0, t: 0, load: 0, spin: 0, lastA: 0, splits: {}, events: [], done: false, rating: ''}); }
+  get rpm() { return this.we * 30 / Math.PI; }
+  launch() { if (this.launched) return; this.launched = true; this.held = false; this.ramp = 0; this.rampT = .13; this.t = 0; this.launchRpm = this.rpm; }
+  shift(d) {
+    if (!this.launched || this.shiftT > 0 || this.done) return;
+    const g = this.gear + d; if (g < 1 || g > 6) return;
+    if (d > 0) { const e = this.rpm - this.opt[this.gear - 1]; this.rating = Math.abs(e) < 260 ? 'PERFECT' : Math.abs(e) < 650 ? 'GOOD' : e < 0 ? 'EARLY' : 'LATE'; }
+    this.gear = g; this.lastShift = this.t; this.shiftT = this.shiftTime; this.locked = false; this.events.push(d > 0 ? 'up' : 'down');
+  }
+  fireNos() { if (this.launched && this.nosLeft > 0 && !this.nos) { this.nos = 1; this.events.push('nos'); } }
+  step(dt, thrIn, brk = 0) {
+    const c = this.c, ratio = GEARS[this.gear - 1] * this.fd;
+    let thr = thrIn; if (this.shiftT > 0) { this.shiftT -= dt; thr = 0; if (this.shiftT <= 0) { this.ramp = 0; this.rampT = .07; } }
+    const rpm = this.rpm;
+    // turbo
+    if (c.turbo) { const tgt = thr * cl((rpm - c.turbo.lag) / 2200, 0, 1); this.boost += (tgt - this.boost) * dt / (tgt > this.boost ? c.turbo.tau : .15); }
+    // engine torque
+    if (rpm > c.red) { if (this.cut <= 0) this.events.push('limit'); this.cut = .045; }
+    if (this.cut > 0) this.cut -= dt;
+    let Te = this.cut > 0 ? 0 : thr * torque(c, rpm, this.boost) * this.pmul;
+    if (this.nos) { if (thr > .5) Te *= 1 + this.nosPow; this.nosLeft -= dt; if (this.nosLeft <= 0) { this.nos = 0; this.nosLeft = 0; } }
+    const fric = 18 + .0055 * rpm + (thr < .05 ? .008 * rpm : 0);
+    if (rpm < this.idle && thr < .3) Te += cl((this.idle - rpm) * .2, 0, 70);
+    this.load = this.cut > 0 || this.shiftT > 0 ? 0 : thr;
+    // tyres: weight moves back under acceleration
+    const acc = this.lastA || 0, transfer = this.mass * acc * .52 / 2.6;
+    const N = Math.max(1000, this.mass * G * (c.drive === 'F' ? .6 : .52) + (c.drive === 'F' ? -transfer : transfer));
+    const ground = this.ww * WHEEL_R, sv = ground - this.v, pk = .9 + .08 * this.v, kappa = sv / Math.max(this.v, 3);
+    const fk = Math.abs(sv) < pk ? sv / pk : Math.sign(sv) * (1 - .22 * Math.min(1, (Math.abs(sv) - pk) / 12));
+    const F = this.mu * N * fk; this.slip = kappa;
+    // clutch
+    if (this.held) { this.ww = 0; this.v = 0; this.we = Math.max(0, this.we + (Te - fric) / this.Ie * dt); }
+    else {
+      this.ramp = Math.min(1, this.ramp + dt / this.rampT);
+      const cap = this.shiftT > 0 ? 0 : (this.ramp >= 1 ? 3.5 : 1.8 * this.ramp) * c.tq * this.pmul * (1 + (c.turbo ? c.turbo.gain : 0));
+      if (this.locked) {
+        const I = this.Ie * ratio * ratio + this.Iw, aw = ((Te - fric) * ratio * ETA - F * WHEEL_R) / I, need = (Te - fric) - this.Ie * aw * ratio;
+        if (Math.abs(need) > cap) this.locked = false; else { this.ww += aw * dt; this.we = this.ww * ratio; }
+      }
+      if (!this.locked) {
+        const d = this.we - this.ww * ratio, Tc = cap * Math.sign(d);
+        this.we = Math.max(0, this.we + (Te - fric - Tc) / this.Ie * dt); this.ww += (Tc * ratio * ETA - F * WHEEL_R) / this.Iw * dt;
+        if (cap > 0 && Math.sign(this.we - this.ww * ratio) !== Math.sign(d)) { this.locked = true; this.we = this.ww * ratio; }
+      }
+      if (this.ww < 0) this.ww = 0;
+    }
+    // car
+    const drag = .5 * 1.2 * .68 * this.v * this.v + .015 * this.mass * G + brk * this.mass * 7 * (this.v > .1 ? 1 : 0), a = (F - drag) / this.mass;
+    this.lastA = this.lastA * .98 + a * .02; this.v = Math.max(0, this.v + a * dt); this.x += this.v * dt;
+    this.spin = cl((Math.abs(sv) - 1.5) / 6, 0, 1) * (this.v < 45 ? 1 : 0) * (this.held ? 0 : 1);
+    if (this.launched && !this.done) {
+      this.t += dt;
+      for (const [k, d] of [['60', 18.29], ['330', 100.58], ['660', 201.17], ['1000', 304.8]]) if (!this.splits[k] && this.x >= d) this.splits[k] = this.t;
+      if (this.x >= QUARTER) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
+    }
+  }
+}
+// pick the launch rpm that gives the best 60 ft time
+function bestLaunch(c, up) {
+  let best = [9, 3000];
+  for (let r = 2000; r <= c.red - 300; r += 250) {
+    const p = new Racer(c, up); p.we = r * Math.PI / 30; p.launch();
+    for (let i = 0; i < 12000 && !p.splits['60']; i++) p.step(.0005, 1);
+    if (p.splits['60'] && p.splits['60'] < best[0]) best = [p.splits['60'], r];
+  }
+  return best[1];
+}
+if (typeof module !== 'undefined') module.exports = {Racer, CARS, UPG, bestLaunch, bestShift, QUARTER, GEARS, finalDrive};
+// The audio thread runs both cars, so the sound and the race come from the same numbers.
+class Voice {                                    // what Sound needs to know about an engine
+  constructor() { this.power = 'off'; this.rpm = 0; this.load = 0; this.shiftT = 0; this.cph = 0; this.catching = 0; }
+}
+class Noise {
+  constructor(sr, f, q) { this.b = new Biquad().band(f, q, sr); this.s = 12345; this.lp = 0; }
+  n() { this.s = (Math.imul(this.s, 1664525) + 1013904223) | 0; return this.s / 2147483648; }
+}
+class Drag extends AudioWorkletProcessor {
+  constructor() {
+    super(); const sr = sampleRate; this.sr = sr;
+    this.snd = [new Sound(sr), new Sound(sr)]; this.vo = [new Voice(), new Voice()]; this.R = [null, null];
+    this.tmp = [new Float32Array(128), new Float32Array(128)];
+    this.sq = new Noise(sr, 1900, 2.2); this.sq2 = new Noise(sr, 2700, 3); this.hs = new Noise(sr, 5200, .8); this.wind = new Noise(sr, 300, .6);
+    this.key = 0; this.ped = 0; this.brk = 0; this.vol = .8; this.vs = 0; this.phase = 'idle'; this.T = 0; this.n = 0; this.tree = {}; this.out = [];
+    this.port.onmessage = ({data: m}) => this.msg(m);
+  }
+  msg(m) {
+    if ('vol' in m) this.vol = m.vol;
+    if ('bass' in m) this.snd.forEach(s => s.bass = m.bass);
+    if ('key' in m) this.key = m.key;
+    if (m.setup) this.setup(m.setup);
+    if (m.quit) { this.phase = 'idle'; this.R = [null, null]; this.vo.forEach(v => { v.power = 'off'; v.rpm = 0; }); }
+    const p = this.R[0]; if (!p) return;
+    if (m.launch) {
+      if (this.phase === 'tree' || this.phase === 'ready') { if (!p.launched) { this.foul = true; this.tree.red = 1; p.launch(); p.launchClock = this.T; this.events('foul'); } }
+      else if (this.phase === 'race' && !p.launched) { p.launch(); p.launchClock = this.T; }
+      else if (p.launched) p.shift(1);
+    }
+    if (m.shift) p.shift(m.shift);
+    if (m.nos) p.fireNos();
+  }
+  setup(s) {
+    const mk = (d, i) => { if (!d) return null; const r = new Racer(CARS.find(c => c.id === d.car), d.up || {}); r.ai = d.ai; r.lane = i; r.best = d.best; return r; };
+    this.R = [mk(s.player, 0), mk(s.rival, 1)];
+    this.R.forEach((r, i) => { const v = this.vo[i]; v.power = r ? 'crank' : 'off'; v.rpm = 0; v.cph = 0; v.catching = 0; v.t = -i * .35; v.crankFor = 1.0 + .35 * Math.random(); if (r) { this.snd[i].set(r.c.sound); this.snd[i].event('starter'); r.we = 0; } });
+    this.phase = 'start'; this.T = 0; this.foul = false; this.tree = {}; this.green = 0; this.out = []; this.ped = 0; this.brk = 0; this.finished = false;
+    this.treeAt = 3.2; this.readyFor = 1.1 + Math.random() * 1.2;
+  }
+  events(e) { this.out.push(e); }
+  crank(i, dt) {                                 // starter, then the engine catches
+    const v = this.vo[i], r = this.R[i]; v.t += dt; if (v.t < 0) return;
+    const spin = 182 * (1 - Math.exp(-v.t / .2)); v.cph += v.rpm / 60 * 3 * dt; const sq = .5 + .5 * Math.cos(6.28318 * v.cph);
+    v.catching = Math.min(1, Math.max(0, (v.t - v.crankFor + .3) / .3));
+    v.rpm += (spin * (1.32 - .66 * sq) + v.catching * 330 - v.rpm) * Math.min(1, dt / .03);
+    if (v.t > v.crankFor) { v.power = 'run'; r.we = 1700 * Math.PI / 30; this.snd[i].event('fire'); v.flare = .35; }
+  }
+  stepCar(i, dt) {
+    const r = this.R[i], v = this.vo[i]; if (!r) return;
+    if (v.power === 'crank') { this.crank(i, dt); return; }
+    let thr = 0, brk = 0;
+    if (i === 0) {
+      if (!r.launched) {                         // clutch in: the pedal sets the revs, tap it to hold them
+        this.ped += (this.key ? 1.7 : -2.2) * dt; this.ped = Math.min(1, Math.max(0, this.ped));
+        const tgt = r.idle + this.ped * (r.c.red + 400 - r.idle);
+        r.step(dt, this.ped); let rpm = r.rpm + (tgt - r.rpm) * Math.min(1, dt / .11);
+        if (rpm > r.c.red) { rpm = r.c.red - 180; if (this.T - (this.limT || 0) > .07) { this.limT = this.T; r.events.push('limit'); } }
+        if (this.ped < .02) rpm = Math.max(rpm, r.idle); r.we = rpm * Math.PI / 30; r.load = this.ped;
+        if (v.flare > 0) { v.flare -= dt; r.we = Math.max(r.we, (r.idle + 700 * v.flare / .35) * Math.PI / 30); }
+        return;
+      }
+      thr = r.done ? 0 : this.key; brk = r.done ? 1 : 0;
+    } else {
+      const a = r.ai;
+      if (!r.launched) {
+        let tgt = r.idle;
+        if (this.phase === 'tree' || this.phase === 'race') tgt = a.launchRpm + 140 * Math.sin(this.T * 9);
+        if (v.flare > 0) { v.flare -= dt; tgt = Math.max(tgt, r.idle + 700 * v.flare / .35); }
+        r.step(dt, 0); r.we += (tgt * Math.PI / 30 - r.we) * Math.min(1, dt / .15); r.load = tgt > r.idle + 300 ? .55 : 0;
+        if (this.phase === 'race' && this.T >= this.green + a.react) { r.launch(); r.launchClock = this.T; r.tgt = r.opt[0] + a.e[0]; }
+        return;
+      }
+      if (!r.done) {
+        thr = 1;
+        if (r.gear < 6 && r.shiftT <= 0 && r.t - (r.lastShift || 0) > .4 && r.rpm >= Math.min(r.tgt, r.c.red - 30)) { r.shift(1); r.tgt = (r.opt[r.gear - 1] || 0) + a.e[r.gear - 1]; }
+        if (a.nosGear && r.gear >= a.nosGear) r.fireNos();
+      } else brk = 1;
+    }
+    if (r.done && r.v < 6) r.held = true;
+    r.step(dt, thr, brk);
+    if (r.done && !r.finishClock) r.finishClock = this.T;
+  }
+  sim(dt) {
+    this.T += dt;
+    const [p, q] = this.R;
+    if (this.phase === 'start' && this.vo.every((v, i) => !this.R[i] || v.power === 'run') && this.T > this.treeAt) { this.phase = 'tree'; this.tree = {pre: 1}; this.tt = 0; this.events('stage'); }
+    if (this.phase === 'tree' && !this.foul) {
+      this.tt += dt; const t = this.tt;
+      if (t > .6 && !this.tree.stage) { this.tree.stage = 1; this.events('staged'); }
+      const a0 = .6 + this.readyFor, n = t < a0 ? 0 : Math.min(3, 1 + Math.floor((t - a0) / .5));
+      if (n !== (this.tree.amber || 0)) { this.tree.amber = n; this.events('amber'); }
+      if (t >= a0 + 1.5) { this.tree.green = 1; this.tree.amber = 0; this.phase = 'race'; this.green = this.T; this.events('green'); }
+    }
+    if (this.phase === 'tree' && this.foul) { this.phase = 'race'; this.green = this.T + .2; }
+    for (let i = 0; i < 2; i++) this.stepCar(i, dt);
+    if (this.phase === 'race' && !this.finished) {
+      const pd = p.done, qd = !q || q.done;
+      if ((pd && qd) || (pd && this.T - p.finishClock > 12) || (q && q.done && !p.launched && this.T - q.finishClock > 3) || this.T - this.green > 60) { this.finished = true; this.events('over'); }
+    }
+  }
+  pack(r, v) {
+    if (!r) return null;
+    return {rpm: v.power === 'run' ? r.rpm : v.rpm, power: v.power, gear: r.gear, v: r.v, x: r.x, t: r.t, launched: r.launched, held: r.held, done: r.done, et: r.et, trap: r.trap,
+      splits: r.splits, spin: r.spin, slip: r.slip, boost: r.boost, nos: r.nos, nosLeft: r.nosLeft, shiftT: r.shiftT, rating: r.rating, load: r.load, opt: r.opt,
+      react: r.launchClock !== undefined ? r.launchClock - this.green : null, finish: r.finishClock !== undefined ? r.finishClock - this.green : null, launchRpm: r.launchRpm, cut: r.cut > 0};
+  }
+  process(_, [out]) {
+    const L = out[0], R = out[1] || out[0], n = L.length, dt = n / this.sr, sub = Math.max(1, Math.round(dt / .0005));
+    if (this.phase !== 'idle') for (let k = 0; k < sub; k++) this.sim(dt / sub);
+    const fx = [];
+    for (let i = 0; i < 2; i++) {
+      const r = this.R[i], v = this.vo[i];
+      if (r && v.power === 'run') { v.rpm = r.rpm; v.load = r.load; v.shiftT = r.shiftT; while (r.events.length) { const e = r.events.shift(); if (e === 'up' || e === 'limit') this.snd[i].event(e); fx.push([i, e]); } }
+    }
+    this.vs += (this.vol - this.vs) * .05;
+    const [p, q] = this.R, d = p && q ? q.x - p.x : 0;
+    const gq = q ? .30 / (1 + (d / 22) ** 2) + .05 : 0;
+    this.snd[0].vol = this.vs; this.snd[0].render(L, R, n, this.vo[0]);
+    if (q) { this.snd[1].vol = this.vs * gq; this.snd[1].render(this.tmp[0], this.tmp[1], n, this.vo[1]); for (let s = 0; s < n; s++) { L[s] += this.tmp[0][s] * .55; R[s] += this.tmp[1][s] * 1.25; } }
+    if (p) {                                     // tyres, nitrous and wind
+      const sp = p.spin, ns = p.nos ? 1 : 0, w = Math.min(1, p.v / 70), g = this.vs;
+      for (let s = 0; s < n; s++) {
+        const a = this.sq.n(), b = this.hs.n(), c = this.wind.n();
+        let y = 0;
+        if (sp > .01) y += (this.sq.b.run(a) * 1.1 + this.sq2.b.run(this.sq2.n()) * .8) * sp * .55 * (1 + .3 * Math.sin(s * .21 + this.n));
+        if (ns) y += this.hs.b.run(b) * .22;
+        this.wind.lp += (c - this.wind.lp) * .04; y += this.wind.lp * w * w * .5;
+        L[s] += y * g; R[s] += y * g;
+      }
+    }
+    if (++this.n % 4 === 0 || this.out.length || fx.length) {
+      this.port.postMessage({phase: this.phase, T: this.T, green: this.green, tree: this.tree, foul: this.foul, ev: this.out.splice(0), fx,
+        p: this.pack(p, this.vo[0]), q: this.pack(q, this.vo[1])});
+    }
+    return true;
+  }
+}
+registerProcessor('drag', Drag);
+</script>
+<script>// Drag race physics: engine, clutch, gearbox, tyres. One step = 0.5 ms.
+const GEARS = [2.40, 1.72, 1.32, 1.05, 0.87, 0.73], WHEEL_R = 0.32, ETA = 0.9, QUARTER = 402.34, G = 9.81;
+const CARS = [
+  {id: 't4', name: 'Hot hatch', engine: 'Turbo four', sound: 't4', price: 0, tq: 215, peak: 4200, red: 7000, mass: 1230, drive: 'F', vmax: 245, turbo: {gain: .85, lag: 2400, tau: .32}, color: '#E8E4DA', grip: .12},
+  {id: 'i6', name: 'Street coupe', engine: 'Straight six', sound: 'i6', price: 4000, tq: 410, peak: 4800, red: 7300, mass: 1420, drive: 'R', vmax: 260, color: '#2F6FEB'},
+  {id: 'v8', name: 'Muscle car', engine: 'Muscle V8', sound: 'v8', price: 9000, tq: 610, peak: 4400, red: 6800, mass: 1680, drive: 'R', vmax: 270, color: '#F5222D'},
+  {id: 't6', name: '2JZ coupe', engine: '2JZ turbo', sound: 't6', price: 16000, tq: 390, peak: 5000, red: 7400, mass: 1500, drive: 'R', vmax: 290, turbo: {gain: 1.05, lag: 3100, tau: .48}, color: '#F2A516'},
+  {id: 'v10', name: 'Race V10', engine: 'Race V10', sound: 'v10', price: 26000, tq: 590, peak: 6900, red: 8700, mass: 1430, drive: 'R', vmax: 315, color: '#35C46A', grip: .25},
+  {id: 'v12', name: 'GT V12', engine: 'V12', sound: 'v12', price: 38000, tq: 720, peak: 6200, red: 8300, mass: 1640, drive: 'R', vmax: 330, color: '#9B6BFF', grip: .2},
+];
+const UPG = [
+  {id: 'eng', name: 'Engine', max: 4, cost: 700, text: '+7% power each'},
+  {id: 'tyre', name: 'Tyres', max: 4, cost: 500, text: 'more grip off the line'},
+  {id: 'gb', name: 'Gearbox', max: 3, cost: 600, text: 'faster shifts'},
+  {id: 'wt', name: 'Weight', max: 3, cost: 550, text: '-50 kg each'},
+  {id: 'nos', name: 'Nitrous', max: 3, cost: 1400, text: 'press N for a boost'},
+];
+const cl = (x, a, b) => x < a ? a : x > b ? b : x;
+function shape(c, r) { return r < c.peak ? .55 + .45 * Math.sin(Math.PI / 2 * cl((r - 800) / (c.peak - 800), 0, 1)) : 1 - .3 * Math.pow(cl((r - c.peak) / (c.red - c.peak), 0, 1.3), 1.5); }
+function torque(c, r, boost) { return c.tq * shape(c, r) * (1 + (c.turbo ? c.turbo.gain * boost : 0)); }
+function finalDrive(c) { return (c.red * 2 * Math.PI / 60 * WHEEL_R) / (c.vmax / 3.6 * GEARS[5]); }
+function bestShift(c) {        // rpm at which the next gear pulls harder
+  return GEARS.slice(0, 5).map((g, i) => { const n = GEARS[i + 1]; for (let r = c.peak; r < c.red; r += 25) if (torque(c, r, 1) * g <= torque(c, r * n / g, 1) * n) return r; return c.red - 60; });
+}
+class Racer {
+  constructor(c, up = {}) {
+    this.c = c; this.up = up; this.fd = finalDrive(c); this.mass = c.mass - 50 * (up.wt || 0) + 80;
+    this.mu = 1.15 + (c.grip || 0) + .1 * (up.tyre || 0); this.pmul = 1 + .07 * (up.eng || 0); this.shiftTime = .24 - .04 * (up.gb || 0);
+    this.nosLeft = up.nos ? 1.6 + .9 * up.nos : 0; this.nosPow = .25 + .08 * (up.nos || 0);
+    this.Ie = .30; this.Iw = 3.2; this.idle = 900; this.opt = bestShift(c);
+    this.reset();
+  }
+  reset() { Object.assign(this, {we: this.idle * Math.PI / 30, ww: 0, v: 0, x: 0, gear: 1, thr: 0, launched: false, held: true, cap: 0, ramp: 0, rampT: 1, shiftT: 0, locked: false, boost: 0, nos: 0, cut: 0, slip: 0, t: 0, load: 0, spin: 0, lastA: 0, splits: {}, events: [], done: false, rating: ''}); }
+  get rpm() { return this.we * 30 / Math.PI; }
+  launch() { if (this.launched) return; this.launched = true; this.held = false; this.ramp = 0; this.rampT = .13; this.t = 0; this.launchRpm = this.rpm; }
+  shift(d) {
+    if (!this.launched || this.shiftT > 0 || this.done) return;
+    const g = this.gear + d; if (g < 1 || g > 6) return;
+    if (d > 0) { const e = this.rpm - this.opt[this.gear - 1]; this.rating = Math.abs(e) < 260 ? 'PERFECT' : Math.abs(e) < 650 ? 'GOOD' : e < 0 ? 'EARLY' : 'LATE'; }
+    this.gear = g; this.lastShift = this.t; this.shiftT = this.shiftTime; this.locked = false; this.events.push(d > 0 ? 'up' : 'down');
+  }
+  fireNos() { if (this.launched && this.nosLeft > 0 && !this.nos) { this.nos = 1; this.events.push('nos'); } }
+  step(dt, thrIn, brk = 0) {
+    const c = this.c, ratio = GEARS[this.gear - 1] * this.fd;
+    let thr = thrIn; if (this.shiftT > 0) { this.shiftT -= dt; thr = 0; if (this.shiftT <= 0) { this.ramp = 0; this.rampT = .07; } }
+    const rpm = this.rpm;
+    // turbo
+    if (c.turbo) { const tgt = thr * cl((rpm - c.turbo.lag) / 2200, 0, 1); this.boost += (tgt - this.boost) * dt / (tgt > this.boost ? c.turbo.tau : .15); }
+    // engine torque
+    if (rpm > c.red) { if (this.cut <= 0) this.events.push('limit'); this.cut = .045; }
+    if (this.cut > 0) this.cut -= dt;
+    let Te = this.cut > 0 ? 0 : thr * torque(c, rpm, this.boost) * this.pmul;
+    if (this.nos) { if (thr > .5) Te *= 1 + this.nosPow; this.nosLeft -= dt; if (this.nosLeft <= 0) { this.nos = 0; this.nosLeft = 0; } }
+    const fric = 18 + .0055 * rpm + (thr < .05 ? .008 * rpm : 0);
+    if (rpm < this.idle && thr < .3) Te += cl((this.idle - rpm) * .2, 0, 70);
+    this.load = this.cut > 0 || this.shiftT > 0 ? 0 : thr;
+    // tyres: weight moves back under acceleration
+    const acc = this.lastA || 0, transfer = this.mass * acc * .52 / 2.6;
+    const N = Math.max(1000, this.mass * G * (c.drive === 'F' ? .6 : .52) + (c.drive === 'F' ? -transfer : transfer));
+    const ground = this.ww * WHEEL_R, sv = ground - this.v, pk = .9 + .08 * this.v, kappa = sv / Math.max(this.v, 3);
+    const fk = Math.abs(sv) < pk ? sv / pk : Math.sign(sv) * (1 - .22 * Math.min(1, (Math.abs(sv) - pk) / 12));
+    const F = this.mu * N * fk; this.slip = kappa;
+    // clutch
+    if (this.held) { this.ww = 0; this.v = 0; this.we = Math.max(0, this.we + (Te - fric) / this.Ie * dt); }
+    else {
+      this.ramp = Math.min(1, this.ramp + dt / this.rampT);
+      const cap = this.shiftT > 0 ? 0 : (this.ramp >= 1 ? 3.5 : 1.8 * this.ramp) * c.tq * this.pmul * (1 + (c.turbo ? c.turbo.gain : 0));
+      if (this.locked) {
+        const I = this.Ie * ratio * ratio + this.Iw, aw = ((Te - fric) * ratio * ETA - F * WHEEL_R) / I, need = (Te - fric) - this.Ie * aw * ratio;
+        if (Math.abs(need) > cap) this.locked = false; else { this.ww += aw * dt; this.we = this.ww * ratio; }
+      }
+      if (!this.locked) {
+        const d = this.we - this.ww * ratio, Tc = cap * Math.sign(d);
+        this.we = Math.max(0, this.we + (Te - fric - Tc) / this.Ie * dt); this.ww += (Tc * ratio * ETA - F * WHEEL_R) / this.Iw * dt;
+        if (cap > 0 && Math.sign(this.we - this.ww * ratio) !== Math.sign(d)) { this.locked = true; this.we = this.ww * ratio; }
+      }
+      if (this.ww < 0) this.ww = 0;
+    }
+    // car
+    const drag = .5 * 1.2 * .68 * this.v * this.v + .015 * this.mass * G + brk * this.mass * 7 * (this.v > .1 ? 1 : 0), a = (F - drag) / this.mass;
+    this.lastA = this.lastA * .98 + a * .02; this.v = Math.max(0, this.v + a * dt); this.x += this.v * dt;
+    this.spin = cl((Math.abs(sv) - 1.5) / 6, 0, 1) * (this.v < 45 ? 1 : 0) * (this.held ? 0 : 1);
+    if (this.launched && !this.done) {
+      this.t += dt;
+      for (const [k, d] of [['60', 18.29], ['330', 100.58], ['660', 201.17], ['1000', 304.8]]) if (!this.splits[k] && this.x >= d) this.splits[k] = this.t;
+      if (this.x >= QUARTER) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
+    }
+  }
+}
+// pick the launch rpm that gives the best 60 ft time
+function bestLaunch(c, up) {
+  let best = [9, 3000];
+  for (let r = 2000; r <= c.red - 300; r += 250) {
+    const p = new Racer(c, up); p.we = r * Math.PI / 30; p.launch();
+    for (let i = 0; i < 12000 && !p.splits['60']; i++) p.step(.0005, 1);
+    if (p.splits['60'] && p.splits['60'] < best[0]) best = [p.splits['60'], r];
+  }
+  return best[1];
+}
+if (typeof module !== 'undefined') module.exports = {Racer, CARS, UPG, bestLaunch, bestShift, QUARTER, GEARS, finalDrive};
+
+const LADDER = [
+  {name: 'Dani', car: 't4', up: {}, react: .42, err: 700, lerr: 1200, purse: 400},
+  {name: 'Rizky', car: 't4', up: {eng: 1, tyre: 1}, react: .36, err: 500, lerr: 800, purse: 600},
+  {name: 'Marek', car: 'i6', up: {}, react: .34, err: 450, lerr: 700, purse: 900},
+  {name: 'Ayu', car: 'i6', up: {eng: 2, tyre: 2, gb: 1}, react: .30, err: 350, lerr: 500, purse: 1300},
+  {name: 'Tomas', car: 'v8', up: {tyre: 2, eng: 1}, react: .28, err: 300, lerr: 450, purse: 1800},
+  {name: 'Petra', car: 'v8', up: {eng: 3, tyre: 4, gb: 2, wt: 2, nos: 1}, react: .22, err: 220, lerr: 350, purse: 2500, nosGear: 3},
+  {name: 'Budi', car: 't6', up: {eng: 2, tyre: 3, gb: 1, wt: 1}, react: .25, err: 250, lerr: 400, purse: 3300},
+  {name: 'Kenji', car: 't6', up: {eng: 4, tyre: 4, gb: 3, wt: 2, nos: 2}, react: .19, err: 180, lerr: 300, purse: 4500, nosGear: 3},
+  {name: 'Lukas', car: 'v10', up: {eng: 3, tyre: 4, gb: 3, wt: 3, nos: 2}, react: .16, err: 150, lerr: 250, purse: 6000, nosGear: 3},
+  {name: 'Nina', car: 'v12', up: {eng: 4, tyre: 4, gb: 3, wt: 3, nos: 3}, react: .11, err: 90, lerr: 150, purse: 9000, nosGear: 4, boss: true},
+];
+if (typeof module !== 'undefined') module.exports = {LADDER};
+
+// ------------------------------------------------------------------ save game
+const $ = id => document.getElementById(id), carById = id => CARS.find(c => c.id === id), idx = c => CARS.indexOf(c);
+let save = {money: 300, car: 't4', owned: {t4: {}}, next: 0, best: {}};
+try { const s = JSON.parse(localStorage.getItem('ves-drag')); if (s && s.owned) save = Object.assign(save, s); } catch (e) {}
+const store = () => { try { localStorage.setItem('ves-drag', JSON.stringify(save)); } catch (e) {} };
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const upCost = (c, u, lvl) => Math.round(u.cost * (1 + .3 * idx(c)) * (lvl + 1) / 50) * 50;
+function power(c, up = {}) { let b = 0; for (let r = 1500; r <= c.red; r += 50) b = Math.max(b, torque(c, r, 1) * (1 + .07 * (up.eng || 0)) * r / 7127); return Math.round(b); }
+const launchCache = {}, bl = (c, up) => { const k = c.id + JSON.stringify(up); return launchCache[k] || (launchCache[k] = bestLaunch(c, up)); };
+
+// ------------------------------------------------------------------ sound
+let ctx, node, S = null, recvT = 0;
+const tell = m => node && node.port.postMessage(m);
+async function boot() {
+  ctx = new AudioContext({latencyHint: 'interactive'});
+  const src = $('wk').textContent;
+  try { await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,' + encodeURIComponent(src)); }
+  catch (e) { await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([src], {type: 'text/javascript'}))); }
+  node = new AudioWorkletNode(ctx, 'drag', {numberOfInputs: 0, outputChannelCount: [2]});
+  node.port.onmessage = e => onState(e.data); node.onprocessorerror = e => { $('err').textContent = 'Sound engine stopped: ' + (e.message || 'error'); console.error('processorerror', e); };
+  node.connect(ctx.destination); await ctx.resume();
+  tell({vol: vol(), bass: $('bass').value / 100});
+}
+const vol = () => ($('vol').value / 100) ** 1.6;
+$('vol').oninput = () => tell({vol: vol()});
+$('bass').oninput = () => tell({bass: $('bass').value / 100});
+function beep(f, d, type = 'sine', g = .12) {
+  if (!ctx) return; const o = ctx.createOscillator(), a = ctx.createGain(), t = ctx.currentTime;
+  o.type = type; o.frequency.value = f; a.gain.setValueAtTime(g * vol(), t); a.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(a).connect(ctx.destination); o.start(t); o.stop(t + d + .02);
+}
+
+// ------------------------------------------------------------------ screens
+let mode = 'title', race = null, pick = 0;
+function show(m) { mode = m; ['title', 'garage', 'result'].forEach(k => $(k).hidden = k !== m); }
+$('enter').onclick = async () => { $('enter').disabled = true; try { await boot(); show('garage'); garage(); } catch (e) { $('err').textContent = 'Sound could not start: ' + e.message; $('enter').disabled = false; } };
+
+function garage() {
+  pick = Math.min(save.next, LADDER.length - 1);
+  race = null; S = null; drawGarage(); show('garage'); tell({quit: 1});
+}
+function drawGarage() {
+  const c = carById(save.car), up = save.owned[save.car];
+  $('money').textContent = fmt(save.money);
+  $('cars').innerHTML = CARS.map(k => {
+    const own = save.owned[k.id], on = k.id === save.car;
+    const r = own ? (on ? '<span class="tag win">Driving</span>' : '<span class="tag">Owned</span>') : `<button data-buy="${k.id}" ${save.money < k.price ? 'disabled' : ''}>${fmt(k.price)}</button>`;
+    return `<div class="row ${on ? 'on' : ''}" data-car="${k.id}"><span class="dot" style="background:${k.color}"></span><div><div class="nm">${k.name}</div><div class="sm">${k.engine} · ${power(k, save.owned[k.id] || {})} hp · ${k.mass} kg</div></div><div class="rt">${r}</div></div>`;
+  }).join('');
+  $('cname').textContent = c.name; $('cname').style.color = c.color;
+  $('ceng').textContent = c.engine + (c.turbo ? ' · turbo' : '') + ' · ' + (c.drive === 'F' ? 'front-wheel drive' : 'rear-wheel drive');
+  const best = save.best[c.id];
+  $('cstats').innerHTML = [[power(c, up) + ' hp', 'Power'], [(c.mass - 50 * (up.wt || 0)) + ' kg', 'Weight'], [(c.red / 1000).toFixed(1) + 'k', 'Redline'], [best ? best.toFixed(2) + ' s' : '—', 'Best ¼ mile']]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('ups').innerHTML = UPG.map(u => {
+    const l = up[u.id] || 0, cost = upCost(c, u, l), max = l >= u.max;
+    return `<div class="up"><div class="nm">${u.name}</div><div class="tx">${u.text}</div><div class="pips">${Array.from({length: u.max}, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</div>
+      <button data-up="${u.id}" ${max || save.money < cost ? 'disabled' : ''}>${max ? 'Max' : fmt(cost)}</button></div>`;
+  }).join('');
+  $('lad').innerHTML = LADDER.map((r, i) => {
+    const st = i < save.next ? '<span class="tag win">Beaten</span>' : i === save.next ? '<span class="tag next">Next</span>' : '';
+    const lock = i > save.next, rc = carById(r.car);
+    return `<div class="row ${i === pick ? 'on' : ''} ${lock ? 'lock' : ''}" data-rival="${i}"><span class="no">${i + 1}</span><span class="dot" style="background:${rc.color}"></span>
+      <div><div class="nm">${r.name}${r.boss ? ' 👑' : ''}</div><div class="sm">${rc.name} · finishes in ≈ ${rivalET(i)} s</div></div><div class="rt">${lock ? '' : fmt(i < save.next ? r.purse * .4 : r.purse)}<br>${st}</div></div>`;
+  }).join('');
+  $('race').textContent = pick < LADDER.length ? `Race ${LADDER[pick].name}` : 'Race';
+  $('race').disabled = pick > save.next;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-buy],[data-up],[data-car],[data-rival]'); if (!t || mode !== 'garage') return;
+  if (t.dataset.buy) { const c = carById(t.dataset.buy); if (save.money >= c.price) { save.money -= c.price; save.owned[c.id] = {}; save.car = c.id; } }
+  else if (t.dataset.up) { const c = carById(save.car), u = UPG.find(x => x.id === t.dataset.up), up = save.owned[c.id], l = up[u.id] || 0, cost = upCost(c, u, l); if (l < u.max && save.money >= cost) { save.money -= cost; up[u.id] = l + 1; } }
+  else if (t.dataset.car) { if (save.owned[t.dataset.car]) save.car = t.dataset.car; }
+  else if (t.dataset.rival) { const i = +t.dataset.rival; if (i <= save.next) pick = i; }
+  store(); drawGarage();
+});
+const etCache = {};
+function rivalET(i) {                              // typical finish time: reaction plus ET, mistakes included
+  if (etCache[i]) return etCache[i];
+  const r = LADDER[i], c = carById(r.car); let sum = 0, seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 * 2 - 1; };
+  for (let run = 0; run < 3; run++) {
+    const p = new Racer(c, r.up); p.we = Math.min(c.red - 300, bl(c, r.up) + rnd() * r.lerr) * Math.PI / 30; p.launch(); let tgt = p.opt[0] + rnd() * r.err;
+    for (let k = 0; k < 120000 && !p.done; k++) { if (p.gear < 6 && p.shiftT <= 0 && p.t - (p.lastShift || 0) > .4 && p.rpm >= Math.min(tgt, c.red - 30)) { p.shift(1); tgt = (p.opt[p.gear - 1] || 0) + rnd() * r.err; } if (r.nosGear && p.gear >= r.nosGear) p.fireNos(); p.step(.0005, 1); p.events.length = 0; }
+    sum += p.et + r.react;
+  }
+  return etCache[i] = (sum / 3).toFixed(1);
+}
+$('race').onclick = () => start(pick);
+$('test').onclick = () => start(-1);
+$('again').onclick = () => start(race.rival);
+$('back').onclick = garage;
+$('next').onclick = () => start(Math.min(save.next, LADDER.length - 1));
+
+// ------------------------------------------------------------------ a race
+function start(ri) {
+  const c = carById(save.car), up = save.owned[save.car], rnd = () => Math.random() * 2 - 1;
+  let rival = null;
+  if (ri >= 0) {
+    const r = LADDER[ri], rc = carById(r.car);
+    rival = {car: r.car, up: r.up, ai: {launchRpm: Math.min(rc.red - 300, bl(rc, r.up) + rnd() * r.lerr), react: Math.max(.04, r.react + rnd() * .06), e: Array.from({length: 6}, () => rnd() * r.err), nosGear: r.nosGear}};
+  }
+  race = {rival: ri, car: c, up, zone: bl(c, up), start: performance.now(), over: 0, msgs: [], smoke: [], flames: [], ratings: [], lastRating: '', shownLaunch: false};
+  tell({setup: {player: {car: c.id, up}, rival}}); S = null; show('race');
+  ['title', 'garage', 'result'].forEach(k => $(k).hidden = true);
+}
+function say(t, col = '#E9ECF2', d = 1.2, size = 1) { race.msgs.push({t, col, d, born: performance.now() / 1000, size}); }
+
+function onState(m) {
+  const prev = S; S = m; recvT = performance.now();
+  if (mode !== 'race' || !race) return;
+  for (const e of m.ev) {
+    if (e === 'amber') beep(880, .07); if (e === 'green') beep(1320, .2, 'square', .08);
+    if (e === 'foul') { beep(180, .5, 'sawtooth', .1); say('RED LIGHT', '#FF5A5F', 2.2, 1.4); }
+    if (e === 'staged') say('Hold the revs in the green zone', '#AEB5C4', 1.8, .55);
+    if (e === 'over') race.over = performance.now();
+  }
+  for (const [i, e] of m.fx) {
+    if (e === 'up' || e === 'limit') race.flames.push({i, t: performance.now() / 1000, kind: e === 'up' ? 'pop' : 'lim'});
+    if (e === 'up' && i === 0) { const r = m.p.rating; race.ratings.push(r); const col = r === 'PERFECT' ? '#3DDC84' : r === 'GOOD' ? '#7FB2FF' : '#FF9B5A'; say(r === 'PERFECT' ? 'PERFECT SHIFT' : r + ' SHIFT', col, .8, .75); }
+    if (e === 'nos' && i === 0) say('NITROUS', '#6FB7FF', .8, .8);
+  }
+  const p = m.p;
+  if (p && p.launched && !race.shownLaunch && p.react !== null && !m.foul) {
+    race.shownLaunch = true; const e = p.launchRpm - race.zone;
+    race.launch = Math.abs(e) < 400 ? 'PERFECT LAUNCH' : Math.abs(e) < 900 ? 'GOOD LAUNCH' : e < 0 ? 'BOGGED' : 'WHEELSPIN';
+    say(race.launch, race.launch.startsWith('P') ? '#3DDC84' : race.launch.startsWith('G') ? '#7FB2FF' : '#FF9B5A', 1, .9);
+  }
+  if (race.over && !race.result && performance.now() - race.over > 1600) finish();
+}
+
+function finish() {
+  const p = S.p, q = S.q, ri = race.rival, r = LADDER[ri];
+  const win = !S.foul && p.done && (!q || !q.done || p.finish < q.finish);
+  let cash = 0;
+  if (q && win) { cash = ri < save.next ? r.purse * .4 : r.purse; if (ri === save.next) save.next++; }
+  else if (q && !S.foul) cash = 60;
+  save.money += cash;
+  if (!S.foul && p.done && (!save.best[save.car] || p.et < save.best[save.car])) { race.pb = true; save.best[save.car] = p.et; }
+  store(); race.result = true;
+  $('verdict').textContent = !q ? (S.foul ? 'Red light' : race.pb ? 'New best!' : 'Test run') : win ? 'You win' : S.foul ? 'Red light' : 'You lose';
+  $('verdict').className = 'verdict ' + (!q ? 'gold' : win ? 'green' : 'red');
+  $('vsub').textContent = q ? `${r.name} · ${carById(r.car).name}` + (win && ri === LADDER.length - 1 ? ' · you beat the whole ladder!' : '') : `${race.car.name}` + (race.pb ? ' · personal best' : '');
+  const col = (x, f) => x === undefined || x === null ? '—' : f(x), s = t => t.toFixed(3), sp = x => col(x, s);
+  const rows = [['Reaction', x => sp(x.react)], ['60 ft', x => sp(x.splits['60'])], ['330 ft', x => sp(x.splits['330'])], ['⅛ mile', x => sp(x.splits['660'])], ['1000 ft', x => sp(x.splits['1000'])],
+    ['¼ mile ET', x => sp(x.et)], ['Trap speed', x => col(x.trap, v => v.toFixed(1) + ' km/h')], ['Finish (R/T + ET)', x => sp(x.finish)]];
+  $('slip').innerHTML = `<tr><th></th><th>You</th>${q ? `<th>${r.name}</th>` : ''}</tr>` + rows.map(([n, f]) => `<tr><td>${n}</td><td>${f(p)}</td>${q ? `<td>${f(q)}</td>` : ''}</tr>`).join('');
+  $('chips').innerHTML = (race.launch ? `<span class="chip ${race.launch.startsWith('P') ? 'PERFECT' : race.launch.startsWith('G') ? 'GOOD' : 'LATE'}">${race.launch}</span>` : '') + race.ratings.map((x, i) => `<span class="chip ${x}">${i + 1}→${i + 2} ${x}</span>`).join('');
+  $('cash').textContent = cash ? '+' + fmt(cash) + '  ·  ' + fmt(save.money) : fmt(save.money);
+  $('next').hidden = !(q && win && save.next < LADDER.length && save.next !== ri);
+  show('result');
+}
+
+// ------------------------------------------------------------------ keys
+const held = new Set();
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
+  if (mode === 'title' && k === 'enter') return $('enter').click();
+  if (mode === 'garage') { if (k === 'enter') $('race').click(); if (k === 't') start(-1); return; }
+  if (mode === 'result') { if (k === 'enter') $('again').click(); if (k === 'escape') garage(); return; }
+  if (mode !== 'race') return;
+  if (k === 'escape') return garage();
+  if (e.repeat) return;
+  if (k === 'w' || k === 'arrowup') { held.add('gas'); tell({key: 1}); }
+  if (k === ' ') tell({launch: 1});
+  if (k === 'q' || k === 'arrowdown') tell({shift: -1});
+  if (k === 'n') tell({nos: 1});
+});
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'w' || k === 'arrowup') { held.delete('gas'); tell({key: 0}); } });
+addEventListener('blur', () => tell({key: 0}));
+
+// ------------------------------------------------------------------ drawing
+const cv = $('cv'), g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function fit() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener('resize', fit); fit();
+const CAR_LEN = 4.4, BACK = 6.4, CAMH = 1.45, LANE = 1.9;
+let cam = {x: 0, X: -1.15, F: 600, hy: 300, shake: 0};
+function P(X, Y, Z) { return [W / 2 + (X - cam.X) * cam.F / Z, cam.hy + (CAMH - Y) * cam.F / Z, cam.F / Z]; }
+const stars = Array.from({length: 120}, () => [Math.random(), Math.random() * .9, Math.random()]);
+
+function quad(a, b, c, d, fill) { g.fillStyle = fill; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); }
+function strip(X0, X1, z0, z1, fill, Y = 0) { if (z1 <= .3) return; z0 = Math.max(z0, .3); quad(P(X0, Y, z0), P(X1, Y, z0), P(X1, Y, z1), P(X0, Y, z1), fill); }
+
+function scene(px, pv, dt, now) {
+  const camPos = px - CAR_LEN - BACK, Z = x => x - camPos;
+  // sky
+  const sky = g.createLinearGradient(0, 0, 0, cam.hy);
+  sky.addColorStop(0, '#05060A'); sky.addColorStop(.7, '#0E1220'); sky.addColorStop(1, '#2A2236');
+  g.fillStyle = sky; g.fillRect(0, 0, W, cam.hy + 2);
+  g.fillStyle = '#fff'; for (const [x, y, b] of stars) { g.globalAlpha = .25 + .5 * b; g.fillRect(x * W, y * cam.hy * .8, 1.2, 1.2); } g.globalAlpha = 1;
+  // distant city
+  g.fillStyle = '#0B0D15'; for (let i = 0; i < 40; i++) { const w = W / 40, h = (Math.sin(i * 7.3) * .5 + .7) * H * .05; g.fillRect(i * w, cam.hy - h, w + 1, h); }
+  // ground
+  g.fillStyle = '#0B0C10'; g.fillRect(0, cam.hy, W, H - cam.hy);
+  const far = 1400;
+  strip(-60, 60, .3, far, '#0E1013');
+  strip(-4.4, 4.4, .3, far, '#1B1D22');
+  // rubbered launch area in each lane
+  for (const s of [-1, 1]) { strip(s * LANE - .9, s * LANE - .45, Z(-3), Z(70), 'rgba(0,0,0,.45)'); strip(s * LANE + .45, s * LANE + .9, Z(-3), Z(70), 'rgba(0,0,0,.45)'); }
+  // lines
+  strip(-4.05, -3.92, .3, far, '#C9CCD3'); strip(3.92, 4.05, .3, far, '#C9CCD3');
+  const L = 12, off = ((camPos % L) + L) % L;
+  for (let z = -off; z < 600; z += L) strip(-.07, .07, z, z + 4, '#C9CCD3');
+  strip(-4.4, 4.4, Z(0), Z(.35), '#E9ECF2');                         // start line
+  for (let k = 0; k < 12; k++) strip(-4.4 + k * 8.8 / 12, -4.4 + (k + 1) * 8.8 / 12, Z(QUARTER), Z(QUARTER + 1.2), k % 2 ? '#111' : '#EEE');
+  // walls
+  const WX = 4.9;
+  for (let x = Math.floor(camPos / 10) * 10; x < camPos + 700; x += 10) {
+    const z0 = Z(x), z1 = Z(x + 10); if (z1 < .3) continue;
+    const k = Math.floor(x / 10), col = k % 7 === 0 ? '#2A3550' : k % 2 ? '#30333B' : '#3A3D45';
+    for (const s of [-1, 1]) { const a = P(s * WX, 0, Math.max(z0, .3)), b = P(s * WX, 0, z1), c = P(s * WX, .95, z1), d = P(s * WX, .95, Math.max(z0, .3)); quad(a, b, c, d, col); }
+  }
+  // things that stand up, far to near
+  const items = [];
+  for (let x = Math.floor((camPos - 10) / 40) * 40; x < camPos + 700; x += 40) for (const s of [-1, 1]) items.push({z: Z(x), f: () => pole(s * 7.5, Z(x))});
+  items.push({z: Z(-120), f: () => stand(-30, 130, -11, -22, camPos)});
+  items.push({z: Z(-60), f: () => stand(-20, 60, 11, 18, camPos)});
+  for (const [d, t] of [[18.29, "60'"], [100.58, "330'"], [201.17, '1/8'], [304.8, "1000'"], [QUARTER, '1/4']]) items.push({z: Z(d), f: () => board(5.6, Z(d), t)});
+  items.push({z: Z(QUARTER), f: () => gantry(Z(QUARTER))});
+  items.push({z: Z(.6), f: () => tree(Z(.6), S && S.tree, now)});
+  if (S && S.q) items.push({z: Z(S.q.x + qExtra(dt) - CAR_LEN), f: () => car(LANE, Z(S.q.x + qExtra(dt) - CAR_LEN), carById(raceRivalCar()), S.q, 1, now)});
+  items.push({z: BACK, f: () => car(-LANE, BACK, race ? race.car : carById(save.car), S && S.p, 0, now)});
+  items.sort((a, b) => b.z - a.z);
+  for (const it of items) if (it.z > .5 && it.z < 1500) it.f();
+  smoke(camPos, dt);
+}
+const raceRivalCar = () => LADDER[race.rival].car;
+function qExtra() { return S && S.q ? S.q.v * Math.min(.05, (performance.now() - recvT) / 1000) : 0; }
+function pole(X, z) {
+  const b = P(X, 0, z), t = P(X, 9, z), s = b[2];
+  g.strokeStyle = '#2C3038'; g.lineWidth = Math.max(1, .18 * s); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(t[0], t[1]); g.stroke();
+  if (z < 3) return; const r = Math.min(40, Math.max(2, 1.6 * s)), gr = g.createRadialGradient(t[0], t[1], 0, t[0], t[1], r * 3);
+  gr.addColorStop(0, 'rgba(255,240,210,.95)'); gr.addColorStop(.25, 'rgba(255,220,170,.35)'); gr.addColorStop(1, 'rgba(255,220,170,0)');
+  g.fillStyle = gr; g.fillRect(t[0] - r * 3, t[1] - r * 3, r * 6, r * 6);
+}
+function stand(x0, x1, X0, X1, camPos) {
+  const z0 = x0 - camPos, z1 = x1 - camPos; if (z1 < .5) return;
+  const za = Math.max(z0, .5);
+  for (let k = 0; k < 6; k++) {
+    const Xa = X0 + (X1 - X0) * k / 6, Xb = X0 + (X1 - X0) * (k + 1) / 6, y0 = k * .9, y1 = (k + 1) * .9;
+    quad(P(Xa, y0, za), P(Xa, y0, z1), P(Xb, y1, z1), P(Xb, y1, za), k % 2 ? '#14161C' : '#191C23');
+    g.fillStyle = 'rgba(200,200,220,.18)';
+    for (let x = Math.ceil(x0 / 1.5) * 1.5; x < x1; x += 1.5) { const z = x - camPos; if (z < .8) continue; const p = P((Xa + Xb) / 2, y1 + .35, z); const s = Math.max(1, .28 * p[2]); if (Math.sin(x * 12.9 + k * 3) > -.2) g.fillRect(p[0] - s / 2, p[1] - s, s, s * 1.5); }
+  }
+}
+function board(X, z, t) {
+  const a = P(X, 1.2, z), b = P(X + 1.4, 2.3, z), s = a[2];
+  g.fillStyle = '#E9ECF2'; g.fillRect(a[0], b[1], b[0] - a[0], a[1] - b[1]);
+  g.fillStyle = '#111'; g.font = `800 ${Math.max(6, .62 * s)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+  const c = P(X + .7, 0, z); g.fillStyle = '#555'; g.fillRect(c[0] - Math.max(1, .06 * s), b[1], Math.max(2, .12 * s), c[1] - b[1]);
+}
+function gantry(z) {
+  for (const X of [-5.4, 5.4]) { const b = P(X, 0, z), t = P(X, 6.4, z), s = b[2]; g.fillStyle = '#3A3F4A'; g.fillRect(b[0] - .18 * s, t[1], .36 * s, b[1] - t[1]); }
+  const a = P(-5.6, 6.4, z), b = P(5.6, 5.0, z), s = a[2], w = b[0] - a[0], h = b[1] - a[1];
+  g.fillStyle = '#111'; g.fillRect(a[0], a[1], w, h);
+  for (let i = 0; i < 28; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2) { g.fillStyle = '#EEE'; g.fillRect(a[0] + i * w / 28, a[1] + j * h / 2, w / 28 + .5, h / 2 + .5); }
+  g.fillStyle = '#F2C14E'; g.font = `800 ${Math.max(7, .9 * s)}px T`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('FINISH', (a[0] + b[0]) / 2, a[1] - .1 * s);
+}
+function lamp(x, y, r, col, on) {
+  g.fillStyle = on ? col : '#1A1C22'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (on) { const gr = g.createRadialGradient(x, y, 0, x, y, r * 3.2); gr.addColorStop(0, col + 'AA'); gr.addColorStop(1, col + '00'); g.fillStyle = gr; g.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); }
+}
+function treeLights(cx, top, r, t, foulLane) {
+  const rows = [['#FFD24A', t.pre], ['#FFD24A', t.stage], ['#FFAA22', t.amber >= 1], ['#FFAA22', t.amber >= 2], ['#FFAA22', t.amber >= 3], ['#38E07B', t.green && !foulLane], ['#FF3B3B', foulLane]];
+  rows.forEach(([c, on], i) => lamp(cx, top + i * r * 2.6, r * (i < 2 ? .7 : 1), c, !!on));
+}
+function tree(z, t = {}, now) {
+  const b = P(0, 0, z), top = P(0, 2.9, z), s = b[2];
+  g.fillStyle = '#20232B'; g.fillRect(b[0] - .07 * s, top[1], .14 * s, b[1] - top[1]);
+  g.fillStyle = '#121419'; g.fillRect(b[0] - .42 * s, top[1] - .1 * s, .84 * s, 1.9 * s);
+  t = t || {};
+  treeLights(b[0] - .2 * s, top[1] + .12 * s, .1 * s, t, S && S.foul);
+  treeLights(b[0] + .2 * s, top[1] + .12 * s, .1 * s, t, false);
+}
+const SHAPE = {
+  t4: {w: 1.80, h: 1.48, roof: 1.08, glassTop: 1.40, low: .30, wing: 0, ex: [-.55], light: 'bar'},
+  i6: {w: 1.84, h: 1.36, roof: 1.20, glassTop: 1.30, low: .26, wing: 0, ex: [-.6, .6], light: 'round'},
+  v8: {w: 1.92, h: 1.36, roof: 1.25, glassTop: 1.30, low: .27, wing: .25, ex: [-.62, -.5, .5, .62], light: 'bar', stripe: 1},
+  t6: {w: 1.83, h: 1.30, roof: 1.18, glassTop: 1.24, low: .24, wing: 1, ex: [-.58, .58], light: 'round'},
+  v10: {w: 1.98, h: 1.18, roof: 1.12, glassTop: 1.12, low: .20, wing: 1, ex: [-.12, .12], light: 'slim', diff: 1},
+  v12: {w: 1.96, h: 1.24, roof: 1.18, glassTop: 1.18, low: .22, wing: .5, ex: [-.66, -.54, .54, .66], light: 'slim'},
+};
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))))); return `rgb(${c})`; }
+function car(X, z, c, st, lane, now) {
+  if (z < .8) return;
+  const sh = SHAPE[c.id], [cx, by, s] = P(X, 0, z), w = sh.w * s, half = w / 2, U = y => by - y * s;
+  const spinning = st && st.spin > .05, t = now;
+  // shadow
+  g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(cx, by, half * 1.12, .16 * s, 0, 0, 7); g.fill();
+  // tyres
+  for (const sx of [-1, 1]) { g.fillStyle = '#0A0A0C'; rr(cx + sx * (half - .02 * s) - (sx > 0 ? .32 * s : 0), U(.68), .32 * s, .68 * s, .06 * s); g.fill(); if (spinning) { g.fillStyle = `rgba(160,160,170,${.25 * st.spin})`; g.fillRect(cx + sx * half - (sx > 0 ? .32 * s : 0), U(.6), .32 * s, .5 * s); } }
+  // body
+  const bg = g.createLinearGradient(0, U(sh.roof), 0, U(sh.low));
+  bg.addColorStop(0, shade(c.color, .25)); bg.addColorStop(.5, c.color); bg.addColorStop(1, shade(c.color, -.45));
+  g.fillStyle = bg; rr(cx - half, U(sh.roof), w, (sh.roof - sh.low) * s, .16 * s); g.fill();
+  // cabin
+  const gw = w * .78, gt = w * .58;
+  g.fillStyle = shade(c.color, -.2); g.beginPath(); g.moveTo(cx - gw / 2, U(sh.roof - .02)); g.lineTo(cx - gt / 2, U(sh.h)); g.lineTo(cx + gt / 2, U(sh.h)); g.lineTo(cx + gw / 2, U(sh.roof - .02)); g.closePath(); g.fill();
+  const gl = g.createLinearGradient(0, U(sh.h), 0, U(sh.roof));
+  gl.addColorStop(0, '#2A3346'); gl.addColorStop(1, '#0B0E15'); g.fillStyle = gl;
+  const iw = gw * .9, it = gt * .9; g.beginPath(); g.moveTo(cx - iw / 2, U(sh.roof + .02)); g.lineTo(cx - it / 2, U(sh.h - .05)); g.lineTo(cx + it / 2, U(sh.h - .05)); g.lineTo(cx + iw / 2, U(sh.roof + .02)); g.closePath(); g.fill();
+  if (sh.stripe) { g.fillStyle = 'rgba(255,255,255,.85)'; for (const o of [-.17, .07]) g.fillRect(cx + o * s, U(sh.h), .1 * s, (sh.h - sh.low) * s); }
+  // lights
+  const lit = st && (st.done || !st.launched) ? 1 : .55, ly = sh.roof - .2;
+  g.fillStyle = `rgba(255,${40 + 30 * lit},${50},${.75 + .25 * lit})`;
+  for (const sx of [-1, 1]) {
+    if (sh.light === 'round') for (const o of [.62, .80]) { g.beginPath(); g.arc(cx + sx * o * half, U(ly), .075 * s, 0, 7); g.fill(); }
+    else if (sh.light === 'slim') g.fillRect(cx + sx * half * .5 - (sx < 0 ? half * .42 : 0), U(ly + .03), half * .42, .06 * s);
+    else g.fillRect(cx + sx * half * .52 - (sx < 0 ? half * .4 : 0), U(ly + .06), half * .4, .12 * s);
+  }
+  if (lit > .9) { const gr = g.createRadialGradient(cx, U(ly), 0, cx, U(ly), w); gr.addColorStop(0, 'rgba(255,40,40,.16)'); gr.addColorStop(1, 'rgba(255,40,40,0)'); g.fillStyle = gr; g.fillRect(cx - w, U(ly) - w, 2 * w, 2 * w); }
+  // bumper, plate, diffuser
+  g.fillStyle = '#121318'; rr(cx - half * .98, U(sh.low + .17), w * .98, .2 * s, .05 * s); g.fill();
+  if (sh.diff) { g.fillStyle = '#08090B'; for (let k = -3; k <= 3; k++) g.fillRect(cx + k * .14 * s - .015 * s, U(sh.low + .17), .03 * s, .17 * s); }
+  g.fillStyle = '#E8E8E0'; g.fillRect(cx - .26 * s, U(sh.low + .42), .52 * s, .13 * s);
+  // wing
+  if (sh.wing) {
+    const wy = sh.h + (sh.wing === 1 ? -.03 : -.25), ww = w * (sh.wing === 1 ? .98 : .7);
+    g.fillStyle = '#0D0E12'; if (sh.wing === 1) for (const sx of [-1, 1]) g.fillRect(cx + sx * ww * .3 - .03 * s, U(wy), .06 * s, (wy - sh.roof + .05) * s);
+    g.fillStyle = sh.wing === 1 ? '#15161B' : shade(c.color, -.3); g.fillRect(cx - ww / 2, U(wy + .06), ww, .07 * s);
+  }
+  // exhausts and flames
+  const ey = sh.low + .08;
+  for (const o of sh.ex) { g.fillStyle = '#8D929C'; g.beginPath(); g.arc(cx + o * s, U(ey), .05 * s, 0, 7); g.fill(); g.fillStyle = '#0A0A0C'; g.beginPath(); g.arc(cx + o * s, U(ey), .032 * s, 0, 7); g.fill(); }
+  if (race) {
+    let fl = 0, blue = st && st.nos;
+    for (const f of race.flames) if (f.i === lane) { const a = now - f.t; if (a < .09) fl = Math.max(fl, f.kind === 'pop' ? 1 - a / .09 : .6 * (1 - a / .09)); }
+    if (blue) fl = Math.max(fl, .8 + .2 * Math.sin(now * 60));
+    if (fl > 0) for (const o of sh.ex) {
+      const x0 = cx + o * s, y0 = U(ey), r = .22 * s * fl * (blue ? 1.4 : 1);
+      const gr = g.createRadialGradient(x0, y0, 0, x0, y0, r); gr.addColorStop(0, blue ? 'rgba(220,240,255,.95)' : 'rgba(255,250,210,.95)'); gr.addColorStop(.4, blue ? 'rgba(70,140,255,.75)' : 'rgba(255,140,30,.8)'); gr.addColorStop(1, 'rgba(255,80,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x0, y0, r, 0, 7); g.fill();
+    }
+    if (st && st.spin > .05 && Math.random() < st.spin * .3) for (const sx of [-1, 1]) race.smoke.push({X: X + sx * (sh.w / 2 - .15), x: (lane ? S.q.x : S.p.x) - CAR_LEN - .3, r: .22, a: .3 * st.spin, vx: sx * (.4 + Math.random()), vy: .3 + Math.random() * .4, y: .3, age: 0});
+  }
+}
+function smoke(camPos, dt) {
+  if (!race) return;
+  race.smoke = race.smoke.filter(p => (p.age += dt) < 2.2);
+  if (race.smoke.length > 260) race.smoke.splice(0, race.smoke.length - 260);
+  for (const p of race.smoke) {
+    p.X += p.vx * dt; p.y += p.vy * dt; p.r += .9 * dt;
+    const z = p.x - camPos; if (z < .7) continue;
+    const [x, y, s] = P(p.X, p.y, z), r = p.r * s, a = p.a * (1 - p.age / 2.2);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(205,205,212,${a})`); gr.addColorStop(1, 'rgba(205,205,212,0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+}
+
+// ------------------------------------------------------------------ HUD
+function hud(now) {
+  const p = S.p, q = S.q, c = race.car, R = Math.min(W, H) * .16, cx = W - R - 36, cy = H - R - 30;
+  const maxR = Math.ceil((c.red + 1000) / 1000) * 1000, a0 = Math.PI * .75, span = Math.PI * 1.5, ang = r => a0 + span * Math.min(1.02, r / maxR);
+  // dial
+  g.fillStyle = 'rgba(10,11,15,.82)'; g.beginPath(); g.arc(cx, cy, R + 14, 0, 7); g.fill();
+  g.lineWidth = R * .07; g.lineCap = 'butt';
+  g.strokeStyle = '#262A35'; g.beginPath(); g.arc(cx, cy, R, a0, a0 + span); g.stroke();
+  g.strokeStyle = '#D33A3A'; g.beginPath(); g.arc(cx, cy, R, ang(c.red), a0 + span); g.stroke();
+  if (!p.launched) { g.strokeStyle = '#3DDC84'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(race.zone - 400), ang(race.zone + 400)); g.stroke(); }
+  else if (p.gear < 6) { g.strokeStyle = '#4C8DFF'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(p.opt[p.gear - 1] - 250), ang(p.opt[p.gear - 1] + 250)); g.stroke(); }
+  g.fillStyle = '#AEB5C4'; g.font = `800 ${R * .12}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let r = 0; r <= maxR; r += 1000) { const a = ang(r); g.fillText(r / 1000, cx + Math.cos(a) * R * .7, cy + Math.sin(a) * R * .7); g.strokeStyle = '#AEB5C4'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * .92, cy + Math.sin(a) * R * .92); g.lineTo(cx + Math.cos(a) * R * 1.04, cy + Math.sin(a) * R * 1.04); g.stroke(); }
+  const na = ang(p.rpm); g.strokeStyle = '#FF4D4D'; g.lineWidth = R * .035; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(na) * R * .12, cy - Math.sin(na) * R * .12); g.lineTo(cx + Math.cos(na) * R * .98, cy + Math.sin(na) * R * .98); g.stroke();
+  g.fillStyle = '#16181F'; g.beginPath(); g.arc(cx, cy, R * .3, 0, 7); g.fill();
+  g.fillStyle = '#fff'; g.font = `800 ${R * .38}px T`; g.fillText(p.launched ? p.gear : 'N', cx, cy + R * .02);
+  g.font = `800 ${R * .2}px T`; g.fillText(Math.round(p.v * 3.6), cx, cy + R * .58); g.fillStyle = '#8A93A6'; g.font = `800 ${R * .09}px T`; g.fillText('KM/H', cx, cy + R * .74);
+  // shift lights
+  const opt = p.launched ? (p.opt[p.gear - 1] || c.red) : race.zone + 400, n = 9, lw = R * .2, top = cy - R - 44;
+  for (let i = 0; i < n; i++) {
+    const th = opt - 1600 + i * 1600 / (n - 1), on = p.rpm >= th, flash = p.launched && p.gear < 6 && p.rpm >= opt - 120;
+    const col = flash ? (Math.floor(now * 14) % 2 ? '#4C8DFF' : '#1B2440') : i < 4 ? '#3DDC84' : i < 7 ? '#F2C14E' : '#FF4D4D';
+    g.fillStyle = on || flash ? col : '#1E212A'; g.beginPath(); g.arc(cx - (n - 1) / 2 * lw + i * lw, top, lw * .36, 0, 7); g.fill();
+  }
+  // nitrous and boost
+  if (race.up.nos) { const full = 1.6 + .9 * race.up.nos, h = R * 1.5, x = cx - R - 34, y = cy - h / 2; g.fillStyle = '#1E212A'; rr(x, y, 12, h, 6); g.fill(); g.fillStyle = p.nos ? '#9CD0FF' : '#4C8DFF'; const f = Math.max(0, p.nosLeft) / full; rr(x, y + h * (1 - f), 12, h * f, 6); g.fill(); g.fillStyle = '#8A93A6'; g.font = `800 11px T`; g.fillText('N₂O', x + 6, y + h + 14); }
+  if (c.turbo) { const w = R * 1.2, x = cx - w / 2, y = cy + R + 6; g.fillStyle = '#1E212A'; rr(x, y, w, 6, 3); g.fill(); g.fillStyle = '#F2C14E'; rr(x, y, w * Math.max(0, Math.min(1, p.boost)), 6, 3); g.fill(); }
+  // progress
+  const bw = Math.min(520, W * .5), bx = W / 2 - bw / 2, byy = 26;
+  g.fillStyle = 'rgba(10,11,15,.75)'; rr(bx - 14, byy - 14, bw + 28, 44, 10); g.fill();
+  g.fillStyle = '#262A35'; g.fillRect(bx, byy + 6, bw, 4);
+  const mk = (x, col, label) => { const t = Math.max(0, Math.min(1, x / QUARTER)); g.fillStyle = col; g.beginPath(); g.arc(bx + t * bw, byy + 8, 7, 0, 7); g.fill(); g.font = '800 11px T'; g.fillText(label, bx + t * bw, byy - 4); };
+  if (q) mk(q.x, carById(raceRivalCar()).color, LADDER[race.rival].name); mk(p.x, '#fff', 'YOU');
+  g.fillStyle = '#8A93A6'; g.font = '800 11px T'; g.textAlign = 'right'; g.fillText('¼', bx + bw, byy + 24); g.textAlign = 'center';
+  // timer
+  g.textAlign = 'left'; g.fillStyle = 'rgba(10,11,15,.75)'; rr(18, 18, 190, 96, 10); g.fill();
+  const tline = (y, k, v) => { g.fillStyle = '#8A93A6'; g.font = '800 12px T'; g.fillText(k, 32, y); g.fillStyle = '#fff'; g.font = '800 18px T'; g.textAlign = 'right'; g.fillText(v, 194, y); g.textAlign = 'left'; };
+  tline(42, 'REACTION', p.react === null ? '—' : p.react.toFixed(3));
+  tline(68, '60 FT', p.splits['60'] ? p.splits['60'].toFixed(3) : '—');
+  tline(94, 'ELAPSED', p.launched ? (p.done ? p.et : p.t + Math.min(.05, (performance.now() - recvT) / 1000) * (p.done ? 0 : 1)).toFixed(2) : '—');
+  // big tree
+  const tx = 46, ty = H * .34, tr = Math.min(16, H * .02); g.fillStyle = 'rgba(10,11,15,.75)'; rr(tx - 26, ty - 24, 82, tr * 2.6 * 6 + 48, 12); g.fill();
+  treeLights(tx, ty, tr, S.tree || {}, S.foul); treeLights(tx + 30, ty, tr, S.tree || {}, false);
+  // keys
+  g.fillStyle = 'rgba(200,206,218,.6)'; g.font = '700 13px T'; g.textAlign = 'left';
+  g.fillText(p.launched ? 'W gas · SPACE shift up · Q down' + (race.up.nos ? ' · N nitrous' : '') + ' · ESC garage' : S.phase === 'start' ? 'Starting engines…' : 'Tap W to hold the needle in the green · SPACE on green', 20, H - 22);
+  // messages
+  const tn = performance.now() / 1000; race.msgs = race.msgs.filter(m => tn - m.born < m.d);
+  race.msgs.forEach((m, i) => {
+    const a = tn - m.born, al = Math.min(1, (m.d - a) / .3, a / .08); g.globalAlpha = Math.max(0, al);
+    g.fillStyle = m.col; g.font = `800 ${Math.round(Math.min(W, 1400) * .045 * m.size)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 12; g.fillText(m.t, W / 2, H * .3 + i * H * .07 - a * 12); g.shadowBlur = 0; g.globalAlpha = 1;
+  });
+}
+
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t; const now = t / 1000;
+  cam.hy = H * .44; cam.F = H * 1.05;
+  let px = 0, pv = 0;
+  if (mode !== 'title' && mode !== 'garage' && S && S.p && race) {
+    const ex = S.p.done ? 0 : Math.min(.05, (t - recvT) / 1000);
+    px = S.p.x + S.p.v * ex; pv = S.p.v;
+    const sh = (S.p.spin * 2.5 + (S.p.cut ? 1.2 : 0) + pv / 60) * (S.p.launched ? 1 : .4) + (S.p.power === 'crank' ? .8 : 0);
+    cam.X = -1.15 + (Math.random() - .5) * .006 * sh * 3; cam.hy += (Math.random() - .5) * sh * 1.5 - Math.min(14, pv * .12);
+    cam.F *= 1 - Math.min(.12, pv / 900);
+  } else { cam.X = -1.15 + Math.sin(now * .3) * .25; }
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  scene(px, pv, dt, now);
+  if (pv > 20) { g.strokeStyle = `rgba(255,255,255,${Math.min(.18, (pv - 20) / 300)})`; g.lineWidth = 1.5; for (let i = 0; i < 26; i++) { const a = Math.random() * 6.28, r0 = H * (.35 + Math.random() * .2); g.beginPath(); g.moveTo(W / 2 + Math.cos(a) * r0, cam.hy + Math.sin(a) * r0 * .6); g.lineTo(W / 2 + Math.cos(a) * r0 * 1.6, cam.hy + Math.sin(a) * r0 * .96); g.stroke(); } }
+  if ((mode === 'race' || mode === 'result') && S && S.p && race) hud(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
