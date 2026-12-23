@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HR-V Sound</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:T;font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:T;font-weight:800;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{--bg:#0B0C10;--up:#1B1E27;--ink:#F6F3EA;--mut:#A3AAB9;--yel:#FFD21F;--red:#F5222D;--grn:#3DD176}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color:var(--ink);font:600 20px/1.3 T,"Arial Narrow",sans-serif;color-scheme:dark}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none}
+main{max-width:620px;margin:auto;padding:14px 16px 28px;display:grid;gap:20px}
+canvas{display:block;width:100%;aspect-ratio:480/272}
+button{font:inherit;color:inherit;background:var(--up);border:0;min-height:54px;padding:8px 10px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+button:active{filter:brightness(1.25)}button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+button[aria-pressed=true]{background:var(--yel);color:var(--bg);font-weight:800}
+#con{background:var(--yel);color:var(--bg);font-weight:800;font-size:30px;min-height:76px;width:100%}#con.on{background:var(--red);color:var(--ink)}
+h2{font-size:24px;font-weight:800;line-height:1;margin-bottom:10px}
+.g{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.g.two{grid-template-columns:1fr 1fr}
+#stat{min-height:26px;margin-top:10px;color:var(--mut)}#stat.ok{color:var(--grn)}#stat.bad{color:#ff8b91}
+p{color:var(--mut);font-size:18px}
+label{display:flex;gap:14px;align-items:center;min-height:48px}label span{width:74px}input[type=range]{flex:1;accent-color:var(--yel);height:44px;min-width:0}
+#demo{background:none;color:var(--mut);width:100%;text-decoration:underline;clip-path:none}
+#pick{position:fixed;inset:0;background:var(--bg);padding:24px 16px;overflow:auto;display:grid;align-content:start;gap:10px}#pick[hidden]{display:none}#pick button{text-align:left;padding-left:22px;min-height:64px}
+@media(orientation:landscape) and (max-height:560px){main{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 22px}main>*{grid-column:2}canvas{grid-column:1;grid-row:1/9;position:sticky;top:14px;align-self:start}}
+</style></head><body>
+<main>
+  <canvas id="c" role="img" aria-label="Tachometer"></canvas>
+  <section><button id="con">Connect car</button><p id="stat" role="status">Pair the ELM327 in Android's Bluetooth settings first.</p></section>
+  <section><h2>Engine</h2><div class="g" id="eng"></div></section>
+  <section><h2>Gearbox</h2><div class="g two" id="mode"></div><p style="margin-top:8px" id="mtxt"></p></section>
+  <section><label><span>Volume</span><input id="vol" type="range" min="0" max="100"></label><label><span>Bass</span><input id="bass" type="range" min="0" max="100"></label></section>
+  <section><h2>When the car stops the engine</h2><div class="g two" id="hyb"></div></section>
+  <button id="demo">Try it without the car</button>
+</main>
+<div id="pick" hidden></div>
+<script id="wk" type="text/plain">// Engine, gearbox and exhaust sound. Runs inside the audio thread, so what you hear and
+// what the tach shows always come from the same numbers.
+const ENGINES = {
+  v8:  {cyl:8,  banks:[0,1,1,0,1,0,0,1], pipe:[.0062,.0081], fb:.62, res:[[88,1.2,1.1],[190,1.5,1.1],[560,1.1,1.0]], cut:[1500,6500,2500], noise:.20, whine:0,   turbo:0, uneven:.16, gain:1.0, pops:1.0, ord:[8,4,2,1]},
+  v10: {cyl:10, banks:[0,1,0,1,0,1,0,1,0,1], pipe:[.0031,.0034], fb:.55, res:[[190,1.2,.7],[640,1.5,1.2],[1500,1.3,.9]], cut:[2000,11000,4500], noise:.14, whine:.030, turbo:0, uneven:.05, gain:.9, pops:.7, ord:[10,5,2,1]},
+  v12: {cyl:12, banks:[0,1,0,1,0,1,0,1,0,1,0,1], pipe:[.0037,.0040], fb:.58, res:[[160,1.2,.8],[560,1.5,1.2],[1350,1.4,1.0]], cut:[1800,11500,4800], noise:.12, whine:.022, turbo:0, uneven:.035, gain:.95, pops:.6, ord:[12,6,3,1]},
+  i6:  {cyl:6,  banks:[0,0,0,0,0,0], pipe:[.0048,.0048], fb:.60, res:[[110,1.4,1.1],[310,1.8,1.2],[900,1.4,.7]], cut:[1500,9000,3500], noise:.16, whine:.008, turbo:0, uneven:.07, gain:1.0, pops:.9, ord:[6,3,2,1]},
+  t4:  {cyl:4,  banks:[0,0,0,0], pipe:[.0055,.0055], fb:.48, res:[[105,1.1,.8],[230,1.4,1.0],[850,1.1,.4]], cut:[1200,5000,1800], noise:.24, whine:.006, turbo:1, uneven:.10, gain:.82, pops:1.4, ord:[4,2,1], spool:.28, lag:1700, jet:.35, jetT:.16, surge:1.15, gap:.048, sf:1150},
+  t6:  {cyl:6,  banks:[0,0,0,0,0,0], pipe:[.0066,.0066], fb:.60, res:[[85,1.2,1.3],[210,1.5,1.2],[620,1.2,.6]], cut:[1300,6500,2400], noise:.20, whine:.006, turbo:1, uneven:.08, gain:1.05, pops:1.5, ord:[6,3,2,1], spool:.40, lag:2300, jet:1.25, jetT:.46, surge:1.7, gap:.058, sf:820},
+};
+const IDLE = 950, LIMIT = 8500, STOP = 'stop';
+const TOP = 10, ratio = g => g * 3 + 4;                       // speed = rpm * ratio / 1000, same as the display
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+
+// ---------------------------------------------------------------- the car
+class Car {
+  constructor() {
+    this.power = 'off';                             // off, sweep, crank, run
+    this.t = 0; this.rpm = 0; this.speed = 0; this.gear = 0; this.thr = 0; this.brk = 0; this.load = 0;
+    this.auto = true; this.clutch = false; this.cut = 0; this.shiftT = 0; this.cool = 0; this.lim = false;
+    this.inp = {thr: 0, brk: 0, clutch: false}; this.scene = -1; this.drv = null; this.cap = 1; this.capT = 0; this.label = 1;
+    this.launch = 0; this.events = []; this.lap = 0; this.lapT = 0; this.best = 0; this.warm = 0; this.cph = 0; this.catching = 0;
+  }
+  ignition(on) {
+    if (on && this.power === 'off') { this.power = 'sweep'; this.t = 0; this.events.push('key'); }
+    if (!on && this.power !== 'off') { this.power = 'off'; this.events.push('off'); }
+  }
+  shift(d) {
+    if (this.power !== 'run' || this.shiftT > 0) return;
+    const g = this.gear + d;
+    if (g < 0 || g > TOP) return;
+    if (g > 0 && this.speed * 1000 / ratio(g) > 8900) return;      // refuse a money shift
+    this.gear = g; this.cool = .22;
+    if (g > 0 && this.speed > 4) { this.shiftT = d > 0 ? .075 : .11; this.events.push(d > 0 ? 'up' : 'down'); } else this.events.push('clunk');
+    this.sdir = d;
+  }
+  neutral() { if (this.gear) { this.gear = 0; this.shiftT = 0; this.events.push('clunk'); } else if (this.speed < 5) this.shift(1); else {
+    let g = 1; while (g < TOP && this.speed * 1000 / ratio(g) > 5500) g++; this.gear = g; this.shiftT = .11; this.sdir = -1; } }
+  setScene(n) { this.scene = n; this.drv = n < 0 ? null : script(this, n); this.inp.thr = this.inp.brk = 0; this.inp.clutch = false; this.launch = 0; this.wait = 0; this.lap = 0; this.best = 0; this.lapT = 0; }
+  step(dt) {
+    if (this.drv) this.drv.next(dt);
+    const I = this.inp;
+    this.thr += (I.thr - this.thr) * Math.min(1, dt / .035); this.brk += (I.brk - this.brk) * Math.min(1, dt / .05);
+    this.t += dt; this.cool -= dt; this.cut -= dt;
+    let comb = 0;
+    if (this.power === 'sweep') { this.rpm = 0; if (this.t > 1.25) { this.power = 'crank'; this.t = 0; this.events.push('starter'); } }
+    else if (this.power === 'crank') {
+      if (!this.crankFor) { this.crankFor = 1.25 + .5 * Math.random(); this.cph = 0; this.catching = 0; }
+      const spin = 182 * (1 - Math.exp(-this.t / .20));                       // the starter has to get the engine moving first
+      this.cph += this.rpm / 60 * 3 * dt; const squeeze = .5 + .5 * Math.cos(6.28318 * this.cph);
+      this.rpm += (spin * (1.32 - .66 * squeeze) + this.catching * 330 - this.rpm) * Math.min(1, dt / .03);
+      this.catching = clamp((this.t - this.crankFor + .32) / .32, 0, 1);      // a few cylinders light before it really catches
+      if (this.t > this.crankFor) { this.power = 'run'; this.t = 0; this.crankFor = 0; this.catching = 0; this.flare = .30; this.warm = 1; this.events.push('fire'); }
+    } else if (this.power === 'off') { this.rpm -= (this.rpm * 1.5 + 900) * dt; if (this.rpm < 0) this.rpm = 0; }
+    const run = this.power === 'run';
+    if (run) {
+      let th = this.thr; if (this.flare > 0) { this.flare -= dt; th = Math.max(th, .62); }
+      this.warm = (this.warm || 0) * Math.exp(-dt / 2.6); const IDL = IDLE + 420 * this.warm;       // cold engine idles high, then settles
+      const lim = this.launch || LIMIT;
+      if (this.rpm > lim) { this.lim = true; this.cut = .045; if (this.gear) this.events.push('limit'); }
+      const on = this.cut <= 0 ? 1 : 0;
+      const free = this.gear === 0 || I.clutch || this.launch > 0;
+      const tq = .62 + .38 * Math.sin(Math.PI * clamp((this.rpm - 600) / 9000, 0, 1));
+      comb = th * on;
+      if (free) {
+        const idle = th < .06 ? clamp((IDL - this.rpm) * 9, -0, 5200) : 0;
+        this.rpm += (th * on * 15500 * tq - (th < .06 && this.rpm < IDL ? 0 : (this.rpm - IDLE * .6) * .95 + 500) + idle) * dt;
+      }
+      if (this.gear && !free) {
+        const r = ratio(this.gear), wheel = this.speed * 1000 / r;
+        if (this.shiftT > 0) {
+          this.shiftT -= dt; comb = this.sdir > 0 ? 0 : .6;
+          this.rpm += (Math.max(wheel, IDLE) - this.rpm) * Math.min(1, dt / .022);
+        } else {
+          const slip = Math.max(wheel, IDLE + th * 3300 * clamp(1.4 - wheel / 5200, 0, 1));
+          this.rpm += (slip - this.rpm) * Math.min(1, dt / .045);
+          this.speed += th * on * tq * 420 / r * dt;
+          if (th < .06) this.speed += ((wheel < IDLE ? 4 : 0) - (wheel > IDLE ? 1.5 + wheel / 8400 * 48 / r : 0)) * dt;
+        }
+      }
+    } else if (this.gear && this.speed < 1) this.gear = 0;
+    this.speed -= (this.brk * 62 + (this.speed > 0 ? .6 : 0) + this.speed * this.speed / 14500) * dt;
+    if (this.speed < 0) this.speed = 0;
+    this.load += (comb - this.load) * Math.min(1, dt / .012);
+    // automatic gearbox
+    if (run && this.auto && !this.drv && this.gear && this.cool <= 0 && !I.clutch) {
+      const w = this.speed * 1000 / ratio(this.gear);
+      if (this.gear < TOP && w > 2700 + 5600 * Math.min(1, this.thr * 1.05)) this.shift(1);
+      else if (this.gear > 1 && w < 1300 + 3300 * this.thr * this.thr) this.shift(-1);
+    }
+    // scene name under the numbers
+    let c = this.label;
+    if (this.drv) c = this.cap; else {
+      c = this.power !== 'run' ? 1 : this.gear === 0 ? 2 : I.clutch ? 3 : this.rpm >= 7900 ? 6 : this.thr > .6 ? 5 : this.speed < 1 && this.thr < .1 ? 4 : this.thr > .05 ? 4 : this.label === 5 ? 5 : 4;
+      if (c !== this.label) { this.capT += dt; if (this.capT < (c === 4 ? 1.2 : .25)) c = this.label; } else this.capT = 0;
+    }
+    if (c !== this.label) { this.label = c; this.capT = 0; }
+    this.shown = this.power === 'sweep' ? 9000 * clamp(this.t < .55 ? this.t / .5 : (1.1 - this.t) / .5, 0, 1) : this.rpm;
+  }
+}
+
+// ---------------------------------------------------------------- the demo driver
+// the circuit, in metres: [from, to, corner speed km/h]; straights are the gaps. 2.9 km
+const CORNERS = [[430, 500, 92], [640, 760, 148], [1010, 1060, 68], [1150, 1200, 84], [1440, 1620, 176], [1960, 2020, 74], [2100, 2170, 112], [2390, 2470, 96]];
+const TRACK = [[0, 2900]];
+function* script(c, only) {
+  const I = c.inp; let dt = 0;
+  const go = () => { I.brk = 0; I.clutch = false; c.launch = 0; };
+  const hold = function* (s, f) { let t = 0; while (t < s) { if (f) f(t); dt = yield; t += dt; } };
+  const until = function* (f, max = 30) { let t = 0; while (!f() && t < max) { dt = yield; t += dt; } };
+  const rev = function* (to, th = 1) { I.thr = th; yield* until(() => c.rpm >= to, 3); I.thr = 0; };
+  const pull = function* (top, at, end, th = 1) {
+    I.thr = th; I.brk = 0;
+    while (c.gear < top) { yield* until(() => c.rpm >= at, 20); c.shift(1); yield* until(() => c.shiftT <= 0); }
+    yield* until(() => c.rpm >= end, 20);
+  };
+  const brake = function* (g, at, b = .85) {
+    I.thr = 0; I.brk = b;
+    while (c.gear > g) { yield* until(() => c.rpm <= at, 8); c.shift(-1); yield* until(() => c.shiftT <= 0); }
+  };
+  const ready = function* (g, kmh) {                // put the car straight into the scene
+    if (c.power !== 'run') { c.cap = 1; c.ignition(true); yield* until(() => c.power === 'run'); yield* hold(.6); }
+    c.gear = g; c.speed = kmh; if (g) c.rpm = Math.max(IDLE, kmh * 1000 / ratio(g));
+  };
+  const S = {
+    *1() { go(); I.thr = 0; c.ignition(false); c.gear = 0; I.brk = 1; yield* until(() => c.rpm < 1 && c.speed < 1, 8); I.brk = 0; c.cap = 1; yield* hold(.8);
+      c.ignition(true); yield* until(() => c.power === 'run'); yield* hold(1.9); yield* rev(2300, .7); yield* hold(2); },
+    *2() { c.cap = 2; yield* hold(.5); yield* rev(3600, .8); yield* hold(1.1); yield* rev(5400); yield* hold(1.5); yield* rev(4200); yield* hold(.12); yield* rev(6300); yield* hold(2); },
+    *3() { c.cap = 3; if (c.speed > 1) { yield* brake(1, 3800); yield* until(() => c.speed < 1); }
+      go(); if (!c.gear) c.shift(1); yield* hold(.5); c.launch = 4900; I.thr = 1; yield* hold(1.7); c.launch = 0; yield* pull(5, 8300, 8200); },
+    *4() { c.cap = 4; yield* brake(3, 3200, .6); yield* until(() => c.rpm < 2600 || c.speed < 34); go(); yield* pull(6, 3500, 2900, .35); yield* hold(2.2, () => { I.thr = .17; }); I.thr = 0; yield* hold(.9); yield* pull(6, 9999, 3300, .4); },
+    *5() { c.cap = 5; I.thr = 0; for (let k = 0; k < 3; k++) { c.shift(-1); yield* until(() => c.shiftT <= 0); yield* hold(.16); }
+      yield* pull(8, 8350, 7900); yield* brake(4, 6100); yield* until(() => c.rpm < 5400); go(); yield* pull(6, 8350, 8000);
+      yield* brake(3, 5800); yield* until(() => c.rpm < 5000); go(); yield* hold(.5); yield* pull(9, 8350, 8000); },
+    *6() { c.cap = 6; yield* brake(7, 6600); go(); yield* hold(.2); yield* pull(8, 8400, 8450); yield* hold(2.8, () => { I.thr = 1; }); },
+    *8() {                                          // a full race: start up, 10 laps, cool down
+      c.lap = 0; c.best = 0; yield* S[1](); c.cap = 2; yield* rev(4200, .8); yield* hold(.9); yield* rev(6200); yield* hold(1.6);
+      c.cap = 3; if (!c.gear) c.shift(1); yield* hold(.8); c.launch = 5200; I.thr = 1; yield* hold(2.2); c.launch = 0;
+      let pos = 0; const len = TRACK[TRACK.length - 1][1];
+      for (c.lap = 1; c.lap <= 10; c.lap++) {
+        c.cap = 7 + c.lap; c.lapT = 0; const form = 1 + .022 * Math.sin(c.lap * 2.1) - (c.lap === 1 ? .03 : 0);   // no two laps the same
+        while (pos < len) {
+          let want = 400;                           // fastest speed from which every corner ahead can still be made
+          for (const turn of CORNERS) for (const wrap of [0, len]) {
+            const a = turn[0] + wrap - pos, b = turn[1] + wrap - pos; if (b < 0 || a > 420) continue;
+            const v = turn[2] * form; want = Math.min(want, a <= 0 ? v : Math.sqrt(v * v + 2 * 41 * 3.6 * a));
+          }
+          const e = want - c.speed;
+          I.brk = e < -1.5 ? clamp(-e / 14, .08, 1) : 0; I.thr = e < 0 ? 0 : clamp(.12 + e / 11, 0, 1);
+          if (c.shiftT <= 0 && c.cool <= 0) {
+            if (I.thr > .3 && c.rpm > 8300) c.shift(1);
+            else if (c.gear > 1 && c.speed * 1000 / ratio(c.gear - 1) < (I.brk ? 7500 : I.thr > .8 ? 6700 : 5600)) c.shift(-1);
+          }
+          dt = yield; pos += c.speed / 3.6 * dt; c.lapT += dt;
+        }
+        pos -= len; if (!c.best || c.lapT < c.best) c.best = c.lapT;
+      }
+      c.lap = 0; c.cap = 7; I.brk = 0; I.thr = 0; yield* hold(1.5); I.thr = .22; yield* hold(3); I.thr = 0; yield* S[7]();
+    },
+    *7() { c.cap = 7; yield* brake(1, 3900, .8); yield* until(() => c.speed < 1); I.brk = 0; c.gear = 0; yield* hold(1.3); yield* rev(3000, .7); yield* hold(1.6); c.ignition(false); yield* until(() => c.rpm < 1, 5); yield* hold(1.4); },
+  };
+  const start = {2: [0, 0], 3: [0, 0], 4: [4, 57], 5: [6, 120], 6: [7, 165], 7: [8, 180]};
+  dt = yield;
+  for (;;) {
+    if (only === 0) for (let k = 1; k < 8; k++) yield* S[k]();
+    else { if (start[only]) yield* ready(...start[only]); yield* S[only](); go(); }
+  }
+}
+
+// ---------------------------------------------------------------- the sound
+class Biquad {
+  constructor() { this.a = this.b = 0; }
+  band(f, q, sr) { const w = 2 * Math.PI * Math.min(f, sr * .45) / sr, s = Math.sin(w) / (2 * q), n = 1 + s; this.g = s / n; this.c1 = -2 * Math.cos(w) / n; this.c2 = (1 - s) / n; return this; }
+  run(x) { const y = this.g * x + this.a; this.a = this.b - this.c1 * y; this.b = -this.g * x - this.c2 * y; return y; }
+}
+class Pipe {                                        // one exhaust pipe: pulses bounce up and down it
+  constructor(sr) { this.buf = new Float32Array(4096); this.i = 0; this.lp = 0; this.sr = sr; }
+  run(x, d, fb) { const p = this.i - d * this.sr + 4096, k = p | 0, f = p - k, y = this.buf[k & 4095] * (1 - f) + this.buf[(k + 1) & 4095] * f;
+    this.lp += (y - this.lp) * .42; const o = x - this.lp * fb; this.buf[this.i] = o; this.i = (this.i + 1) & 4095; return o; }
+}
+class Sound {
+  constructor(sr) {
+    this.sr = sr; this.ph = 0; this.seed = 22222; this.p = [new Pipe(sr), new Pipe(sr)];
+    this.env = [0, 0]; this.slow = [0, 0]; this.sm = [0, 0]; this.px = [0, 0]; this.nz = [0, 0]; this.lo = [0, 0]; this.lo2 = [0, 0]; this.dc = [0, 0];
+    this.intake = new Biquad(); this.wt = 0; this.whp = 0; this.boost = 0; this.bov = 0;
+    this.bass = .7; this.bs = .7; this.bovt = 9; this.bovb = new Biquad().band(420, .8, sr); this.shaft = 0; this.j = [0, 1, 2, 3].map(() => new Biquad()); this.sg = [new Biquad(), new Biquad()]; this.hp = 0; this.tur = 0; this.pt = 0; this.pn = 0; this.pa = 0; this.pe = 0; this.pe2 = 0; this.dip = 0; this.sh = [0, 0]; this.sw = [0, 0, 0, 0]; this.srpm = 0; this.mtp = 0; this.gr = 0; this.thp = 0; this.pump = 0; this.pp = 0; this.sb = [[185, 1.1], [430, 1.2], [1150, 1.1], [130, .9]].map(([f, q]) => new Biquad().band(f, q, sr)); this.st = 0; this.stp = 0; this.clk = 0; this.clkf = new Biquad().band(900, 1.5, sr); this.lift = 0; this.amp = 0; this.pop = 0; this.vol = 1; this.room = new Float32Array(16384); this.ri = 0;
+    this.set('v8');
+  }
+  rnd() { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) | 0; return this.seed / 2147483648; }
+  set(k) {
+    const e = this.e = ENGINES[k]; this.next = 0; this.ph = 0;
+    this.cylAmp = Array.from({length: e.cyl}, (_, i) => 1 + e.uneven * Math.sin(i * 2.4 + 1));
+    this.f = [0, 1].map(b => e.res.map(([f, q]) => new Biquad().band(f * (b ? 1.09 : 1), q, this.sr)));
+  }
+  dump() { if (this.e.turbo && this.boost > .22 && this.bovt > .25) { this.bov = Math.min(1, this.boost * 1.2); this.bovt = 0; this.boost *= .3; this.pn = 0; this.pt = this.e.jet > 1 ? .085 : .012; this.pop *= .25; this.lift *= .5; } }
+  event(n) {
+    if (n === 'limit') { if (Math.abs(this.rnd()) < .5 * this.e.pops) this.pop = .8; }
+    if (n === 'up') { this.pop = .75 * this.e.pops; this.dump(); }
+    if (n === 'clunk') this.clk = .5;
+    if (n === 'key') { this.pump = 1; this.clk = .16; }
+    if (n === 'starter') { this.clk = 1.1; this.srpm = 0; this.pump = 0; }
+    if (n === 'fire') { this.pop = .5; this.lift = 0; }
+  }
+  render(L, R, n, car) {
+    const sr = this.sr, e = this.e, rpm = car.rpm, run = car.power === 'run', load = run ? car.load : 0, spin = rpm / 9000;
+    const inc = rpm / 120 / sr, step = 1 / e.cyl;
+    const strength = car.power === 'crank' ? .16 : run ? .34 + .66 * Math.pow(load, .7) : 0;
+    this.bs += (this.bass - this.bs) * .05; const bass = this.bs, air0 = 1 - .72 * bass;                   // bass 0..1 darkens the exhaust and fills in the bottom
+    const cutoff = (e.cut[0] + e.cut[1] * load * (.45 + .55 * spin) + e.cut[2] * spin) * Math.pow(.085, bass) * 1.1, k = 1 - Math.exp(-2 * Math.PI * cutoff / sr);
+    const period = rpm > 60 ? 120 / rpm / e.cyl : .3;                       // seconds between bangs
+    const dec = Math.exp(-1 / (sr * clamp(period * .30, .0006, .0032))), decS = Math.exp(-1 / (sr * clamp(period * .62, .0011, .0075)));
+    const att = 1 - Math.exp(-1 / (sr * .00012 * (1.9 - load)));
+    const crankOn = car.power === 'crank';
+    const drive = 1.0 + 1.5 * load, level = (run ? .62 + .18 * spin + .12 * load : crankOn ? .42 : .25) * e.gain;
+    // overrun crackle after lifting off at high revs
+    if (run && load > .5) this.lift = 1; else this.lift *= Math.exp(-n / sr / 1.1);
+    const crack = run && load < .08 && rpm > 3000 ? this.lift * 17 * e.pops * Math.min(1, (rpm - 3000) / 2500) / sr : 0;
+    // Turbo: shaft speed and boost pressure are separate. Lift off and the pressure is dumped while the shaft coasts down.
+    const A = this.bov; let jetP = 0;
+    if (e.turbo) {
+      const tb = load * clamp((rpm - e.lag) / 2800, 0, 1); if (load < .12 && car.shiftT <= 0) this.dump();
+      this.boost += (tb - this.boost) * Math.min(1, n / sr / (tb > this.boost ? e.spool : .18));
+      this.shaft += (Math.max(tb, .12 * spin) - this.shaft) * Math.min(1, n / sr / (tb > this.shaft ? e.spool * .9 : .75)); this.bovt += n / sr;
+      const T = e.jetT * (.55 + .45 * A), x = this.bovt / T; jetP = x < 1 ? A * Math.pow(1 - x, 1.25) : 0;                  // pipe pressure left
+      const f = 1250 + 1500 * Math.sqrt(jetP);
+      this.j[0].band(f, 8, sr); this.j[1].band(f * 1.83, 9, sr); this.j[2].band(f * 2.9, 3, sr); this.j[3].band(520, 1.1, sr);
+      this.sg[0].band(e.sf * (1 + .5 * this.pe), 1.5, sr); this.sg[1].band(e.sf * 2.6 * (1 + .25 * this.pe), 2.2, sr);
+    } else this.boost = this.bov = this.shaft = 0;
+    this.intake.band(260 + 900 * spin, .8, sr);
+    const ped = Math.exp(-1 / (sr * .017)), pea = 1 - Math.exp(-1 / (sr * .0016)), popd = Math.exp(-1 / (sr * .0045)), clkd = Math.exp(-1 / (sr * .012));
+    const cyc = rpm / 120, shk = 1 - Math.exp(-2 * Math.PI * 210 / sr), shg = 2.2 * bass, subA = run ? bass * (.14 + .24 * load) : 0;
+    for (let j = 0; j < 4; j++) { const o = e.ord[j] || 0, q = o ? Math.log2(Math.max(1, cyc * o) / 72) : 9; this.sw[j] = subA * Math.exp(-q * q * 1.6); }   // engine orders that sit near 72 Hz
+    const crank = car.power === 'crank', squeeze = crank ? .5 + .5 * Math.cos(6.28318 * car.cph) : 0, pumpd = Math.exp(-1 / (sr * .45)), half = crank ? car.catching : 0; const wf = rpm / 60 * 13.2, tf = 1500 + 6300 * this.shaft;
+    for (let s = 0; s < n; s++) {
+      this.ph += inc; if (this.ph >= 1) { this.ph -= 1; this.next = 0; }
+      while (this.next < e.cyl && this.ph >= this.next * step) {
+        const lit = half && Math.abs(this.rnd()) < half * .75 ? 5 + 3 * half : 1, b = e.banks[this.next], a = lit * this.cylAmp[this.next] * strength * (1 + .09 * this.rnd() * (1.6 - load)); this.env[b] += a; this.slow[b] += a; this.next++;
+      }
+      const w = this.rnd();
+      if (crack && Math.abs(this.rnd()) < crack) this.pop = .35 + .75 * Math.abs(this.rnd());
+      let l = 0, r = 0;
+      for (let b = 0; b < (e.banks.length > 7 ? 2 : 1); b++) {
+        this.env[b] *= dec; this.slow[b] *= decS;
+        const raw = this.env[b] * 1.5 - this.slow[b] * .62 + w * this.env[b] * e.noise * (1 + load) + (b === (this.ri >> 9 & 1) || e.banks.length < 8 ? this.pop * w * 1.6 : 0);
+        this.sm[b] += (raw - this.sm[b]) * att;
+        let x = this.p[b].run(this.sm[b], e.pipe[b], e.fb);
+        let y = x * .30 + (x - this.px[b] * .93) * (1.5 + 1.6 * load) * air0; this.px[b] = x; const f = this.f[b], q = e.res; for (let j = 0; j < 3; j++) y += f[j].run(x) * q[j][2] * .95;
+        y = Math.tanh(y * drive);
+        this.lo[b] += (y - this.lo[b]) * k; this.lo2[b] += (this.lo[b] - this.lo2[b]) * Math.min(1, k * 1.8); y = this.lo2[b];
+        const pan = e.banks.length > 7 ? .32 : 0; l += y * (b ? 1 - pan : 1); r += y * (b ? 1 : 1 - pan);
+      }
+      this.pop *= popd;
+      for (let j = 0; j < e.ord.length; j++) { const u = Math.sin(6.28318 * this.ph * e.ord[j]) * this.sw[j]; l += u; r += u; }
+      this.sh[0] += (l - this.sh[0]) * shk; this.sh[1] += (r - this.sh[1]) * shk; l += this.sh[0] * shg; r += this.sh[1] * shg;
+      const air = this.intake.run(w * (.3 + this.env[0] + this.env[1])) * (run ? .04 + .55 * load * (.3 + spin) * (1 - .55 * bass) : .04 * spin);
+      let m = air, v = 0;
+      if (e.whine && run) { this.wt += wf / sr; if (this.wt > 1) this.wt -= 1; m += Math.sin(6.28318 * this.wt) * e.whine * spin * (.5 + load); }
+      if (e.turbo) {
+        const sp = this.shaft * this.shaft; this.whp += tf * (1 - .10 * this.dip) / sr; if (this.whp > 1) this.whp -= 1;
+        const tone = Math.sin(6.28318 * this.whp);
+        m += (tone + .35 * tone * tone * tone) * .036 * sp * (1 - .55 * this.dip) + this.bovb.run(w) * this.boost * .10;
+        if (A > .01 && this.bovt < 1.6) {
+          const t = this.bovt + s / sr, w2 = this.rnd();
+          this.tur += (w2 - this.tur) * .012; const rough = 1 + 4.5 * this.tur;                       // the jet is never perfectly steady
+          if (jetP > 0) {
+            const crack = 1 + 1.6 * Math.exp(-t / .009), open = 1 - Math.exp(-t / .0022);
+            this.hp += (w2 - this.hp) * .24; const hiss = w2 - this.hp, g0 = Math.pow(jetP, .8) * open * crack * rough * e.jet;
+            v += (hiss * .13 + this.j[0].run(w2) * 2.1 + this.j[1].run(w2) * 1.1 + this.j[2].run(w2) * .35 + this.j[3].run(w2) * .5) * g0;
+          }
+          // compressor surge: separate puffs that slow down and weaken
+          this.pt -= 1 / sr;
+          if (this.pt <= 0 && this.pn < 4 + A * 7) {
+            this.pa = A * Math.pow(.80, this.pn) * (1 + .16 * this.rnd()); this.pe2 = 1; this.pt = e.gap * (1 + .075 * this.pn) * (1 + .05 * this.rnd()); this.pn++; }
+          this.pe2 *= ped; this.pe += (this.pe2 - this.pe) * pea; this.dip = this.pe * A;
+          v += (this.sg[0].run(w2) * 1.9 + this.sg[1].run(w2) * .9 + tone * .05) * this.pe * this.pa * e.surge;
+        } else this.dip *= .999;
+      }
+      // starter: pinion chewing the ring gear, electric motor behind it, everything sagging on each compression
+      this.st += ((crank ? 1 : 0) - this.st) * (crank ? .004 : .00022);
+      if (this.st > .002) {
+        this.srpm += ((crank ? Math.min(rpm, 225) : 0) - this.srpm) * (crank ? .003 : .0006);
+        const mesh = this.srpm / 60 * 62 / sr; this.stp = (this.stp + mesh) % 1; this.mtp = (this.mtp + mesh * .5) % 1;
+        const sq = crank ? squeeze : 0, push = sq * sq * sq, gate = .16 + .84 * sq;            // loud while it fights the compression, quiet between
+        this.gr += (w - this.gr) * .16;                                                        // rough metal-on-metal grind instead of a clean tone
+        const g1 = this.stp * 2 - 1, teeth = g1 * .42 * (1 + 2.2 * this.gr) + this.gr * 2.6 + (this.mtp * 2 - 1) * .35;
+        const raw = Math.tanh(teeth * 1.3) * gate;
+        m += (this.sb[0].run(raw) * 1.3 + this.sb[1].run(raw) * 1.15 + this.sb[2].run(raw) * .45) * this.st * .40;
+        m += this.sb[3].run(w * push) * this.st * 1.4;                                         // air huffing past the valves
+        this.thp = (this.thp + (46 + 26 * sq) / sr) % 1;                                       // the whole engine rocking on its mounts
+        const th = Math.sin(6.28318 * this.thp); m += Math.tanh(th * 2.2) * push * this.st * .42;
+      }
+      if (this.pump > .001) { this.pump *= pumpd; this.pp = (this.pp + (395 + 25 * this.pump) / sr) % 1; m += (Math.sin(6.28318 * this.pp) + .5 * Math.sin(6.28318 * 2 * this.pp) + .25 * Math.sin(6.28318 * 5 * this.pp) + w * .5) * .016 * Math.min(1, this.pump * 4); }
+      if (this.clk > .001) { this.clk *= clkd; m += this.clkf.run(w * this.clk) * 1.4; }
+      this.amp += (level - this.amp) * .002;
+      l = l * this.amp * (1 - .48 * bass) + m; r = r * this.amp * (1 - .48 * bass) + m;
+      // a little street around the car
+      l += v; r += v * .92;
+      const o = this.ri; this.room[o] = (l + r) * .5; const q1 = this.room[(o - 1390) & 16383], q2 = this.room[(o - 2310) & 16383]; this.ri = (o + 1) & 16383;
+      l += q1 * .11; r += q2 * .11;
+      this.dc[0] += (l - this.dc[0]) * .0026; this.dc[1] += (r - this.dc[1]) * .0026;
+      L[s] = Math.tanh((l - this.dc[0]) * 1.05) * this.vol; R[s] = Math.tanh((r - this.dc[1]) * 1.05) * this.vol;
+    }
+  }
+}
+// Follows a real car. Readings arrive a few times a second and late; the sound needs a new value every 3 ms.
+const VG = [0, 4.2, 5.7, 7.8, 10.6, 14.4, 19.5, 26.5, 36];            // virtual gearbox, km/h per 1000 rpm. Shifts at 35, 47, 65, 88, 120 ... flat out
+class LiveCar extends Car {
+  constructor() { super(); this.v = 0; this.a = 0; this.vT = 0; this.now = 0; this.ped = 0; this.pedS = 0; this.real = 0; this.realS = 0; this.realV = 0; this.realT = 0; this.mode = 'gears'; this.hybrid = false; this.zero = 0; this.fresh = -9; this.red = 6500; this.slow = 0; }
+  // one reading from the car: any of {rpm, speed, pedal 0..1}
+  data(d) {
+    this.fresh = this.now;
+    if (d.speed !== undefined) {                                       // alpha-beta filter: whole km/h steps in, smooth speed out
+      const dt = clamp(this.now - this.vT, .03, 1.5), p = this.v, r = d.speed - p; this.vT = this.now;
+      this.v = Math.max(0, p + r * .45); this.a = clamp(this.a + r * .16 / dt, -38, 24);
+      if (d.speed === 0) { this.v *= .3; this.a = 0; if (this.v < .6) this.v = 0; }
+    }
+    if (d.pedal !== undefined) {                                       // the pedal is what you feel, so it acts at once and is carried a little ahead of the last reading
+      const p = clamp(d.pedal, 0, 1), up = p - this.ped, dt = clamp(this.now - (this.pedT || 0), .04, .5); this.pedT = this.now; this.pedR = clamp(up / dt, -8, 8); this.ped = p;
+      if (up > .03) { this.kick = Math.min(1, (this.kick || 0) + up * 1.3); if (up > .12) this.cool = Math.min(this.cool, 0); } else if (up < -.05) this.kick = 0;
+    }
+    if (d.rpm !== undefined) { const dt = clamp(this.now - this.realT, .05, 1); this.realV = clamp((d.rpm - this.real) / dt, -6000, 6000) * .5; this.real = d.rpm; this.realT = this.now; }
+  }
+  go(g) { this.events.push(g > this.gear ? 'up' : 'down'); this.sdir = g > this.gear ? 1 : -1; this.shiftT = this.sdir > 0 ? .08 : .06; this.cool = this.sdir > 0 ? .50 : .35; this.gear = g; }
+  step(dt) {
+    this.now += dt; const stale = this.now - this.fresh > 2.5;
+    if (stale) { this.ped = 0; this.a = 0; this.v *= 1 - dt * .5; }     // link lost: coast down, never hold a screaming engine
+    this.v = clamp(this.v + this.a * dt, 0, 260); this.a *= 1 - dt * .8; this.speed = this.v;
+    const lead = clamp(this.ped + (this.pedR || 0) * Math.min(.07, this.now - (this.pedT || 0)) * (this.now - (this.pedT || 0) < .25 ? 1 : 0), 0, 1); this.pedS += ((this.ped < .02 ? 0 : lead) - this.pedS) * Math.min(1, dt / .015); this.kick = (this.kick || 0) * (1 - dt / .55);
+    const guess = stale ? 0 : Math.max(0, this.real + this.realV * Math.min(.18, this.now - this.realT)); this.realS += (guess - this.realS) * Math.min(1, dt / .10);
+    // is the engine running? a hybrid or idle-stop may switch it off at the lights
+    const alive = !stale && (this.real > 300 || (this.hybrid || this.v > 4)); this.zero = alive ? 0 : this.zero + dt;
+    if (this.power === 'off' && alive) this.ignition(true);
+    if (this.power !== 'off' && this.zero > (stale ? 1.5 : .5)) { this.ignition(false); this.gear = 0; }
+    if (this.power !== 'run') { this.inp.thr = 0; const s = this.speed; super.step(dt); this.speed = s; this.thr = this.pedS; if (this.power === 'sweep' && this.v > 3 && this.t < 1.2) this.t = 1.2; return; }
+    this.t += dt; this.cool -= dt; this.cut -= dt; this.warm = (this.warm || 0) * Math.exp(-dt / 2.6);
+    let th = this.pedS, comb = 0; this.thr = th; if (this.flare > 0) { this.flare -= dt; th = Math.max(th, .62); }
+    const idle = IDLE + 420 * this.warm, mapped = IDLE + Math.max(0, this.realS - 800) * (8300 - IDLE) / (this.red - 800);
+    if (this.mode === 'real') {                                        // the CVT's own revs, stretched to a sporty range
+      this.gear = 0; const to = this.flare > 0 ? 2300 : Math.min(8300, Math.max(idle, mapped) + this.kick * 1500); comb = this.flare > 0 ? .8 : clamp(this.pedS * 1.25 + (to - this.rpm) / 2500, 0, 1);
+      this.rpm += (to - this.rpm) * Math.min(1, dt / .09); this.shiftT = 0;
+    } else {
+      const v = this.v;
+      if (this.gear === 0 ? v > 1.6 : v > .8) {
+        if (!this.gear) { let g = 1; while (g < 8 && v * 1000 / VG[g] > 4500) g++; this.gear = g; this.cool = .5; }
+        const w = v * 1000 / VG[this.gear], held = this.held = Math.max(this.pedS, (this.held || 0) * (1 - dt / 1.6)), up = 2350 + 5950 * Math.pow(held, .85), dn = 1250 + 3900 * Math.pow(this.pedS, 1.2);
+        if (this.shiftT <= 0 && this.cool <= 0) {
+          if (this.gear < 8 && (w > up && this.a > -3 || w > 8350) && w * VG[this.gear] / VG[this.gear + 1] > dn * 1.12) this.go(this.gear + 1);
+          else if (this.gear > 1 && w < dn) {                           // kick down, straight to the right gear
+            let g = this.gear; while (g > 1 && v * 1000 / VG[g] < dn && v * 1000 / VG[g - 1] < Math.min(7800, up * 1.02)) g--; if (g < this.gear) this.go(g); }
+          else if (this.gear > 1 && this.a < -11 && this.pedS < .08 && v * 1000 / VG[this.gear - 1] < 4700) this.go(this.gear - 1);      // braking hard: blip down
+        }
+        const wheel = v * 1000 / VG[this.gear];
+        if (this.shiftT > 0) { this.shiftT -= dt; comb = this.sdir > 0 ? 0 : .6; this.rpm += (Math.max(wheel, idle) - this.rpm) * Math.min(1, dt / .03); }
+        else {
+          const slip = Math.max(wheel, idle + th * 3600 * clamp(1.4 - wheel / 5200, 0, 1));
+          const flare = this.kick * 2100 * clamp((8300 - wheel) / 4500, 0, 1);      // converter slip: revs jump with your foot, before the car has moved
+          this.rpm += (Math.min(8300, slip + flare) - this.rpm) * Math.min(1, dt / .035);
+          comb = th < .04 ? (this.a > 1.5 ? .18 : 0) : clamp(.12 + th * 1.15, 0, 1);
+        }
+      } else {                                                        // standing: follow the real engine, so blips in P and N work
+        if (this.gear) { this.gear = 0; this.events.push('clunk'); }
+        const to = this.flare > 0 ? 2300 : Math.max(idle, mapped, idle + this.pedS * 3000); comb = this.flare > 0 ? .8 : clamp(this.pedS * 1.3 + (to - this.rpm) / 2200, 0, 1);
+        this.rpm += (to - this.rpm) * Math.min(1, dt / (to > this.rpm ? .045 : .14)); this.shiftT = 0;
+      }
+    }
+    if (this.rpm > 8500) { this.cut = .05; this.rpm = 8480; } if (this.cut > 0) comb = 0;
+    this.rpm += (Math.sin(this.now * 9.1) + Math.sin(this.now * 5.3)) * .12;      // an engine is never perfectly steady
+    this.load += (comb - this.load) * Math.min(1, dt / .010); this.shown = this.rpm;
+  }
+}
+class Rev extends AudioWorkletProcessor {
+  constructor() {
+    super(); this.car = new LiveCar(); this.snd = new Sound(sampleRate); this.n = 0; this.vt = .6; this.mute = 1;
+    this.port.onmessage = ({data: m}) => { const c = this.car;
+      if (m.car) c.data(m.car);
+      if (m.engine) this.snd.set(m.engine);
+      if (m.mode) c.mode = m.mode;
+      if ('hybrid' in m) c.hybrid = m.hybrid;
+      if ('vol' in m) this.vt = m.vol;
+      if ('bass' in m) this.snd.bass = m.bass; };
+  }
+  process(_, [out]) {
+    const L = out[0], R = out[1] || out[0], n = L.length, c = this.car; c.step(n / sampleRate);
+    while (c.events.length) this.snd.event(c.events.shift());
+    this.snd.vol += (this.vt - this.snd.vol) * .05; this.snd.render(L, R, n, c);
+    if (++this.n % 12 === 0) this.port.postMessage({rpm: c.shown || 0, gear: c.gear, speed: c.speed, thr: c.pedS, power: c.power});
+    return true;
+  }
+}
+if (typeof registerProcessor !== 'undefined') registerProcessor('rev', Rev);
+</script>
+<script>
+// Talks to an ELM327. Only ever asks for standard live data (mode 01); it never writes to the car.
+const LEN = {'04': 1, '0C': 2, '0D': 1, '11': 1, '45': 1, '49': 1, '5A': 1};
+function parsePids(text) {                                             // "410C1AF80D28" -> {0C: 6904, 0D: 40}
+  const out = {};
+  for (let l of text.split(/[\r\n]+/)) { l = l.replace(/\s/g, '').toUpperCase(); if (!/^41([0-9A-F]{2})+$/.test(l)) continue;
+    let i = 2; while (i < l.length) { const p = l.substr(i, 2), n = LEN[p]; if (!n || i + 2 + 2 * n > l.length) break; if (!(p in out)) out[p] = parseInt(l.substr(i + 2, 2 * n), 16); i += 2 + 2 * n; } }
+  return out;
+}
+class Elm {
+  constructor(link, on) { this.link = link; this.on = on; this.buf = ''; this.wait = null; this.stop = false; this.lo = 255; this.hi = 0; this.hz = 0; link.ondata = s => this.rx(s); link.onclose = () => { this.stop = true; if (this.wait) this.wait(null); }; }
+  rx(s) { this.buf += s.replace(/\0/g, ''); const i = this.buf.indexOf('>'); if (i >= 0) { const r = this.buf.slice(0, i); this.buf = this.buf.slice(i + 1); if (this.wait) { const w = this.wait; this.wait = null; w(r); } else if (this.inbox && this.inbox.length < 4) this.inbox.push(r); } if (this.buf.length > 4000) this.buf = ''; }
+  cmd(c, ms = 1500) { return new Promise(res => { if (this.stop) return res(null); this.buf = ''; const t = setTimeout(() => { if (this.wait === done) { this.wait = null; res(null); } }, ms); const done = r => { clearTimeout(t); res(r); }; this.wait = done; this.link.write(c + '\r'); }); }
+  async start() {
+    this.on.state('Waking the adapter…');
+    let id = await this.cmd('ATZ', 4000); if (id === null) id = await this.cmd('ATZ', 4000);
+    if (id === null || !/ELM|OBD|V\d/i.test(id)) { id = await this.cmd('ATI', 2500); if (!id || !/ELM|OBD|V\d/i.test(id)) throw Error(this.stop ? 'The adapter disconnected.' : 'Connected, but this is not answering like an ELM327.'); }
+    for (const c of ['ATE0', 'ATL0', 'ATS0', 'ATH0', 'ATSP0', 'ATAT2']) await this.cmd(c);
+    this.on.state('Looking for the car…');
+    let have = null;
+    for (let k = 0; k < 4 && !have && !this.stop; k++) { const r = await this.cmd('0100', 12000); const m = r && r.replace(/[^0-9A-F\r\n]/gi, '').match(/4100([0-9A-F]{8})/i); if (m) have = new Set(this.bits(m[1], 1)); else await new Promise(f => setTimeout(f, 700)); }
+    if (this.stop) throw Error('The adapter disconnected.');
+    if (!have) throw Error('The adapter works, but the car is not answering. Switch the ignition on and try again.');
+    for (const b of [0x20, 0x40]) { if (!have.has(b)) break; const h = b.toString(16), r = await this.cmd('01' + h), m = r && r.replace(/[^0-9A-F\r\n]/gi, '').match(new RegExp('41' + h + '([0-9A-F]{8})', 'i')); if (m) this.bits(m[1], b + 1).forEach(x => have.add(x)); }
+    this.ped = have.has(0x49) ? '49' : have.has(0x5A) ? '5A' : have.has(0x11) ? '11' : have.has(0x45) ? '45' : '04';       // accelerator pedal if the car reports it, else throttle plate
+    const can = await this.cmd('ATDPN'); this.can = !!can && /[6-9A-C]\s*$/i.test(can.trim());
+    this.one = ' 1'; let r = await this.cmd('010D 1'); if (!r || /\?/.test(r) || !('0D' in parsePids(r))) this.one = '';                      // " 1": answer at once, do not wait for more
+    this.pair = false; if (this.can) { r = await this.cmd('010D' + this.ped + this.one); const p = r ? parsePids(r) : {}; this.pair = '0D' in p && this.ped in p; }
+    this.on.ready({pedal: this.ped, pair: this.pair});
+  }
+  bits(hex, first) { const o = []; for (let i = 0; i < 32; i++) if (parseInt(hex[i >> 2], 16) >> (3 - i % 4) & 1) o.push(first + i); return o; }
+  pedal(raw) {                                                        // learn the rest position and full travel of this car's pedal
+    if (this.ped === '04') return raw / 255;
+    this.lo = Math.min(this.lo, raw); this.hi = Math.max(this.hi, raw);
+    const span = Math.max(this.ped === '11' ? 120 : 110, (this.hi - this.lo) * .96); return Math.max(0, Math.min(1, (raw - this.lo - 2) / span));
+  }
+  // While the car answers one question the next is already waiting in the link, so no time is lost between them.
+  next() {
+    const k = this.k = (this.k || 0) + 1, still = this.needRpm && this.needRpm();
+    if (this.pair) return '0' + '1' + (k % (still ? 3 : 10) ? '0D' + this.ped : '0C') + this.one;
+    return '01' + (still ? [this.ped, '0C', this.ped, '0D'][k % 4] : k % 12 === 5 ? '0C' : k % 3 ? this.ped : '0D') + this.one;
+  }
+  recv(ms) { return new Promise(res => { if (this.inbox.length) return res(this.inbox.shift()); if (this.stop) return res(null); const t = setTimeout(() => { if (this.wait === done) { this.wait = null; res(null); } }, ms); const done = r => { clearTimeout(t); res(r); }; this.wait = done; }); }
+  async run() {
+    let bad = 0, n = 0, t0 = Date.now(), flying = false; const ahead = !!this.link.queue; this.inbox = [];
+    while (!this.stop) {
+      if (!flying) { this.inbox.length = 0; this.buf = ''; this.link.write(this.next() + '\r'); flying = ahead; }
+      if (ahead) this.link.queue(this.next() + '\r');
+      const r = await this.recv(1200), p = r ? parsePids(r) : {}, d = {};
+      if (r === null) { if (ahead) this.link.queue(''); flying = false; await this.recv(150); }      // lost the thread: pause, then start a clean round
+      if ('0C' in p) d.rpm = p['0C'] / 4; if ('0D' in p) d.speed = p['0D']; if (this.ped in p) d.pedal = this.pedal(p[this.ped]);
+      if (Object.keys(d).length) { bad = 0; n++; this.on.data(d); } else if (++bad === 12) this.on.state('The car stopped answering…'); else if (bad > 12) { await new Promise(f => setTimeout(f, 800)); if (bad > 60) break; }
+      const t = Date.now(); if (t - t0 > 2000) { this.hz = n * 1000 / (t - t0); n = 0; t0 = t; this.on.rate(this.hz); }
+    }
+  }
+}
+
+// A pretend HR-V behind a pretend ELM327, for trying the app at a desk
+class SimLink {
+  constructor(delay = 95) { this.delay = delay; this.t0 = null; this.v = 0; this.ped = 0; this.rpm = 0; this.last = 0; this.tmr = setInterval(() => this.drive(), 50); }
+  drive() {
+    const S = [[0, 2, 'off'], [2, 5, 0], [5, 5.7, 'rev'], [5.7, 7.4, 0], [7.4, 8.2, 'rev'], [8.2, 10, 0], [10, 17, .35], [17, 21, .12], [21, 24, 'brake'], [24, 26, 0], [26, 37, 1], [37, 39, 0], [39, 44, .25], [44, 48, .85], [48, 52, 'brake'], [52, 56, .3], [56, 62, 'brake'], [62, 65, 0]];
+    const t = (Date.now() - (this.t0 = this.t0 || Date.now())) / 1000 % 65, s = S.find(q => t >= q[0] && t < q[1]) || S[0], m = s[2];
+    const ped = m === 'rev' ? .6 : typeof m === 'number' ? m : 0; this.ped += (ped - this.ped) * .35;
+    const creep = m !== 'brake' && m !== 'rev' && m !== 'off' && t > 10 && this.v < 8 ? 2.5 : 0;
+    if (m !== 'rev' && m !== 'off') this.v += (this.ped * 13.5 * (1 - this.v / 190) * (t > 10 ? 1 : 0) + creep - (m === 'brake' ? 19 : .6 + this.v * .012) - (this.ped < .03 ? 1.2 : 0)) * .05; else this.v -= .5; if (this.v < 0) this.v = 0;
+    const to = m === 'off' ? 0 : m === 'rev' ? 3600 : Math.max(720, this.v > 1 ? 1150 + this.ped * 4700 + this.v * 4 : 720); this.rpm += (to - this.rpm) * .22; if (to === 0 && this.rpm < 120) this.rpm = 0;
+  }
+  write(s) { const c = s.trim().toUpperCase().replace(/\s/g, ''); setTimeout(() => this.ondata && this.ondata(this.answer(c) + '\r\r>'), /^AT/.test(c) ? 30 : this.delay * (.8 + .5 * Math.random())); }
+  answer(c) {
+    const h = (x, n) => Math.max(0, Math.round(x)).toString(16).toUpperCase().padStart(n, '0');
+    if (c === 'ATZ') return '\r\rELM327 v1.5'; if (c === 'ATDPN') return 'A6'; if (/^AT/.test(c)) return 'OK';
+    if (c === '0100') return 'SEARCHING...\r4100BE3FA813'; if (c === '0120') return '4120A005B011'; if (c === '0140') return '4140FED08400';
+    c = c.slice(2).replace(/1$/, m => c.length % 2 ? '' : m); let o = '41';
+    for (let i = 0; i + 1 < c.length; i += 2) { const p = c.substr(i, 2); o += p + (p === '0C' ? h(this.rpm * 4, 4) : p === '0D' ? h(this.v, 2) : p === '49' ? h(38 + this.ped * 150, 2) : '00'); } return o;
+  }
+  close() { clearInterval(this.tmr); this.ondata = null; if (this.onclose) this.onclose(); }
+}
+
+const $ = id => document.getElementById(id), native = window.HRV;
+const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let ctx, node, st = {rpm: 0, gear: 0, speed: 0, thr: 0, power: 'off'}, elm = null, link = null, hz = 0, want = false, sim = false;
+const tell = m => node && node.port.postMessage(m), say = (t, c = '') => { $('stat').textContent = t; $('stat').className = c; };
+const set = {engine: store.get('engine', 't6'), mode: store.get('mode', 'gears'), hybrid: store.get('hybrid', 'off'), vol: +store.get('vol', 60), bass: +store.get('bass', 70)};
+$('vol').value = set.vol; $('bass').value = set.bass;
+const vol = () => ($('vol').value / 100) ** 1.6;
+async function sound() {
+  if (node) { if (ctx.state !== 'running') await ctx.resume(); return; }
+  ctx = new AudioContext({latencyHint: 'interactive'});
+  const src = $('wk').textContent;
+  try { await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,' + encodeURIComponent(src)); }
+  catch (e) { await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([src], {type: 'text/javascript'}))); }
+  node = new AudioWorkletNode(ctx, 'rev', {numberOfInputs: 0, outputChannelCount: [2]}); node.port.onmessage = e => { st = e.data; };
+  node.connect(ctx.destination); await ctx.resume(); tell({engine: set.engine, mode: set.mode, hybrid: set.hybrid === 'on', vol: vol(), bass: $('bass').value / 100});
+}
+$('vol').oninput = () => { tell({vol: vol()}); store.set('vol', $('vol').value); };
+$('bass').oninput = () => { tell({bass: $('bass').value / 100}); store.set('bass', $('bass').value); };
+function group(box, key, items, send) {
+  const bs = items.map(([v, t]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { set[key] = v; store.set(key, v); mark(); tell(send(v)); }; $(box).append(b); return [v, b]; });
+  const mark = () => { bs.forEach(([v, b]) => b.setAttribute('aria-pressed', v === set[key])); $('mtxt').textContent = set.mode === 'gears' ? 'Shifts through 8 made-up gears using your real speed and pedal.' : "Follows the CVT's real revs, so it holds one note while you accelerate."; }; mark();
+}
+group('eng', 'engine', [['t6', '2JZ turbo'], ['v8', 'Muscle V8'], ['v12', 'V12'], ['v10', 'Race V10'], ['i6', 'Straight six'], ['t4', 'Turbo four']], v => ({engine: v}));
+group('mode', 'mode', [['gears', 'Virtual gears'], ['real', 'Real revs']], v => ({mode: v}));
+group('hyb', 'hybrid', [['off', 'Go silent'], ['on', 'Keep idling']], v => ({hybrid: v === 'on'}));
+
+// ---- links: Android Bluetooth, or a serial port when opened on a PC
+class NativeLink {
+  static open(addr) { return new Promise((ok, no) => { const l = new NativeLink();
+    window.__elm = {open: () => ok(l), fail: m => no(Error(m)), data: s => l.ondata && l.ondata(s), closed: () => l.onclose && l.onclose()}; native.connect(addr); }); }
+  constructor() { if (native.queue) this.queue = s => native.queue(s); }
+  write(s) { native.write(s); } close() { native.close(); }
+}
+class SerialLink {
+  static async open() { const p = await navigator.serial.requestPort(); await p.open({baudRate: 38400, bufferSize: 4096}); const l = new SerialLink(); l.p = p; l.w = p.writable.getWriter(); l.loop(); return l; }
+  async loop() { const d = new TextDecoder('latin1'); try { while (this.p.readable && !this.shut) { this.r = this.p.readable.getReader(); try { for (;;) { const {value, done} = await this.r.read(); if (done) break; if (this.ondata) this.ondata(d.decode(value)); } } catch (e) {} finally { this.r.releaseLock(); } } } finally { if (this.onclose) this.onclose(); } }
+  write(s) { this.w.write(new TextEncoder().encode(s)).catch(() => this.close()); }
+  async close() { if (this.shut) return; this.shut = true; try { await this.r.cancel(); } catch (e) {} try { this.w.releaseLock(); await this.p.close(); } catch (e) {} }
+}
+async function session(make) {
+  link = await make(); if (!want) { link.close(); return; }
+  elm = new Elm(link, {state: t => { if (want) say(t); }, ready: () => say(sim ? 'Demo drive. No car connected.' : 'Connected. Reading live data.', 'ok'), data: d => tell({car: d}), rate: h => { if (!want) return; hz = h; const lag = ctx ? Math.round(((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000) : 0; say((sim ? 'Demo drive, ' : 'Connected, ') + h.toFixed(0) + ' readings a second' + (lag ? ', audio delay ' + lag + ' ms' : ''), 'ok'); }});
+  elm.needRpm = () => st.speed < 3;
+  await elm.start(); await elm.run();
+}
+async function go(make) {
+  want = true; $('con').textContent = 'Stop'; $('con').className = 'on'; $('demo').hidden = true;
+  try { await sound(); } catch (e) { say('Sound could not start: ' + e.message, 'bad'); return halt(false); }
+  if (native) native.keep(true);
+  let got = false;
+  for (let n = 0; want; n++) {
+    try { say(n ? 'Reconnecting…' : 'Connecting…'); await session(make); got = true; if (want) say('Lost the adapter. Reconnecting…', 'bad'); }
+    catch (e) { if (!want) break; if (e.name === 'NotFoundError') { say('No port picked'); return halt(false); } say(e.message, 'bad'); if (!native || sim) return halt(false); }
+    if (link) { link.close(); link = null; } if (elm) elm.stop = true;
+    if (!native && !sim) { if (want) { say('Lost the adapter. Connect again.', 'bad'); halt(false); } return; }
+    await new Promise(f => setTimeout(f, 2500));
+  }
+}
+function halt(clear = true) { want = false; if (elm) elm.stop = true; if (link) { link.close(); link = null; } if (native) native.keep(false); $('con').textContent = 'Connect car'; $('con').className = ''; $('demo').hidden = false; sim = false; if (clear) say('Stopped'); }
+$('con').onclick = () => {
+  if (want) return halt();
+  if (native) return choose();
+  if (!navigator.serial) return say('This browser cannot reach Bluetooth serial adapters. Use the Android app, or Chrome on a PC.', 'bad');
+  go(() => SerialLink.open());
+};
+$('demo').onclick = () => { if (want) return; sim = true; go(async () => new SimLink()); };
+function choose() {
+  let r; try { r = JSON.parse(native.list()); } catch (e) { r = {error: 'Bluetooth did not answer.'}; }
+  if (r.error) return say(r.error, 'bad');
+  const P = $('pick'); P.innerHTML = '<h2>Pick your ELM327</h2>'; const last = store.get('addr', '');
+  const score = d => (d.addr === last ? 4 : 0) + (/obd|elm|vgate|v-?link|icar/i.test(d.name) ? 2 : 0); r.devices.sort((a, b) => score(b) - score(a));
+  if (!r.devices.length) P.insertAdjacentHTML('beforeend', '<p>Nothing is paired yet. Plug the ELM327 into the car, switch the ignition on, then pair it in Android\'s Bluetooth settings. The PIN is usually 1234 or 0000.</p>');
+  for (const d of r.devices) { const b = document.createElement('button'); b.textContent = d.name || d.addr; if (score(d)) b.style.color = 'var(--yel)'; b.onclick = () => { store.set('addr', d.addr); P.hidden = true; go(() => NativeLink.open(d.addr)); }; P.append(b); }
+  const s = document.createElement('button'); s.textContent = 'Open Bluetooth settings'; s.onclick = () => { P.hidden = true; native.settings(); };
+  const x = document.createElement('button'); x.textContent = 'Cancel'; x.onclick = () => { P.hidden = true; }; P.append(s, x); P.hidden = false;
+}
+
+// ---- picture
+const cv = $('c'), g = cv.getContext('2d'), mixc = (a, b, t) => 'rgb(' + a.map((p, i) => Math.round(p + (b[i] - p) * t)) + ')', INK = [246, 243, 234], YEL = [255, 210, 31], ORG = [255, 138, 31];
+const ease = x => 1 - (1 - Math.min(1, Math.max(0, (x - 15) / 215))) ** 2.4, top_ = x => 148 - 114 * ease(x), bot = x => 176 - 74 * ease(x);
+const poly = (p, c) => { g.beginPath(); p.forEach(q => g.lineTo(...q)); g.fillStyle = c; g.fill(); }, txt = (s, x, y, z, c, al = 'left', w = 800) => { g.font = w + ' ' + z + 'px T'; g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); };
+function draw(t) {
+  requestAnimationFrame(draw);
+  const w = Math.round(cv.clientWidth * devicePixelRatio); if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * 272 / 480); }
+  g.setTransform(w / 480, 0, 0, w / 480, 0, 0); g.fillStyle = '#0B0C10'; g.fillRect(0, 0, 480, 272);
+  const lit = st.rpm / 200, hot = st.rpm >= 7900 && (t / 90 | 0) % 2;
+  for (let i = 0; i < 45; i++) { const x = 15 + i * 10, on = i < lit; poly([[x + 1, top_(x + 1)], [x + 8, top_(x + 8)], [x + 8, bot(x + 8)], [x + 1, bot(x + 1)]], i >= 40 ? (on ? '#F5222D' : '#4A151B') : !on ? '#262A33' : i < 24 ? mixc(INK, YEL, i / 24) : mixc(YEL, ORG, (i - 24) / 15)); }
+  for (let k = 0; k < 10; k++) { const x = Math.min(458, Math.max(22, 15 + k * 50)); txt(k, x, top_(x + 9) - 9, 20, k >= 8 ? '#F5222D' : '#8D94A3', 'center'); }
+  const r = String(Math.round(st.rpm / 10) * 10), s = String(Math.round(st.speed));
+  [...r].forEach((d, i) => txt(d, 175 + 55 * (4 - r.length + i), 224, 110, '#F6F3EA', 'center')); [...s].forEach((d, i) => txt(d, 35 + 27 * (3 - s.length + i), 231, 54, '#F6F3EA', 'center'));
+  txt('km/h', 24, 256, 22, '#8D94A3', 'left', 600); txt('rpm', 360, 256, 22, '#8D94A3', 'right', 600);
+  poly([[404, 120], [466, 120], [466, 262], [380, 262]], hot ? '#F5222D' : '#FFD21F'); const k = hot ? '#F6F3EA' : '#0B0C10', G = set.mode === 'real' && st.speed > 1 ? 'D' : st.gear || 'N';
+  txt('gear', 431, 143, 20, k, 'center'); txt(G, 431, 238, 108, k, 'center');
+}
+document.fonts.load('800 20px T').then(() => document.fonts.load('600 20px T')).finally(() => requestAnimationFrame(draw));
+if (!native) $('stat').textContent = 'Works with a paired Bluetooth ELM327 in Chrome on a PC, or try the demo.';
+</script></body></html>
