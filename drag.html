@@ -831,8 +831,8 @@ if (typeof module !== 'undefined') module.exports = {LADDER};
 // ------------------------------------------------------------------ save game
 const $ = id => document.getElementById(id), carById = id => CARS.find(c => c.id === id), idx = c => CARS.indexOf(c);
 let save = {money: 1000000, car: 't4', owned: {t4: {}}, next: 0, best: {}, million: 1};
-try { const s = JSON.parse(localStorage.getItem('ves-drag')); if (s && s.owned) save = Object.assign(save, s); } catch (e) {}
-if (!save.million) { save.money = Math.max(save.money, 1000000); save.million = 1; }       // older saves get topped up to $1,000,000 once
+try { const s = JSON.parse(localStorage.getItem('ves-drag')); if (s && s.owned) { if (!s.million) s.million = 0; save = Object.assign(save, s); } } catch (e) {}
+if (!save.million) { save.money = Math.max(save.money, 1000000); save.million = 1; try { localStorage.setItem('ves-drag', JSON.stringify(save)); } catch (e) {} }       // older saves get topped up to $1,000,000 once
 const store = () => { try { localStorage.setItem('ves-drag', JSON.stringify(save)); } catch (e) {} };
 const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 const upCost = (c, u, lvl) => Math.round(u.cost * (1 + .3 * idx(c)) * (lvl + 1) / 50) * 50;
