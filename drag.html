@@ -89,6 +89,9 @@ td:first-child,th:first-child{text-align:left;color:#8A93A6}
     <div class="panel col">
       <h2>Rivals</h2><div class="lad" id="lad"></div>
       <div class="go"><button class="main" id="race">Race</button><button id="test">Test run</button></div>
+      <h2 style="margin-top:20px">Highway</h2>
+      <div class="muted" style="font-size:13px">Weave through night traffic. Near misses above 80 km/h build a combo; one crash ends the run. Score pays out as cash.</div>
+      <div class="go"><button class="main" id="hwgo">Highway run <kbd>H</kbd></button></div><div class="muted" id="hwbest" style="font-size:13px;margin-top:8px"></div>
       <div class="keys"><kbd>W</kbd>/<kbd>↑</kbd> gas, tap it to hold the revs in the green zone · <kbd>Space</kbd> launch on green, then shift up · <kbd>Q</kbd> shift down · <kbd>N</kbd> nitrous · <kbd>Esc</kbd> back to the garage</div>
     </div>
   </div>
@@ -492,7 +495,7 @@ class Racer {
     if (this.launched && !this.done) {
       this.t += dt;
       for (const [k, d] of [['60', 18.29], ['330', 100.58], ['660', 201.17], ['1000', 304.8]]) if (!this.splits[k] && this.x >= d) this.splits[k] = this.t;
-      if (this.x >= QUARTER) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
+      if (this.x >= QUARTER && !this.endless) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
     }
   }
 }
@@ -528,6 +531,9 @@ class Drag extends AudioWorkletProcessor {
     if ('vol' in m) this.vol = m.vol;
     if ('bass' in m) this.snd.forEach(s => s.bass = m.bass);
     if ('key' in m) this.key = m.key;
+    if ('brake' in m) this.bk = m.brake;
+    if ('scrape' in m) this.scr = m.scrape;
+    if (m.pass) this.ws = Math.max(this.ws || 0, m.pass);
     if (m.setup) this.setup(m.setup);
     if (m.quit) { this.phase = 'idle'; this.R = [null, null]; this.vo.forEach(v => { v.power = 'off'; v.rpm = 0; }); }
     const p = this.R[0]; if (!p) return;
@@ -537,16 +543,32 @@ class Drag extends AudioWorkletProcessor {
       else if (p.launched) p.shift(1);
     }
     if (m.shift) p.shift(m.shift);
+    if (m.crash && !this.wrecked) { this.wrecked = true; this.crashA = Math.min(1, .35 + m.crash / 25); this.setV(p, p.v * .12); }
+    if (m.slow) this.setV(p, p.v * m.slow);
     if (m.nos) p.fireNos();
   }
   setup(s) {
     const mk = (d, i) => { if (!d) return null; const r = new Racer(CARS.find(c => c.id === d.car), d.up || {}); r.ai = d.ai; r.lane = i; r.best = d.best; return r; };
     this.R = [mk(s.player, 0), mk(s.rival, 1)];
     this.R.forEach((r, i) => { const v = this.vo[i]; v.power = r ? 'crank' : 'off'; v.rpm = 0; v.cph = 0; v.catching = 0; v.t = -i * .35; v.crankFor = 1.0 + .35 * Math.random(); if (r) { this.snd[i].set(r.c.sound); this.snd[i].event('starter'); r.we = 0; } });
-    this.phase = 'start'; this.T = 0; this.foul = false; this.tree = {}; this.green = 0; this.out = []; this.ped = 0; this.brk = 0; this.finished = false;
+    this.mode = s.mode || 'drag'; this.wrecked = false; this.ws = 0; this.scr = 0; this.bk = 0; this.crashA = 0; this.crashT = 0; this.phase = 'start'; this.T = 0; this.foul = false; this.tree = {}; this.green = 0; this.out = []; this.ped = 0; this.brk = 0; this.finished = false;
     this.treeAt = 3.2; this.readyFor = 1.1 + Math.random() * 1.2;
   }
   events(e) { this.out.push(e); }
+  setV(r, v) { r.v = v; r.ww = v / WHEEL_R; if (!r.held) r.we = Math.max(r.idle * Math.PI / 30, r.ww * GEARS[r.gear - 1] * r.fd); }
+  highway(r, dt) {                               // automatic gearbox, gas, brake; the page does the steering
+    r.endless = true;
+    if (!r.launched) { if (this.phase === 'drive' && this.key) { r.launch(); r.rampT = .45; r.launchClock = this.T; } else return false; }
+    let thr = this.wrecked ? 0 : this.key, brk = this.wrecked ? 1 : this.bk ? 1 : 0;
+    if (r.held && thr && !brk) { r.held = false; r.ramp = 0; r.rampT = .45; r.gear = 1; }
+    if (!r.held && r.v < 1 && !thr) { r.held = true; r.gear = 1; }
+    if (!r.held && r.shiftT <= 0 && this.T - (r.autoT || 0) > (brk ? .3 : .55)) {
+      const up = Math.min(r.opt[r.gear - 1] || r.c.red, r.c.red - 120);
+      if (r.gear < 6 && ((thr && r.rpm > up) || (!thr && r.rpm > r.c.red * .5))) { r.shift(1); r.autoT = this.T; }
+      else if (r.gear > 1 && r.rpm < (thr ? r.c.peak * .5 : 1400)) { r.shift(-1); r.autoT = this.T; }
+    }
+    r.step(dt, thr, brk); return true;
+  }
   crank(i, dt) {                                 // starter, then the engine catches
     const v = this.vo[i], r = this.R[i]; v.t += dt; if (v.t < 0) return;
     const spin = 182 * (1 - Math.exp(-v.t / .2)); v.cph += v.rpm / 60 * 3 * dt; const sq = .5 + .5 * Math.cos(6.28318 * v.cph);
@@ -558,6 +580,7 @@ class Drag extends AudioWorkletProcessor {
     const r = this.R[i], v = this.vo[i]; if (!r) return;
     if (v.power === 'crank') { this.crank(i, dt); return; }
     let thr = 0, brk = 0;
+    if (i === 0 && this.mode === 'hw' && this.highway(r, dt)) return;
     if (i === 0) {
       if (!r.launched) {                         // clutch in: the pedal sets the revs, tap it to hold them
         this.ped += (this.key ? 1.7 : -2.2) * dt; this.ped = Math.min(1, Math.max(0, this.ped));
@@ -592,6 +615,7 @@ class Drag extends AudioWorkletProcessor {
   sim(dt) {
     this.T += dt;
     const [p, q] = this.R;
+    if (this.mode === 'hw') { if (this.phase === 'start' && this.vo[0].power === 'run' && this.T > 1.8) { this.phase = 'drive'; this.events('drive'); } this.stepCar(0, dt); return; }
     if (this.phase === 'start' && this.vo.every((v, i) => !this.R[i] || v.power === 'run') && this.T > this.treeAt) { this.phase = 'tree'; this.tree = {pre: 1}; this.tt = 0; this.events('stage'); }
     if (this.phase === 'tree' && !this.foul) {
       this.tt += dt; const t = this.tt;
@@ -621,7 +645,7 @@ class Drag extends AudioWorkletProcessor {
       const r = this.R[i], v = this.vo[i];
       if (r && v.power === 'run') { v.rpm = r.rpm; v.load = r.load; v.shiftT = r.shiftT; while (r.events.length) { const e = r.events.shift(); if (e === 'up' || e === 'limit') this.snd[i].event(e); fx.push([i, e]); } }
     }
-    this.vs += (this.vol - this.vs) * .05;
+    this.vs += (this.vol - this.vs) * .05; this.ws = (this.ws || 0) * Math.exp(-dt / .25);
     const [p, q] = this.R, d = p && q ? q.x - p.x : 0;
     const gq = q ? .30 / (1 + (d / 22) ** 2) + .05 : 0;
     this.snd[0].vol = this.vs; this.snd[0].render(L, R, n, this.vo[0]);
@@ -633,7 +657,9 @@ class Drag extends AudioWorkletProcessor {
         let y = 0;
         if (sp > .01) y += (this.sq.b.run(a) * 1.1 + this.sq2.b.run(this.sq2.n()) * .8) * sp * .55 * (1 + .3 * Math.sin(s * .21 + this.n));
         if (ns) y += this.hs.b.run(b) * .22;
-        this.wind.lp += (c - this.wind.lp) * .04; y += this.wind.lp * w * w * .5;
+        this.wind.lp += (c - this.wind.lp) * .04; y += this.wind.lp * (w * w * .5 + (this.ws || 0) * 1.6);
+        if (this.scr) y += this.sq2.b.run(this.sq2.n()) * .5 * (.6 + .4 * Math.sin(s * .9));
+        if (this.crashA > .01) { this.crashT += 1 / this.sr; const e = this.crashA * Math.exp(-this.crashT / .28); this.cl = (this.cl || 0) + (c - (this.cl || 0)) * .15; y += (this.cl * 2.4 + this.hs.b.run(b) * .9 * Math.exp(-this.crashT / .09)) * e; if (e < .002) this.crashA = 0; }
         L[s] += y * g; R[s] += y * g;
       }
     }
@@ -731,7 +757,7 @@ class Racer {
     if (this.launched && !this.done) {
       this.t += dt;
       for (const [k, d] of [['60', 18.29], ['330', 100.58], ['660', 201.17], ['1000', 304.8]]) if (!this.splits[k] && this.x >= d) this.splits[k] = this.t;
-      if (this.x >= QUARTER) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
+      if (this.x >= QUARTER && !this.endless) { this.done = true; this.et = this.t; this.trap = this.v * 3.6; this.events.push('finish'); }
     }
   }
 }
@@ -800,7 +826,7 @@ $('enter').onclick = async () => { $('enter').disabled = true; try { await boot(
 
 function garage() {
   pick = Math.min(save.next, LADDER.length - 1);
-  race = null; S = null; drawGarage(); show('garage'); tell({quit: 1});
+  race = null; S = null; hw = null; held.clear(); drawGarage(); show('garage'); tell({quit: 1});
 }
 function drawGarage() {
   const c = carById(save.car), up = save.owned[save.car];
@@ -828,6 +854,7 @@ function drawGarage() {
   }).join('');
   $('race').textContent = pick < LADDER.length ? `Race ${LADDER[pick].name}` : 'Race';
   $('race').disabled = pick > save.next;
+  $('hwbest').textContent = save.hwBest ? 'Best score: ' + save.hwBest.toLocaleString('en-US') : '';
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-buy],[data-up],[data-car],[data-rival]'); if (!t || mode !== 'garage') return;
@@ -850,8 +877,9 @@ function rivalET(i) {                              // typical finish time: react
   return etCache[i] = (sum / 3).toFixed(1);
 }
 $('race').onclick = () => start(pick);
+$('hwgo').onclick = () => hwStart();
 $('test').onclick = () => start(-1);
-$('again').onclick = () => start(race.rival);
+$('again').onclick = () => race && race.hw ? hwStart() : start(race.rival);
 $('back').onclick = garage;
 $('next').onclick = () => start(Math.min(save.next, LADDER.length - 1));
 
@@ -872,6 +900,7 @@ function say(t, col = '#E9ECF2', d = 1.2, size = 1) { race.msgs.push({t, col, d,
 function onState(m) {
   const prev = S; S = m; recvT = performance.now();
   if (mode !== 'race' || !race) return;
+  if (race.hw) { for (const [i, e] of m.fx) if (e === 'up' || e === 'limit') race.flames.push({i, t: performance.now() / 1000, kind: e === 'up' ? 'pop' : 'lim'}); for (const e of m.ev) if (e === 'drive') say('Go', '#3DDC84', .8, .9); return; }
   for (const e of m.ev) {
     if (e === 'amber') beep(880, .07); if (e === 'green') beep(1320, .2, 'square', .08);
     if (e === 'foul') { beep(180, .5, 'sawtooth', .1); say('RED LIGHT', '#FF5A5F', 2.2, 1.4); }
@@ -910,7 +939,7 @@ function finish() {
   $('slip').innerHTML = `<tr><th></th><th>You</th>${q ? `<th>${r.name}</th>` : ''}</tr>` + rows.map(([n, f]) => `<tr><td>${n}</td><td>${f(p)}</td>${q ? `<td>${f(q)}</td>` : ''}</tr>`).join('');
   $('chips').innerHTML = (race.launch ? `<span class="chip ${race.launch.startsWith('P') ? 'PERFECT' : race.launch.startsWith('G') ? 'GOOD' : 'LATE'}">${race.launch}</span>` : '') + race.ratings.map((x, i) => `<span class="chip ${x}">${i + 1}→${i + 2} ${x}</span>`).join('');
   $('cash').textContent = cash ? '+' + fmt(cash) + '  ·  ' + fmt(save.money) : fmt(save.money);
-  $('next').hidden = !(q && win && save.next < LADDER.length && save.next !== ri);
+  $('again').firstChild.textContent = 'Race again '; $('next').hidden = !(q && win && save.next < LADDER.length && save.next !== ri);
   show('result');
 }
 
@@ -918,11 +947,21 @@ function finish() {
 const held = new Set();
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
-  if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
+  if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
   if (mode === 'title' && k === 'enter') return $('enter').click();
-  if (mode === 'garage') { if (k === 'enter') $('race').click(); if (k === 't') start(-1); return; }
+  if (mode === 'garage') { if (k === 'enter') $('race').click(); if (k === 't') start(-1); if (k === 'h') hwStart(); return; }
   if (mode === 'result') { if (k === 'enter') $('again').click(); if (k === 'escape') garage(); return; }
   if (mode !== 'race') return;
+  if (race && race.hw) {
+    if (k === 'escape') return hwEnd();
+    if (e.repeat) return;
+    if (k === 'w' || k === 'arrowup') tell({key: 1});
+    if (k === 's' || k === 'arrowdown') { held.add('brake'); tell({brake: 1}); }
+    if (k === 'a' || k === 'arrowleft') held.add('left');
+    if (k === 'd' || k === 'arrowright') held.add('right');
+    if (k === 'n') tell({nos: 1});
+    return;
+  }
   if (k === 'escape') return garage();
   if (e.repeat) return;
   if (k === 'w' || k === 'arrowup') { held.add('gas'); tell({key: 1}); }
@@ -930,8 +969,9 @@ addEventListener('keydown', e => {
   if (k === 'q' || k === 'arrowdown') tell({shift: -1});
   if (k === 'n') tell({nos: 1});
 });
-addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'w' || k === 'arrowup') { held.delete('gas'); tell({key: 0}); } });
-addEventListener('blur', () => tell({key: 0}));
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'w' || k === 'arrowup') { held.delete('gas'); tell({key: 0}); }
+  if (k === 's' || k === 'arrowdown') { held.delete('brake'); tell({brake: 0}); } if (k === 'a' || k === 'arrowleft') held.delete('left'); if (k === 'd' || k === 'arrowright') held.delete('right'); });
+addEventListener('blur', () => { held.clear(); tell({key: 0, brake: 0}); });
 
 // ------------------------------------------------------------------ drawing
 const cv = $('cv'), g = cv.getContext('2d');
@@ -1049,17 +1089,18 @@ const SHAPE = {
 };
 function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))))); return `rgb(${c})`; }
-const motion = [{v: 0, a: 0, sq: 0, sv: 0}, {v: 0, a: 0, sq: 0, sv: 0}];
+const motion = {};
+let bend = () => 0;
 function car(X, z, c, st, lane, now) {
   if (z < .8) return;
   const sh = SHAPE[c.id], [cx, gy, s] = P(X, 0, z), hw = sh.w / 2;
   // suspension: the body sinks at the back under power, shakes with the engine and rocks on wheelspin
-  const m = motion[lane], dtm = Math.max(.001, now - (m.t || now - .016)); m.t = now;
+  const m = motion[lane] || (motion[lane] = {v: 0, a: 0, sq: 0, sv: 0}), dtm = Math.max(.001, now - (m.t || now - .016)); m.t = now;
   const v = st ? st.v : 0; m.a += ((v - m.v) / dtm - m.a) * Math.min(1, dtm * 6); m.v = v;
   const tgt = Math.max(-.02, Math.min(.05, m.a * .006)); m.sv += ((tgt - m.sq) * 160 - m.sv * 14) * dtm; m.sq += m.sv * dtm;
   const rpm = st ? st.rpm : 0, idle = st && st.power !== 'off' ? .0025 * Math.sin(now * rpm / 60 * Math.PI * 2 / (c.id === 't4' ? 2 : 3)) : 0;
   const crank = st && st.power === 'crank' ? .006 * Math.sin(now * 40) : 0, rock = st && st.spin > .05 ? (Math.random() - .5) * .012 * st.spin : 0;
-  const lift = -m.sq + idle + crank, roll = rock + (st && st.launched && !st.done ? m.sq * .15 : 0);
+  const lift = -m.sq + idle + crank, roll = rock + (st && st.launched && !st.done ? m.sq * .15 : 0) + (st && st.lean || 0);
   const x = u => cx + u * s, y = u => gy - u * s;                                  // metres to screen
   const B = u => y(u + lift);                                                       // body heights move with the suspension
   g.save();
@@ -1139,7 +1180,7 @@ function car(X, z, c, st, lane, now) {
   g.fillStyle = 'rgba(230,232,238,.85)'; g.font = `800 ${Math.max(4, .05 * s)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
   if (s > 30) g.fillText(sh.badge, x(hw * .48), y(sh.plate + .13));
   g.fillStyle = '#F2F2EC'; rr(x(-.26), y(sh.plate + .065), .52 * s, .12 * s, .01 * s); g.fill();
-  if (s > 40) { g.fillStyle = '#16171B'; g.font = `800 ${.075 * s}px T`; g.fillText(lane ? 'B 1290 RV' : 'AD 4402 QM', cx, y(sh.plate + .005)); }
+  if (s > 40) { g.fillStyle = '#16171B'; g.font = `800 ${.075 * s}px T`; g.fillText((st && st.plate) || (lane ? 'B 1290 RV' : 'AD 4402 QM'), cx, y(sh.plate + .005)); }
   // bumper, diffuser, exhausts
   g.save(); body(); g.clip();
   gr = g.createLinearGradient(0, y(sh.low + .2), 0, y(sh.low)); gr.addColorStop(0, sh.diff ? '#16171C' : 'rgba(0,0,0,.25)'); gr.addColorStop(1, '#0A0B0E');
@@ -1171,7 +1212,7 @@ function car(X, z, c, st, lane, now) {
       gr = g.createRadialGradient(x0, y0, 0, x0, y0, r); gr.addColorStop(0, blue ? 'rgba(220,240,255,.95)' : 'rgba(255,250,210,.95)'); gr.addColorStop(.4, blue ? 'rgba(70,140,255,.75)' : 'rgba(255,140,30,.8)'); gr.addColorStop(1, 'rgba(255,80,0,0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x0, y0, r, 0, 7); g.fill();
     }
-    if (st && st.spin > .05 && Math.random() < st.spin * .3) for (const sd of [-1, 1]) race.smoke.push({X: X + sd * sh.track, x: (lane ? S.q.x : S.p.x) - CAR_LEN - .3, r: .22, a: .3 * st.spin, vx: sd * (.4 + Math.random()), vy: .3 + Math.random() * .4, y: .3, age: 0});
+    if (st && st.spin > .05 && Math.random() < st.spin * .3) for (const sd of [-1, 1]) { const sx = (lane ? S.q.x : S.p.x) - CAR_LEN - .3; race.smoke.push({X: X - bend(sx) + sd * sh.track, x: sx, r: .22, a: .3 * st.spin, vx: sd * (.4 + Math.random()), vy: .3 + Math.random() * .4, y: .3, age: 0}); }
   }
   g.restore();
 }
@@ -1182,23 +1223,23 @@ function smoke(camPos, dt) {
   for (const p of race.smoke) {
     p.X += p.vx * dt; p.y += p.vy * dt; p.r += .9 * dt;
     const z = p.x - camPos; if (z < .7) continue;
-    const [x, y, s] = P(p.X, p.y, z), r = p.r * s, a = p.a * (1 - p.age / 2.2);
+    const [x, y, s] = P(p.X + bend(p.x), p.y, z), r = p.r * s, a = p.a * (1 - p.age / 2.2);
     const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(205,205,212,${a})`); gr.addColorStop(1, 'rgba(205,205,212,0)');
     g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
 }
 
 // ------------------------------------------------------------------ HUD
-function hud(now) {
-  const p = S.p, q = S.q, c = race.car, R = Math.min(W, H) * .16, cx = W - R - 36, cy = H - R - 30;
+function gauges(p, c, now, zone, auto) {
+  const R = Math.min(W, H) * .16, cx = W - R - 36, cy = H - R - 30;
   const maxR = Math.ceil((c.red + 1000) / 1000) * 1000, a0 = Math.PI * .75, span = Math.PI * 1.5, ang = r => a0 + span * Math.min(1.02, r / maxR);
   // dial
   g.fillStyle = 'rgba(10,11,15,.82)'; g.beginPath(); g.arc(cx, cy, R + 14, 0, 7); g.fill();
   g.lineWidth = R * .07; g.lineCap = 'butt';
   g.strokeStyle = '#262A35'; g.beginPath(); g.arc(cx, cy, R, a0, a0 + span); g.stroke();
   g.strokeStyle = '#D33A3A'; g.beginPath(); g.arc(cx, cy, R, ang(c.red), a0 + span); g.stroke();
-  if (!p.launched) { g.strokeStyle = '#3DDC84'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(race.zone - 400), ang(race.zone + 400)); g.stroke(); }
-  else if (p.gear < 6) { g.strokeStyle = '#4C8DFF'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(p.opt[p.gear - 1] - 250), ang(p.opt[p.gear - 1] + 250)); g.stroke(); }
+  if (!p.launched && zone) { g.strokeStyle = '#3DDC84'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(zone - 400), ang(zone + 400)); g.stroke(); }
+  else if (p.gear < 6 && !auto) { g.strokeStyle = '#4C8DFF'; g.lineWidth = R * .13; g.beginPath(); g.arc(cx, cy, R * .86, ang(p.opt[p.gear - 1] - 250), ang(p.opt[p.gear - 1] + 250)); g.stroke(); }
   g.fillStyle = '#AEB5C4'; g.font = `800 ${R * .12}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let r = 0; r <= maxR; r += 1000) { const a = ang(r); g.fillText(r / 1000, cx + Math.cos(a) * R * .7, cy + Math.sin(a) * R * .7); g.strokeStyle = '#AEB5C4'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * .92, cy + Math.sin(a) * R * .92); g.lineTo(cx + Math.cos(a) * R * 1.04, cy + Math.sin(a) * R * 1.04); g.stroke(); }
   const na = ang(p.rpm); g.strokeStyle = '#FF4D4D'; g.lineWidth = R * .035; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - Math.cos(na) * R * .12, cy - Math.sin(na) * R * .12); g.lineTo(cx + Math.cos(na) * R * .98, cy + Math.sin(na) * R * .98); g.stroke();
@@ -1206,15 +1247,19 @@ function hud(now) {
   g.fillStyle = '#fff'; g.font = `800 ${R * .38}px T`; g.fillText(p.launched ? p.gear : 'N', cx, cy + R * .02);
   g.font = `800 ${R * .2}px T`; g.fillText(Math.round(p.v * 3.6), cx, cy + R * .58); g.fillStyle = '#8A93A6'; g.font = `800 ${R * .09}px T`; g.fillText('KM/H', cx, cy + R * .74);
   // shift lights
-  const opt = p.launched ? (p.opt[p.gear - 1] || c.red) : race.zone + 400, n = 9, lw = R * .2, top = cy - R - 44;
+  const opt = p.launched ? (auto ? c.red : p.opt[p.gear - 1] || c.red) : (zone || c.red) + 400, n = 9, lw = R * .2, top = cy - R - 44;
   for (let i = 0; i < n; i++) {
-    const th = opt - 1600 + i * 1600 / (n - 1), on = p.rpm >= th, flash = p.launched && p.gear < 6 && p.rpm >= opt - 120;
+    const th = opt - 1600 + i * 1600 / (n - 1), on = p.rpm >= th, flash = p.launched && !auto && p.gear < 6 && p.rpm >= opt - 120;
     const col = flash ? (Math.floor(now * 14) % 2 ? '#4C8DFF' : '#1B2440') : i < 4 ? '#3DDC84' : i < 7 ? '#F2C14E' : '#FF4D4D';
     g.fillStyle = on || flash ? col : '#1E212A'; g.beginPath(); g.arc(cx - (n - 1) / 2 * lw + i * lw, top, lw * .36, 0, 7); g.fill();
   }
   // nitrous and boost
   if (race.up.nos) { const full = 1.6 + .9 * race.up.nos, h = R * 1.5, x = cx - R - 34, y = cy - h / 2; g.fillStyle = '#1E212A'; rr(x, y, 12, h, 6); g.fill(); g.fillStyle = p.nos ? '#9CD0FF' : '#4C8DFF'; const f = Math.max(0, p.nosLeft) / full; rr(x, y + h * (1 - f), 12, h * f, 6); g.fill(); g.fillStyle = '#8A93A6'; g.font = `800 11px T`; g.fillText('N₂O', x + 6, y + h + 14); }
   if (c.turbo) { const w = R * 1.2, x = cx - w / 2, y = cy + R + 6; g.fillStyle = '#1E212A'; rr(x, y, w, 6, 3); g.fill(); g.fillStyle = '#F2C14E'; rr(x, y, w * Math.max(0, Math.min(1, p.boost)), 6, 3); g.fill(); }
+}
+function hud(now) {
+  const p = S.p, q = S.q, c = race.car;
+  gauges(p, c, now, race.zone, false);
   // progress
   const bw = Math.min(520, W * .5), bx = W / 2 - bw / 2, byy = 26;
   g.fillStyle = 'rgba(10,11,15,.75)'; rr(bx - 14, byy - 14, bw + 28, 44, 10); g.fill();
@@ -1243,6 +1288,195 @@ function hud(now) {
   });
 }
 
+// ------------------------------------------------------------------ highway
+const LANES = [-5.4, -1.8, 1.8, 5.4], LW = 3.6, EDGE_L = -7.2, EDGE_R = 7.2, WALL_L = -8.2, RAIL_R = 9.6;
+const TCOL = ['#C9CCD1', '#F2F2F0', '#1B1D22', '#2B3A55', '#7A1E22', '#5A5F66', '#8A9097', '#2F4F3A', '#C2A878', '#0F2A4A'];
+const TSHAPES = ['t4', 't4', 'i6', 'i6', 'v8', 't6', 'v12'];
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function roadX(s) { const r = Math.min(1, Math.max(0, (s - 150) / 500)); return r * r * (55 * Math.sin(s / 820) + 28 * Math.sin(s / 360 + 1.3) + 11 * Math.sin(s / 170 + 2.1)); }
+let hw = null;
+function hwStart() {
+  const c = carById(save.car), up = save.owned[save.car];
+  race = {hw: true, car: c, up, msgs: [], smoke: [], flames: [], start: performance.now()};
+  hw = {u: LANES[2], vu: 0, camU: LANES[2], traffic: [], id: 0, score: 0, combo: 0, comboT: 0, best: 0, misses: 0, top: 0, dist: 0, over: 0, crashed: false, spawnS: 0, sparks: [], scr: 0, steer: 0};
+  for (let k = 0; k < 14; k++) spawnCar(50 + k * 28, 0);
+  tell({setup: {mode: 'hw', player: {car: c.id, up}}}); S = null; show('race');
+  ['title', 'garage', 'result'].forEach(k => $(k).hidden = true);
+  say('W to drive · A / D to steer', '#AEB5C4', 2.4, .55);
+}
+function spawnCar(s, ps) {
+  const lane = Math.floor(Math.random() * 4), truck = lane >= 2 && Math.random() < .3;
+  for (const t of hw.traffic) if (t.lane === lane && Math.abs(t.s - s) < 30) return;
+  const cruise = (truck ? 80 : [125, 108, 92, 78][lane] + (Math.random() * 2 - 1) * 8) / 3.6;
+  hw.traffic.push({id: 't' + (++hw.id), s, lane, u: LANES[lane], tu: LANES[lane], v: cruise, cruise, truck, len: truck ? 12 : 4.5, w: truck ? 2.5 : 1.85,
+    shape: TSHAPES[Math.floor(Math.random() * TSHAPES.length)], color: TCOL[Math.floor(Math.random() * TCOL.length)], sig: 0, sigT: 0, minGap: 99, brake: false,
+    plate: String.fromCharCode(65 + Math.floor(Math.random() * 26)) + ' ' + (1000 + Math.floor(Math.random() * 9000)) + ' ' + String.fromCharCode(65 + Math.floor(Math.random() * 26), 65 + Math.floor(Math.random() * 26))});
+}
+const laneFree = (lane, s, back, ahead, skip) => hw.traffic.every(t => t === skip || (t.lane !== lane && Math.abs(t.u - LANES[lane]) > 2.4) || t.s + t.len < s - back || t.s > s + ahead);
+function hwUpdate(dt, ps, pv) {
+  const h = hw, pr = ps - CAR_LEN, keys = held;
+  // steering, with the curve pushing the car outwards
+  const steer = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
+  h.steer += (steer - h.steer) * Math.min(1, dt * 8);
+  const k = roadX(ps + 1) - 2 * roadX(ps) + roadX(ps - 1), maxU = 2.4 + Math.min(4.2, pv * .09);
+  h.vu += (h.steer * maxU * (pv > .5 ? 1 : 0) - h.vu) * Math.min(1, dt * 6);
+  if (!h.crashed) h.u += (h.vu - pv * pv * k * .9) * dt;
+  let scrape = 0;
+  if (h.u < WALL_L + 1.05) { h.u = WALL_L + 1.05; scrape = 1; h.vu = Math.max(0, h.vu); }
+  if (h.u > RAIL_R - 1.05) { h.u = RAIL_R - 1.05; scrape = 1; h.vu = Math.min(0, h.vu); }
+  if (scrape && pv > 3) { if (!h.scr) tell({scrape: 1}); h.scr = 1; if (Math.random() < .5) tell({slow: .985}); for (let i = 0; i < 3; i++) h.sparks.push({s: ps - 1 - Math.random() * 3, u: h.u + (h.u < 0 ? -.95 : .95), y: .3, vs: pv * .6, vu: (Math.random() - .5) * 3, vy: Math.random() * 3, age: 0}); }
+  else if (h.scr) { tell({scrape: 0}); h.scr = 0; }
+  // traffic
+  const want = Math.min(28, 16 + h.dist / 700);
+  if (h.traffic.length < want && ps - h.spawnS > 6) { h.spawnS = ps; spawnCar(ps + 280 + Math.random() * 140, ps); if (pv < 26 && Math.random() < .3) spawnCar(ps - 70, ps); }
+  for (const t of h.traffic) {
+    let lead = null, gap = 1e9;
+    for (const o of h.traffic) if (o !== t && Math.abs(o.u - t.u) < 2.6 && o.s > t.s) { const d = o.s - (t.s + t.len); if (d < gap) { gap = d; lead = o; } }
+    if (Math.abs(h.u - t.u) < 2.4 && pr > t.s) { const d = pr - (t.s + t.len); if (d < gap) { gap = d; lead = {v: pv}; } }
+    const safe = 10 + t.v * 1.1; let tv = t.cruise;
+    if (lead && gap < safe * 1.6) tv = Math.min(tv, lead.v - (gap < safe ? (safe - gap) * .4 : 0));
+    const ov = t.v; t.v += Math.max(-7, Math.min(2, (tv - t.v) * 1.5)) * dt; t.v = Math.max(0, t.v); t.brake = t.v < ov - 1.2 * dt;
+    t.s += t.v * dt;
+    // change lanes when stuck behind someone, after signalling
+    if (!t.sig && lead && gap < safe * 1.4 && tv < t.cruise - 3 && Math.random() < dt * .8) {
+      for (const d of Math.random() < .5 ? [-1, 1] : [1, -1]) { const nl = t.lane + d; if (nl < 0 || nl > 3 || (t.truck && nl < 2)) continue;
+        const pIn = Math.abs(h.u - LANES[nl]) < 2.6 && pr < t.s + t.len + 25 && ps > t.s - 20;
+        if (!pIn && laneFree(nl, t.s, 18, 30, t)) { t.sig = d; t.sigT = 0; t.nl = nl; break; } }
+    }
+    if (t.sig) { t.sigT += dt; if (t.sigT > 1.1) { t.lane = t.nl; t.tu = LANES[t.nl]; } if (Math.abs(t.u - t.tu) < .05 && t.sigT > 1.1) t.sig = 0; }
+    t.u += Math.max(-1.6 * dt, Math.min(1.6 * dt, t.tu - t.u));
+    // near misses and crashes
+    const lat = Math.abs(h.u - t.u) - (.93 + t.w / 2), overlap = pr < t.s + t.len && ps > t.s;
+    if (overlap && !h.crashed) {
+      t.minGap = Math.min(t.minGap, lat);
+      if (lat < -.05) { crash(t, pv); }
+    }
+    const rel = pr - (t.s + t.len);
+    if (t.prevRel !== undefined && t.prevRel < 0 && rel >= 0 && !h.crashed && pv > 22) {
+      if (t.minGap < .9) { h.combo = Math.min(10, h.combo + 1); h.comboT = 4; const pts = 150 * h.combo; h.score += pts; h.misses++; say(`NEAR MISS ×${h.combo}  +${pts}`, '#F2C14E', .9, .7); tell({pass: .9}); beep(660 + 80 * h.combo, .08, 'triangle', .07); }
+      else if (t.minGap < 2.5) tell({pass: .35});
+    }
+    if (rel >= 0) t.minGap = 99;
+    t.prevRel = rel;
+  }
+  h.traffic = h.traffic.filter(t => t.s > ps - 90 && t.s < ps + 600);
+  // score
+  if (!h.crashed) {
+    h.dist = ps; h.top = Math.max(h.top, pv);
+    if (pv > 22) h.score += (pv - 18) * dt * (1 + h.combo * .1) * 2.5;
+    if ((h.comboT -= dt) <= 0 && h.combo) { h.combo = 0; }
+  }
+  h.sparks = h.sparks.filter(p => (p.age += dt) < .5); for (const p of h.sparks) { p.s += p.vs * dt; p.u += p.vu * dt; p.y += (p.vy -= 9 * dt) * dt; }
+  if (h.crashed && !h.over && performance.now() - h.crashedAt > 2300) hwEnd();
+}
+function crash(t, pv) {
+  const h = hw; h.crashed = true; h.crashedAt = performance.now(); const rel = Math.abs(pv - t.v) + 4;
+  tell({crash: rel, key: 0, scrape: 0}); t.v *= .5; t.cruise = 0; t.brake = true;
+  for (let i = 0; i < 40; i++) h.sparks.push({s: S.p.x - Math.random() * 2, u: (h.u + t.u) / 2, y: .3 + Math.random() * .8, vs: pv * .3 + Math.random() * 5, vu: (Math.random() - .5) * 6, vy: Math.random() * 5, age: Math.random() * .2});
+  say('CRASH', '#FF5A5F', 2, 1.5);
+}
+function hwEnd() {
+  const h = hw; if (h.over) return; h.over = 1;
+  const score = Math.round(h.score), cash = Math.round(score / 4 / 10) * 10, pb = score > (save.hwBest || 0);
+  save.money += cash; if (pb) save.hwBest = score; store();
+  $('verdict').textContent = h.crashed ? 'Crashed' : 'Run over'; $('verdict').className = 'verdict ' + (h.crashed ? 'red' : 'gold');
+  $('vsub').textContent = race.car.name + (pb ? ' · new best score' : ` · best ${(save.hwBest || 0).toLocaleString('en-US')}`);
+  $('slip').innerHTML = [['Score', score.toLocaleString('en-US')], ['Distance', (h.dist / 1000).toFixed(2) + ' km'], ['Top speed', Math.round(h.top * 3.6) + ' km/h'], ['Near misses', h.misses], ['Time', ((performance.now() - race.start) / 1000).toFixed(0) + ' s']]
+    .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  $('chips').innerHTML = ''; $('cash').textContent = (cash ? '+' + fmt(cash) + '  ·  ' : '') + fmt(save.money);
+  $('again').firstChild.textContent = 'Drive again '; $('next').hidden = true;
+  race.result = true; show('result'); tell({key: 0, brake: 0, scrape: 0});
+}
+function sceneHighway(dt, now) {
+  const ps = S.p.x + (hw.crashed ? 0 : S.p.v * Math.min(.05, (performance.now() - recvT) / 1000)), scam = ps - CAR_LEN - BACK;
+  const x0 = roadX(scam), d0 = (roadX(scam + 1) - roadX(scam - 1)) / 2;
+  bend = s => roadX(s) - x0 - d0 * (s - scam);
+  const H3 = (s, u, Y) => P(bend(s) + u, Y, s - scam);
+  // sky turns as the road does
+  const sky = g.createLinearGradient(0, 0, 0, cam.hy);
+  sky.addColorStop(0, '#04050A'); sky.addColorStop(.7, '#0C1120'); sky.addColorStop(1, '#232035');
+  g.fillStyle = sky; g.fillRect(0, 0, W, cam.hy + 2);
+  const turn = Math.atan(d0) * cam.F;
+  g.fillStyle = '#fff'; for (const [x, y, b] of stars) { g.globalAlpha = .25 + .5 * b; g.fillRect(((x * W * 1.6 - turn * .5) % (W * 1.6) + W * 1.6) % (W * 1.6) - W * .3, y * cam.hy * .8, 1.2, 1.2); } g.globalAlpha = 1;
+  g.fillStyle = '#0A0C13'; for (let i = -10; i < 50; i++) { const w = W / 30, xx = i * w - (turn * .8 % w) - Math.floor(turn * .8 / w) * 0, h = (hash(i + Math.floor(turn * .8 / w)) * .6 + .3) * H * .06; g.fillRect(xx, cam.hy - h, w + 1, h); }
+  g.fillStyle = '#090A0D'; g.fillRect(0, cam.hy, W, H - cam.hy);
+  // road, far to near
+  const zs = []; for (let z = 650; z > .6; z -= Math.max(.8, z * .045)) zs.push(z); zs.push(.6);
+  const band = (u0, u1, sa, sb, col, Y = 0) => quad(H3(sa, u0, Y), H3(sa, u1, Y), H3(sb, u1, Y), H3(sb, u0, Y), col);
+  for (let i = 0; i < zs.length - 1; i++) {
+    const sa = scam + zs[i], sb = scam + zs[i + 1], seg = Math.floor(sa / 12);
+    band(-60, 60, sa, sb, '#0B0D10');
+    band(WALL_L, RAIL_R, sa, sb, '#16181C');
+    band(EDGE_L, EDGE_R, sa, sb, seg % 2 ? '#1C1E23' : '#1A1C21');
+    band(EDGE_L - .15, EDGE_L, sa, sb, '#CFC9A8'); band(EDGE_R, EDGE_R + .15, sa, sb, '#D5D7DC');
+    const m = ((sa % 12) + 12) % 12; if (m < 4.5) for (const u of [-3.6, 0, 3.6]) band(u - .07, u + .07, sa, sb, '#D5D7DC');
+    // median wall and guard rail
+    quad(H3(sa, WALL_L, 0), H3(sb, WALL_L, 0), H3(sb, WALL_L, .9), H3(sa, WALL_L, .9), seg % 2 ? '#3A3D44' : '#35383F');
+    quad(H3(sa, RAIL_R, .5), H3(sb, RAIL_R, .5), H3(sb, RAIL_R, .8), H3(sa, RAIL_R, .8), '#6E737C');
+  }
+  // headlights on the road
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const hl = H3(ps + 2, hw.u, 0), hf = H3(ps + 70, hw.u, 0), hgr = g.createLinearGradient(0, hl[1], 0, hf[1]);
+  hgr.addColorStop(0, 'rgba(255,240,200,.16)'); hgr.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = hgr;
+  const a1 = H3(ps + 1, hw.u - 1, 0), a2 = H3(ps + 1, hw.u + 1, 0), b1 = H3(ps + 70, hw.u - 6, 0), b2 = H3(ps + 70, hw.u + 6, 0);
+  g.beginPath(); g.moveTo(a1[0], a1[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); g.lineTo(b1[0], b1[1]); g.fill(); g.restore();
+  // things that stand up
+  const items = [];
+  for (let s = Math.floor(scam / 50) * 50; s < scam + 650; s += 50) items.push({z: s - scam, f: () => { const b = H3(s, WALL_L + .2, 0), t = H3(s, WALL_L + .2, 10), hd = H3(s, WALL_L + 2.4, 9.8); const sc = b[2];
+    g.strokeStyle = '#2C3038'; g.lineWidth = Math.max(1, .2 * sc); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(t[0], t[1]); g.lineTo(hd[0], hd[1]); g.stroke();
+    if (s - scam > 3) { const r = Math.min(40, Math.max(2, 1.5 * sc)), gr = g.createRadialGradient(hd[0], hd[1], 0, hd[0], hd[1], r * 3); gr.addColorStop(0, 'rgba(255,225,170,.95)'); gr.addColorStop(.25, 'rgba(255,210,150,.3)'); gr.addColorStop(1, 'rgba(255,210,150,0)'); g.fillStyle = gr; g.fillRect(hd[0] - r * 3, hd[1] - r * 3, r * 6, r * 6); } }});
+  for (let s = Math.floor(scam / 4) * 4; s < scam + 220; s += 4) items.push({z: s - scam, f: () => { const b = H3(s, RAIL_R, 0), t = H3(s, RAIL_R, .75); g.fillStyle = '#4A4E56'; g.fillRect(b[0] - Math.max(1, .05 * b[2]), t[1], Math.max(2, .1 * b[2]), b[1] - t[1]); }});
+  for (let n = Math.floor(scam / 9); n * 9 < scam + 650; n++) { const s = n * 9, u = RAIL_R + 4 + hash(n) * 16, ht = 5 + hash(n + 9) * 7; items.push({z: s - scam, f: () => { const b = H3(s, u, 0), t = H3(s, u, ht), sc = b[2], w = ht * .35 * sc;
+    g.fillStyle = '#0D1410'; g.beginPath(); g.moveTo(t[0], t[1]); g.lineTo(b[0] + w, b[1] - ht * .15 * sc); g.lineTo(b[0] - w, b[1] - ht * .15 * sc); g.fill(); }}); }
+  for (let s = Math.ceil(scam / 1000) * 1000; s < scam + 650; s += 1000) if (s > 0) items.push({z: s - scam, f: () => { const a = H3(s, RAIL_R + 1.2, 2.6), b = H3(s, RAIL_R + 3.2, 1.4), p = H3(s, RAIL_R + 2.2, 0), sc = a[2];
+    g.fillStyle = '#555'; g.fillRect(p[0] - Math.max(1, .05 * sc), b[1], Math.max(2, .1 * sc), p[1] - b[1]); g.fillStyle = '#1D5A2E'; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+    g.fillStyle = '#fff'; g.font = `800 ${Math.max(5, .5 * sc)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('km ' + s / 1000, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }});
+  for (const t of hw.traffic) {
+    const z = t.s - scam; if (z < .9 || z > 650) continue;
+    items.push({z, f: () => {
+      const X = bend(t.s) + t.u;
+      if (t.truck) truck(X, z, t, now);
+      else car(X, z, {id: t.shape, color: t.color}, {v: t.v, rpm: 2200, power: 'run', launched: true, done: t.brake, spin: 0, x: t.s, plate: t.plate}, t.id, now);
+      if (t.sig && Math.floor(now * 3) % 2) { const sh = SHAPE[t.shape] || {w: 2.5, deck: 1.2}, w = t.truck ? 2.5 : sh.w, yy = t.truck ? 1.1 : sh.deck - .13, p = P(X + t.sig * w * .46, yy, z), r = Math.max(1.5, .07 * p[2]);
+        g.fillStyle = '#FFB020'; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5); gr.addColorStop(0, 'rgba(255,170,30,.6)'); gr.addColorStop(1, 'rgba(255,170,30,0)'); g.fillStyle = gr; g.fillRect(p[0] - r * 5, p[1] - r * 5, r * 10, r * 10); }
+    }});
+  }
+  const p = S.p;
+  items.push({z: BACK, f: () => car(bend(ps - CAR_LEN) + hw.u, BACK, race.car, Object.assign({}, p, {lean: -hw.vu * .012, done: S.p.v < .5 || hw.crashed || !!held.has('brake')}), 0, now)});
+  items.sort((a, b) => b.z - a.z);
+  for (const it of items) if (it.z > .6) it.f();
+  smoke(scam, dt);
+  for (const sp of hw.sparks) { const z = sp.s - scam; if (z < .8) continue; const q = H3(sp.s, sp.u, sp.y); g.fillStyle = `rgba(255,${180 + Math.random() * 60},80,${1 - sp.age * 2})`; g.fillRect(q[0], q[1], Math.max(1.5, .04 * q[2]), Math.max(1.5, .04 * q[2])); }
+}
+function truck(X, z, t, now) {
+  const [cx, gy, s] = P(X, 0, z), hw2 = 1.25, x = u => cx + u * s, y = u => gy - u * s;
+  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x(-1.35), y(.05), 2.7 * s, .1 * s);
+  g.fillStyle = '#0A0A0C'; for (const d of [-1, 1]) g.fillRect(x(d * .95) - (d > 0 ? .5 * s : 0), y(1.0), .5 * s, 1.0 * s);
+  const gr = g.createLinearGradient(x(-hw2), 0, x(hw2), 0); gr.addColorStop(0, '#9A9EA5'); gr.addColorStop(.5, '#D8DADE'); gr.addColorStop(1, '#8D9198');
+  g.fillStyle = gr; g.fillRect(x(-hw2), y(4.0), 2.5 * s, 2.95 * s);
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = Math.max(1, .02 * s); g.beginPath(); g.moveTo(cx, y(3.95)); g.lineTo(cx, y(1.1)); g.stroke();
+  for (const u of [-.65, .65]) for (const yy of [1.6, 3.4]) { g.fillStyle = '#6A6E75'; g.fillRect(x(u) - .03 * s, y(yy + .12), .06 * s, .24 * s); }
+  for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? '#E8E8E8' : '#C8262A'; g.fillRect(x(-hw2 + k * .25), y(1.17), .25 * s, .07 * s); }
+  g.fillStyle = '#1A1B1F'; g.fillRect(x(-hw2), y(1.05), 2.5 * s, .2 * s); g.fillRect(x(-1.0), y(.55), 2.0 * s, .08 * s);
+  const on = t.brake; for (const d of [-1, 1]) { g.fillStyle = on ? '#FF3030' : '#9A1418'; g.fillRect(x(d * 1.0) - (d > 0 ? .22 * s : 0), y(1.02), .22 * s, .1 * s); g.fillStyle = '#FFA020'; g.fillRect(x(d * .72) - (d > 0 ? .12 * s : 0), y(1.02), .12 * s, .1 * s); }
+  g.fillStyle = '#F2F2EC'; g.fillRect(x(-.26), y(.98), .52 * s, .12 * s);
+}
+function hudHighway(now) {
+  const p = S.p, h = hw; gauges(p, race.car, now, 0, true);
+  const bw = 360, bx = W / 2 - bw / 2; g.fillStyle = 'rgba(10,11,15,.78)'; rr(bx, 16, bw, 74, 12); g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#8A93A6'; g.font = '800 11px T';
+  g.fillText('SCORE', W / 2, 34); g.fillText('KM', bx + 52, 34); g.fillText('BEST', bx + bw - 52, 34);
+  g.fillStyle = '#fff'; g.font = '800 32px T'; g.fillText(Math.round(h.score).toLocaleString('en-US'), W / 2, 68);
+  g.font = '800 18px T'; g.fillText((h.dist / 1000).toFixed(1), bx + 52, 62); g.fillText((save.hwBest || 0).toLocaleString('en-US'), bx + bw - 52, 62);
+  if (h.combo) { g.fillStyle = '#F2C14E'; g.font = '800 15px T'; g.fillText(`COMBO ×${h.combo}`, W / 2, 86); g.fillStyle = '#F2C14E'; g.fillRect(bx + 20, 88, (bw - 40) * Math.max(0, h.comboT / 4), 2); }
+  g.fillStyle = 'rgba(200,206,218,.6)'; g.font = '700 13px T'; g.textAlign = 'left';
+  g.fillText('W gas · S brake · A / D steer' + (race.up.nos ? ' · N nitrous' : '') + ' · pass close above 80 km/h for near misses · ESC end run', 20, H - 22);
+  const tn = performance.now() / 1000; race.msgs = race.msgs.filter(m => tn - m.born < m.d);
+  race.msgs.forEach((m, i) => { const a = tn - m.born, al = Math.min(1, (m.d - a) / .3, a / .08); g.globalAlpha = Math.max(0, al);
+    g.fillStyle = m.col; g.font = `800 ${Math.round(Math.min(W, 1400) * .045 * m.size)}px T`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 12; g.fillText(m.t, W / 2, H * .28 + i * H * .07 - a * 12); g.shadowBlur = 0; g.globalAlpha = 1; });
+}
+
 let last = performance.now();
 function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t; const now = t / 1000;
@@ -1256,9 +1490,14 @@ function frame(t) {
     cam.F *= 1 - Math.min(.12, pv / 900);
   } else { cam.X = -1.15 + Math.sin(now * .3) * .25; }
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  scene(px, pv, dt, now);
+  if (race && race.hw && S && S.p) {
+    cam.X = hw.camU = hw.camU + (hw.u * .9 - hw.camU) * Math.min(1, dt * 5);
+    if (hw.crashed && performance.now() - hw.crashedAt < 600) { cam.X += (Math.random() - .5) * .3; cam.hy += (Math.random() - .5) * 14; }
+    if (mode === 'race') hwUpdate(dt, px, pv);
+    sceneHighway(dt, now);
+  } else { bend = () => 0; scene(px, pv, dt, now); }
   if (pv > 20) { g.strokeStyle = `rgba(255,255,255,${Math.min(.18, (pv - 20) / 300)})`; g.lineWidth = 1.5; for (let i = 0; i < 26; i++) { const a = Math.random() * 6.28, r0 = H * (.35 + Math.random() * .2); g.beginPath(); g.moveTo(W / 2 + Math.cos(a) * r0, cam.hy + Math.sin(a) * r0 * .6); g.lineTo(W / 2 + Math.cos(a) * r0 * 1.6, cam.hy + Math.sin(a) * r0 * .96); g.stroke(); } }
-  if ((mode === 'race' || mode === 'result') && S && S.p && race) hud(now);
+  if ((mode === 'race' || mode === 'result') && S && S.p && race) race.hw ? hudHighway(now) : hud(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
